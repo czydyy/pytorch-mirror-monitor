@@ -1,0 +1,1 @@
+{"run_at": "2026-12-15T08:01:57Z", "elapsed_sec": 1.76, "is_bootstrap": true, "official_pkg_count": 113, "http_304_count": 0, "http_200_count": 113, "error_count": 0, "errors": [], "changes_count": 0, "changed_packages": [], "inbox_file": "", "needs_track": true, "trigger_reason": "initial_bootstrap"}
