@@ -2,7 +2,7 @@ name: Step 1 - Watch Official PyTorch CPU Index (30s Loop)
 
 on:
   schedule:
-    # Run every 15 minutes; each run loops every 30s for 14.5 minutes (~29 probes) for near-seamless handoff
+    # Run every 15 minutes; each run loops every 30s for 14 minutes (~28 probes) leaving ~30s buffer before next run
     - cron: "*/15 * * * *"
   workflow_dispatch:
     inputs:
@@ -15,9 +15,9 @@ on:
         required: false
         default: "30"
       loop_duration_sec:
-        description: "Loop duration per job in seconds (default: 870 = 14.5m; 0 for single-shot)"
+        description: "Loop duration per job in seconds (default: 840 = 14m; 0 for single-shot)"
         required: false
-        default: "870"
+        default: "840"
 
 permissions:
   contents: write
@@ -59,10 +59,9 @@ jobs:
             echo "No existing pending sync items before watch loop."
             exit 0
           fi
-          ACTIVE=$(gh run list --workflow track-sjtu-sync.yml --status in_progress --json databaseId --jq 'length')
-          QUEUED=$(gh run list --workflow track-sjtu-sync.yml --status queued --json databaseId --jq 'length')
-          if [[ "$((ACTIVE + QUEUED))" -gt 0 ]]; then
-            echo "Step 2 already active (${ACTIVE}) or queued (${QUEUED}); continuing 30s official watch."
+          ACTIVE=$(gh run list --workflow track-sjtu-sync.yml --limit 10 --json status --jq '[.[] | select(.status=="in_progress" or .status=="queued" or .status=="pending" or .status=="waiting")] | length')
+          if [[ "${ACTIVE}" -gt 0 ]]; then
+            echo "Step 2 already active/queued (${ACTIVE}); continuing 30s official watch."
             exit 0
           fi
           echo "Unfinished pending sync found while Step 2 is idle; dispatching Step 2 immediately..."
@@ -74,7 +73,7 @@ jobs:
         id: watch
         env:
           LOOP_INTERVAL: ${{ github.event.inputs.loop_interval_sec || '30' }}
-          LOOP_DURATION: ${{ github.event.inputs.loop_duration_sec || '870' }}
+          LOOP_DURATION: ${{ github.event.inputs.loop_duration_sec || '840' }}
         run: |
           mirror-monitor --data-dir monitor_data watch \
             --loop-interval "${LOOP_INTERVAL}" \
@@ -93,9 +92,9 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           REASON: ${{ (steps.watch.outputs.is_bootstrap == 'true' || steps.watch.outputs.changes_count != '0') && steps.watch.outputs.trigger_reason || 'manual_force_track' }}
         run: |
-          QUEUED=$(gh run list --workflow track-sjtu-sync.yml --status queued --json databaseId --jq 'length')
+          QUEUED=$(gh run list --workflow track-sjtu-sync.yml --limit 10 --json status --jq '[.[] | select(.status=="queued" or .status=="pending" or .status=="waiting")] | length')
           if [[ "${QUEUED}" -gt 0 ]]; then
-            echo "track-sjtu-sync.yml already has ${QUEUED} queued run(s); skipping duplicate dispatch."
+            echo "track-sjtu-sync.yml already has ${QUEUED} queued/pending run(s); skipping duplicate dispatch."
             exit 0
           fi
           echo "Dispatching track-sjtu-sync.yml (reason=${REASON})..."

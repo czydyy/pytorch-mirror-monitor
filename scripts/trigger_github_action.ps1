@@ -45,9 +45,9 @@ try {
     }
 
     if ($Mode -eq "step1") {
-        $queued = (& $gh run list -R $Repo --workflow watch-official.yml --status queued --json databaseId --jq "length" 2>&1 | Out-String).Trim()
-        if ($LASTEXITCODE -eq 0 -and $queued -match "^\d+$" -and [int]$queued -gt 0) {
-            Write-Log "SKIP: watch-official.yml already has $queued queued run(s)."
+        $pending = (& $gh run list -R $Repo --workflow watch-official.yml --limit 10 --json status --jq '[.[] | select(.status=="queued" or .status=="pending" or .status=="waiting")] | length' 2>&1 | Out-String).Trim()
+        if ($LASTEXITCODE -eq 0 -and $pending -match "^\d+$" -and [int]$pending -gt 0) {
+            Write-Log "SKIP: watch-official.yml already has $pending queued/pending run(s)."
             exit 0
         }
         $out = (& $gh workflow run watch-official.yml -R $Repo --ref main 2>&1 | Out-String).Trim()

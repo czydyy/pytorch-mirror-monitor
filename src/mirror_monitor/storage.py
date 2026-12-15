@@ -20,7 +20,7 @@ class MonitorStorage:
       - Step 1 (watch-official) ONLY writes:
           state/official_snapshot.json, state/sjtu_lug_state.json,
           inbox/*.json, data/watch_runs.jsonl, data/sjtu_sync_cycles.jsonl,
-          reports/sjtu_sync_cycles.md
+          data/sjtu_health.jsonl, reports/sjtu_sync_cycles.md
       - Step 2 (track-sjtu-sync) ONLY writes:
           state/pending_sync.json, data/events.jsonl, data/full_diffs.jsonl,
           data/daily/*.json, data/history/*.json, data/availability.jsonl,
@@ -44,6 +44,7 @@ class MonitorStorage:
         self.pending_sync_path = self.state_dir / "pending_sync.json"
         self.watch_runs_path = self.logs_dir / "watch_runs.jsonl"
         self.sjtu_sync_cycles_path = self.logs_dir / "sjtu_sync_cycles.jsonl"
+        self.sjtu_health_path = self.logs_dir / "sjtu_health.jsonl"
         self.events_path = self.logs_dir / "events.jsonl"
         self.full_diffs_path = self.logs_dir / "full_diffs.jsonl"
         self.availability_path = self.logs_dir / "availability.jsonl"
@@ -244,6 +245,12 @@ class MonitorStorage:
 
     def read_sjtu_sync_cycles(self) -> list[dict[str, Any]]:
         return self._read_jsonl(self.sjtu_sync_cycles_path)
+
+    def append_sjtu_health(self, record: dict[str, Any]) -> None:
+        self._append_jsonl(self.sjtu_health_path, record)
+
+    def read_sjtu_health(self) -> list[dict[str, Any]]:
+        return self._read_jsonl(self.sjtu_health_path)
 
     def write_sjtu_cycles_report(self, md: str) -> None:
         self.ensure_dirs()

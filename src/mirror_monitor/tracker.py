@@ -271,7 +271,10 @@ async def run_watch_official(
     is_bootstrap = prev_snapshot is None
     lug_state = storage.load_sjtu_lug_state()
     lug_events_added = 0
+    health_probes_done = 0
+    health_probe_errors = 0
     last_lug_poll_monotonic: float | None = None
+    last_health_poll_monotonic: float | None = None
 
     ticks = 0
     total_304 = 0
@@ -286,7 +289,7 @@ async def run_watch_official(
             tick_start = time.perf_counter()
             ticks += 1
 
-            # Periodically collect SJTU lug worker status (tick 1 + every sjtu_lug_poll_interval_sec)
+            # Poll SJTU lug worker status every 60s to capture running -> idle duration & exact cycle
             if (
                 last_lug_poll_monotonic is None
                 or (tick_start - last_lug_poll_monotonic) >= config.sjtu_lug_poll_interval_sec
@@ -297,6 +300,29 @@ async def run_watch_official(
                     storage.append_sjtu_sync_cycles(new_lug_events)
                     lug_events_added += len(new_lug_events)
                     logger.info("Recorded %d SJTU lug sync-cycle event(s)", len(new_lug_events))
+
+            # Lightweight SJTU /pytorch-wheels/cpu/ SLA health probe every 5 min (300s)
+            if (
+                last_health_poll_monotonic is None
+                or (tick_start - last_health_poll_monotonic) >= config.sjtu_health_poll_interval_sec
+            ):
+                h_res = await client.fetch_html(config.sjtu_url, host_group="sjtu")
+                last_health_poll_monotonic = time.perf_counter()
+                h_ok = h_res.status == 200
+                h_pkg_count = len(parse_root_index(h_res.text)) if h_ok else 0
+                if not h_ok:
+                    health_probe_errors += 1
+                health_probes_done += 1
+                storage.append_sjtu_health(
+                    {
+                        "probed_at": utc_now_iso(),
+                        "status": h_res.status,
+                        "ok": h_ok,
+                        "elapsed_ms": h_res.elapsed_ms,
+                        "sjtu_pkg_count": h_pkg_count,
+                        "error": h_res.error,
+                    }
+                )
 
             try:
                 curr_snapshot, tick_changes, last_tick_info = await _watch_single_tick(client, config, prev_snapshot)
@@ -351,11 +377,13 @@ async def run_watch_official(
     detected_at = last_tick_info.get("detected_at", utc_now_iso())
     if curr_snapshot is not None:
         storage.save_official_snapshot(curr_snapshot)
-    if lug_state:
-        storage.save_sjtu_lug_state(lug_state)
+    if lug_state or health_probes_done > 0:
+        if lug_state:
+            storage.save_sjtu_lug_state(lug_state)
         cycles_md = render_sjtu_sync_cycles_markdown(
             lug_state=lug_state,
             lug_cycles=storage.read_sjtu_sync_cycles(),
+            health_logs=storage.read_sjtu_health(),
         )
         storage.write_sjtu_cycles_report(cycles_md)
     inbox_path = storage.write_inbox_events(changes, batch_ts=detected_at)
@@ -386,6 +414,8 @@ async def run_watch_official(
         "changes_count": len(changes),
         "changed_packages": sorted({c.package for c in changes}),
         "sjtu_lug_events_added": lug_events_added,
+        "sjtu_health_probes": health_probes_done,
+        "sjtu_health_errors": health_probe_errors,
         "inbox_file": str(inbox_path.name) if inbox_path else "",
         "needs_track": needs_track,
         "trigger_reason": trigger_reason,
@@ -809,6 +839,7 @@ def _regenerate_reports(storage: MonitorStorage, latest_diff: dict[str, Any] | N
         availability_logs=storage.read_availability(),
         sjtu_lug_state=storage.load_sjtu_lug_state(),
         sjtu_sync_cycles=storage.read_sjtu_sync_cycles(),
+        sjtu_health_logs=storage.read_sjtu_health(),
     )
     latest_diff_md = render_latest_diff_markdown(latest_diff) if latest_diff else None
     storage.write_reports(summary_md, latest_diff_md)

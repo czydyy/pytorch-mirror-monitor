@@ -116,25 +116,51 @@ def _build_lug_stats_lines(
     return lines
 
 
+def _summarize_sjtu_health(health_logs: list[dict[str, Any]] | None) -> dict[str, Any]:
+    """Compute SJTU 24/7 lightweight root-index SLA and latency statistics."""
+    logs = health_logs or []
+    total = len(logs)
+    if total == 0:
+        return {"total": 0, "ok": 0, "sla_pct": "—", "p50_ms": None, "p95_ms": None, "max_ms": None, "errors": 0}
+    ok_logs = [x for x in logs if x.get("ok")]
+    latencies = [float(x["elapsed_ms"]) for x in ok_logs if x.get("elapsed_ms") is not None]
+    return {
+        "total": total,
+        "ok": len(ok_logs),
+        "errors": total - len(ok_logs),
+        "sla_pct": f"{(len(ok_logs) / total * 100):.2f}%",
+        "p50_ms": percentile(latencies, 50),
+        "p95_ms": percentile(latencies, 95),
+        "max_ms": round(max(latencies), 1) if latencies else None,
+    }
+
+
 def render_sjtu_sync_cycles_markdown(
     *,
     lug_state: dict[str, Any] | None,
     lug_cycles: list[dict[str, Any]],
+    health_logs: list[dict[str, Any]] | None = None,
 ) -> str:
     """Render standalone reports/sjtu_sync_cycles.md (owned by Step 1)."""
     now_str = _fmt_cst(utc_now_iso())
+    hs = _summarize_sjtu_health(health_logs)
     lines = [
-        "# 交大镜像站（SJTUG）索引同步频次实测报告",
+        "# 交大镜像站（SJTUG）索引同步频次与全天候可用率报告",
         "",
-        f"- **数据来源**：https://mirror.sjtu.edu.cn/lug/v1/manager/summary",
+        "- **同步状态来源**：https://mirror.sjtu.edu.cn/lug/v1/manager/summary（每 1 分钟采样）",
+        "- **可用率探活目标**：https://mirror.sjtu.edu.cn/pytorch-wheels/cpu/（每 5 分钟轻量探活）",
         f"- **更新时间（UTC+8）**：`{now_str}`",
-        "- **说明**：通过持续采集交大 `lug` 公开状态接口中各同步 Worker 的 `LastFinished` 跳变，无需等待官方发版即可精确统计交大索引的真实更新周期与任务健康度。",
         "",
-        "## 一、同步周期汇总",
+        "## 一、全天候可用率（SLA）实测",
+        "",
+        f"- **累计探活次数**：`{hs['total']}` 次 ｜ **可用率**：`{hs['sla_pct']}`（成功 `{hs['ok']}` / 异常 `{hs['errors']}`）",
+        f"- **响应耗时（GitHub Runner 测点）**：P50 `{hs['p50_ms'] or '—'} ms` ｜ P95 `{hs['p95_ms'] or '—'} ms` ｜ 最大 `{hs['max_ms'] or '—'} ms`",
+        "",
+        "## 二、同步周期汇总",
         "",
     ]
     lines.extend(_build_lug_stats_lines(lug_state, lug_cycles))
-    lines.extend(["", "---", "", "## 二、最近 50 次同步完成 / 失败记录", ""])
+    lines.extend(["", "---", "", "## 三、最近 50 次同步完成 / 失败记录", ""])
 
     if not lug_cycles:
         lines.append("暂无记录。")
@@ -162,6 +188,7 @@ def render_summary_markdown(
     availability_logs: list[dict[str, Any]],
     sjtu_lug_state: dict[str, Any] | None = None,
     sjtu_sync_cycles: list[dict[str, Any]] | None = None,
+    sjtu_health_logs: list[dict[str, Any]] | None = None,
 ) -> str:
     """Render the main replaceability dashboard reports/summary.md."""
     now_str = _fmt_cst(utc_now_iso())
@@ -196,6 +223,7 @@ def render_summary_markdown(
     total_polls = len(availability_logs)
     ok_polls = sum(1 for a in availability_logs if a.get("ok"))
     poll_avail_pct = f"{(ok_polls / total_polls * 100):.2f}%" if total_polls else "—"
+    hs = _summarize_sjtu_health(sjtu_health_logs)
 
     # Automated replaceability assessment
     risks: list[str] = []
@@ -224,7 +252,7 @@ def render_summary_markdown(
         f"- **更新时间（UTC+8）**：`{now_str}`",
         f"- **评估结论**：{verdict}",
         f"- **第一步探测总轮次**：`{len(watch_runs)}` 次 ｜ **全量比对总次数**：`{total_diffs}` 次（一致率 `{identical_diffs}/{total_diffs}`）｜ **每日兜底归档**：`{len(daily_diffs)}` 天（一致 `{daily_identical}/{len(daily_diffs)}`）",
-        f"- **交大高频追踪可用率**：`{poll_avail_pct}`（`{ok_polls}/{total_polls}` 轮无错）",
+        f"- **交大 5 分钟常态探活 SLA**：`{hs['sla_pct']}`（`{hs['ok']}/{hs['total']}`，P50 `{hs['p50_ms'] or '—'}ms` / P95 `{hs['p95_ms'] or '—'}ms`）｜ **高频追踪可用率**：`{poll_avail_pct}`（`{ok_polls}/{total_polls}`）",
         "",
         "---",
         "",

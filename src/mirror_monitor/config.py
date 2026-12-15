@@ -15,7 +15,8 @@ class MonitorConfig:
     sjtu_url: str = "https://mirror.sjtu.edu.cn/pytorch-wheels/cpu/"
     sjtu_lug_summary_url: str = "https://mirror.sjtu.edu.cn/lug/v1/manager/summary"
     sjtu_lug_workers: tuple[str, ...] = ("pytorch-wheels", "pypi-packages")
-    sjtu_lug_poll_interval_sec: int = 300  # Poll lug status once every 5 min during watch loop
+    sjtu_lug_poll_interval_sec: int = 60     # Poll lug status every 1 min to catch running -> idle duration
+    sjtu_health_poll_interval_sec: int = 300 # Lightweight SLA health probe to SJTU /cpu/ every 5 min
 
     # Directory containing state/, inbox/, data/, and reports/
     data_dir: Path = Path("monitor_data")
@@ -51,6 +52,7 @@ class MonitorConfig:
             sjtu_url=os.getenv("MONITOR_SJTU_URL", cls.sjtu_url).rstrip("/") + "/",
             sjtu_lug_summary_url=os.getenv("MONITOR_SJTU_LUG_URL", cls.sjtu_lug_summary_url),
             sjtu_lug_poll_interval_sec=int(os.getenv("MONITOR_SJTU_LUG_POLL_INTERVAL_SEC", str(cls.sjtu_lug_poll_interval_sec))),
+            sjtu_health_poll_interval_sec=int(os.getenv("MONITOR_SJTU_HEALTH_POLL_INTERVAL_SEC", str(cls.sjtu_health_poll_interval_sec))),
             data_dir=data_dir or Path(os.getenv("MONITOR_DATA_DIR", str(cls.data_dir))),
             official_concurrency=int(os.getenv("MONITOR_OFFICIAL_CONCURRENCY", str(cls.official_concurrency))),
             sjtu_concurrency=int(os.getenv("MONITOR_SJTU_CONCURRENCY", str(cls.sjtu_concurrency))),

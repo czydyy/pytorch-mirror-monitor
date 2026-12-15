@@ -81,9 +81,14 @@ def test_process_lug_summary_baseline_sync_and_failure():
     assert by_w["pypi-packages"]["consecutive_failures"] == 1
 
     all_events = ev1 + ev3
-    cycles_md = render_sjtu_sync_cycles_markdown(lug_state=st3, lug_cycles=all_events)
+    health_samples = [
+        {"probed_at": "2026-12-15T11:55:00Z", "status": 200, "ok": True, "elapsed_ms": 310.0, "sjtu_pkg_count": 113, "error": ""},
+        {"probed_at": "2026-12-15T12:00:00Z", "status": 502, "ok": False, "elapsed_ms": 500.0, "sjtu_pkg_count": 0, "error": "HTTP 502"},
+    ]
+    cycles_md = render_sjtu_sync_cycles_markdown(lug_state=st3, lug_cycles=all_events, health_logs=health_samples)
     assert "pytorch-wheels" in cycles_md
     assert "4h 0m" in cycles_md
+    assert "50.00%" in cycles_md
 
     summary_md = render_summary_markdown(
         watch_runs=[],
@@ -93,6 +98,8 @@ def test_process_lug_summary_baseline_sync_and_failure():
         availability_logs=[],
         sjtu_lug_state=st3,
         sjtu_sync_cycles=all_events,
+        sjtu_health_logs=health_samples,
     )
     assert "交大后台同步频次实测" in summary_md
     assert "4h 0m" in summary_md
+    assert "50.00%" in summary_md
