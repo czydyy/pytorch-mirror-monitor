@@ -5,6 +5,11 @@ on:
     # Run every 10 minutes on off-peak minutes to minimize GitHub Actions cron jitter
     - cron: "3,13,23,33,43,53 * * * *"
   workflow_dispatch:
+    inputs:
+      force_track:
+        description: "Force-dispatch Step 2 even when no official change is detected"
+        required: false
+        default: "false"
 
 permissions:
   contents: write
@@ -20,10 +25,10 @@ jobs:
     timeout-minutes: 10
     steps:
       - name: Checkout code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7
         with:
           python-version: "3.12"
           cache: "pip"
@@ -49,19 +54,29 @@ jobs:
             "chore(watch): pkgs=${{ steps.watch.outputs.official_pkg_count }} changes=${{ steps.watch.outputs.changes_count }}"
 
       - name: Trigger Step 2 (Full Diff + 60s SJTU Sync Tracker) if needed
-        if: steps.watch.outputs.needs_track == 'true'
+        if: steps.watch.outputs.needs_track == 'true' || github.event.inputs.force_track == 'true'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REASON: ${{ steps.watch.outputs.needs_track == 'true' && steps.watch.outputs.trigger_reason || 'manual_force_track' }}
         run: |
           QUEUED=$(gh run list --workflow track-sjtu-sync.yml --status queued --json databaseId --jq 'length')
           if [[ "${QUEUED}" -gt 0 ]]; then
             echo "track-sjtu-sync.yml already has ${QUEUED} queued run(s); skipping duplicate dispatch."
             exit 0
           fi
-          echo "Dispatching track-sjtu-sync.yml (reason=${{ steps.watch.outputs.trigger_reason }})..."
-          gh workflow run track-sjtu-sync.yml \
-            -f trigger_reason="${{ steps.watch.outputs.trigger_reason }}" \
-            -f skip_full_diff="false"
+          echo "Dispatching track-sjtu-sync.yml (reason=${REASON})..."
+          for attempt in 1 2 3; do
+            if gh workflow run track-sjtu-sync.yml --ref main \
+              -f trigger_reason="${REASON}" \
+              -f skip_full_diff="false"; then
+              echo "Dispatched track-sjtu-sync.yml successfully on attempt ${attempt}."
+              exit 0
+            fi
+            echo "Dispatch failed on attempt ${attempt}; retrying in $((attempt * 5))s..."
+            sleep $((attempt * 5))
+          done
+          echo "Failed to dispatch track-sjtu-sync.yml after 3 attempts." >&2
+          exit 1
 
       - name: Write job summary
         run: |

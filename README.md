@@ -3,8 +3,8 @@
 持续跟踪 **PyTorch 官方 CPU 源**（https://download.pytorch.org/whl/cpu/ ）与 **上海交通大学镜像源**（https://mirror.sjtu.edu.cn/pytorch-wheels/cpu/ ）的**动态变化、同步延迟、同步周期与文件可下载性**，用长期实测数据验证交大镜像源能否 100% 安全替代官方源。
 
 > 📊 **实时评估报告**（运行后自动生成在 `data` 分支）：
-> - 综合评估与同步周期报告：`data` 分支 `reports/summary.md`
-> - 最近一次全量比对明细：`data` 分支 `reports/latest_diff.md`
+> - [综合评估与同步周期报告 (`data/reports/summary.md`)](https://github.com/czydyy/pytorch-mirror-monitor/blob/data/reports/summary.md)
+> - [最近一次全量比对明细 (`data/reports/latest_diff.md`)](https://github.com/czydyy/pytorch-mirror-monitor/blob/data/reports/latest_diff.md)
 
 ---
 
