@@ -1,4 +1,6 @@
 .venv/
+node_modules/
+.wrangler/
 __pycache__/
 *.py[cod]
 *.egg-info/
@@ -6,5 +8,6 @@ dist/
 build/
 .pytest_cache/
 monitor_data/
+logs/
 *.tmp
 .DS_Store

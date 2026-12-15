@@ -39,6 +39,13 @@ async function dispatchWorkflow(env, workflowFile, inputs = {}) {
 }
 
 export default {
+  async fetch() {
+    return new Response("pytorch-mirror-monitor-cron: ok\n", {
+      status: 200,
+      headers: { "content-type": "text/plain; charset=utf-8" },
+    });
+  },
+
   async scheduled(event, env, ctx) {
     if (!env.GITHUB_TOKEN) {
       throw new Error("Missing GITHUB_TOKEN secret in Cloudflare Worker");
