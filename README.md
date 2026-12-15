@@ -4,7 +4,9 @@
 
 > 📊 **实时评估报告**（运行后自动生成在 `data` 分支）：
 > - [综合评估与同步周期报告 (`data/reports/summary.md`)](https://github.com/czydyy/pytorch-mirror-monitor/blob/data/reports/summary.md)
+> - [交大索引同步频次实测 (`data/reports/sjtu_sync_cycles.md`)](https://github.com/czydyy/pytorch-mirror-monitor/blob/data/reports/sjtu_sync_cycles.md)
 > - [最近一次全量比对明细 (`data/reports/latest_diff.md`)](https://github.com/czydyy/pytorch-mirror-monitor/blob/data/reports/latest_diff.md)
+> - ⏱️ **免漏跑外部定时触发指南**：见 [`docs/external-cron-setup.md`](docs/external-cron-setup.md)（支持 cron-job.org / Cloudflare Workers）
 
 ---
 
@@ -40,8 +42,11 @@
 | 文件路径（`data` 分支） | 写入方 | 用途 |
 | :--- | :--- | :--- |
 | `state/official_snapshot.json` | Step 1 | 官方全量包基线快照（含 `ETag` 与语义哈希） |
+| `state/sjtu_lug_state.json` | Step 1 | 交大 `lug` 同步 Worker 最近状态快照 |
 | `inbox/*.json` | Step 1 写 / Step 2 消费 | 变更交接队列 |
 | `data/watch_runs.jsonl` | Step 1 | 每轮轻探耗时、304 命中率与变更日志 |
+| `data/sjtu_sync_cycles.jsonl` | Step 1 | 交大 `pytorch-wheels` / `pypi-packages` 每次同步完成时间与间隔流水 |
+| `reports/sjtu_sync_cycles.md` | Step 1 | 交大索引真实同步频次与失败统计报告（实时更新） |
 | `state/pending_sync.json` | Step 2 | 当前正在 60s 追踪中的变更队列 |
 | `data/events.jsonl` | Step 2 | 已闭环变更的完整 `T0/T1/T2/T3` 延迟流水 |
 | `data/full_diffs.jsonl` | Step 2 | 历次全量双源比对汇总流水（精简索引） |

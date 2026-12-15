@@ -18,11 +18,14 @@ class MonitorStorage:
 
     File ownership design (zero git merge conflicts across concurrent workflows):
       - Step 1 (watch-official) ONLY writes:
-          state/official_snapshot.json, inbox/*.json, data/watch_runs.jsonl
+          state/official_snapshot.json, state/sjtu_lug_state.json,
+          inbox/*.json, data/watch_runs.jsonl, data/sjtu_sync_cycles.jsonl,
+          reports/sjtu_sync_cycles.md
       - Step 2 (track-sjtu-sync) ONLY writes:
           state/pending_sync.json, data/events.jsonl, data/full_diffs.jsonl,
-          data/availability.jsonl, reports/summary.md, reports/latest_diff.md
-          (and removes consumed inbox/*.json files)
+          data/daily/*.json, data/history/*.json, data/availability.jsonl,
+          reports/summary.md, reports/latest_diff.md, reports/daily/*.md,
+          reports/history/*.md (and removes consumed inbox/*.json files)
     """
 
     def __init__(self, data_dir: Path) -> None:
@@ -37,13 +40,16 @@ class MonitorStorage:
         self.history_reports_dir = self.reports_dir / "history"
 
         self.official_snapshot_path = self.state_dir / "official_snapshot.json"
+        self.sjtu_lug_state_path = self.state_dir / "sjtu_lug_state.json"
         self.pending_sync_path = self.state_dir / "pending_sync.json"
         self.watch_runs_path = self.logs_dir / "watch_runs.jsonl"
+        self.sjtu_sync_cycles_path = self.logs_dir / "sjtu_sync_cycles.jsonl"
         self.events_path = self.logs_dir / "events.jsonl"
         self.full_diffs_path = self.logs_dir / "full_diffs.jsonl"
         self.availability_path = self.logs_dir / "availability.jsonl"
         self.summary_report_path = self.reports_dir / "summary.md"
         self.latest_diff_report_path = self.reports_dir / "latest_diff.md"
+        self.sjtu_cycles_report_path = self.reports_dir / "sjtu_sync_cycles.md"
 
     def ensure_dirs(self) -> None:
         for d in (
@@ -219,6 +225,29 @@ class MonitorStorage:
 
     def read_availability(self) -> list[dict[str, Any]]:
         return self._read_jsonl(self.availability_path)
+
+    def load_sjtu_lug_state(self) -> dict[str, Any]:
+        if not self.sjtu_lug_state_path.exists():
+            return {}
+        return json.loads(self.sjtu_lug_state_path.read_text(encoding="utf-8"))
+
+    def save_sjtu_lug_state(self, state: dict[str, Any]) -> None:
+        self.ensure_dirs()
+        self._atomic_write_text(
+            self.sjtu_lug_state_path,
+            json.dumps(state, ensure_ascii=False, indent=2) + "\n",
+        )
+
+    def append_sjtu_sync_cycles(self, events: list[dict[str, Any]]) -> None:
+        for ev in events:
+            self._append_jsonl(self.sjtu_sync_cycles_path, ev)
+
+    def read_sjtu_sync_cycles(self) -> list[dict[str, Any]]:
+        return self._read_jsonl(self.sjtu_sync_cycles_path)
+
+    def write_sjtu_cycles_report(self, md: str) -> None:
+        self.ensure_dirs()
+        self._atomic_write_text(self.sjtu_cycles_report_path, md)
 
     # --- Reports ---
 

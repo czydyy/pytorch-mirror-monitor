@@ -66,6 +66,93 @@ def _infer_sync_cycle(events: list[SyncTrackItem]) -> str:
     return f"观测到 {len(batches)} 次同步批次（间隔均 > 24h，受官方发版节奏影响）；高发时段（UTC+8）：{top_hours}"
 
 
+def _build_lug_stats_lines(
+    lug_state: dict[str, Any] | None,
+    lug_cycles: list[dict[str, Any]] | None,
+) -> list[str]:
+    """Build reusable Markdown lines summarizing SJTU lug worker sync frequencies."""
+    workers_state = (lug_state or {}).get("workers", {})
+    events = lug_cycles or []
+    worker_names = sorted(set(workers_state.keys()) | {str(e.get("worker", "")) for e in events if e.get("worker")})
+    if not worker_names:
+        return ["暂未采集到交大 `lug` 同步状态数据。"]
+
+    lines: list[str] = [
+        "| Worker | 当前状态 | 最近同步完成 (UTC+8) | 最近结果 / 连续失败 | 观测同步次数 | 实测同步周期 (最小 / P50 / P95 / 最大) | 高发完成时段 (UTC+8) |",
+        "| :--- | :---: | :--- | :---: | ---: | :---: | :--- |",
+    ]
+    for w in worker_names:
+        st = workers_state.get(w, {})
+        w_syncs = [e for e in events if e.get("worker") == w and e.get("event_kind") == "sync_finished"]
+        intervals = [
+            float(e["interval_sec"])
+            for e in w_syncs
+            if e.get("interval_sec") is not None and float(e["interval_sec"]) > 0
+        ]
+        if intervals:
+            cycle_str = (
+                f"{_fmt_duration(min(intervals))} / "
+                f"{_fmt_duration(percentile(intervals, 50))} / "
+                f"{_fmt_duration(percentile(intervals, 95))} / "
+                f"{_fmt_duration(max(intervals))}"
+            )
+        else:
+            cycle_str = "样本累计中（需 ≥ 2 次完成）"
+
+        # Hour distribution across both baseline + sync_finished timestamps
+        finished_ts = [
+            parse_iso_utc(e.get("last_finished"))
+            for e in events
+            if e.get("worker") == w and e.get("event_kind") in ("baseline", "sync_finished")
+        ]
+        hour_counts = Counter(dt.astimezone(CST).hour for dt in finished_ts if dt is not None)
+        top_hours = ", ".join(f"{h:02d}:xx({c})" for h, c in hour_counts.most_common(4)) or "—"
+
+        state_label = st.get("state") or ("idle" if st.get("idle", True) else "running")
+        outcome_label = f"{st.get('outcome') or '—'} / {st.get('consecutive_failures', 0)}"
+        lines.append(
+            f"| `{w}` | `{state_label}` | {_fmt_cst(st.get('last_finished'))} | `{outcome_label}` | {len(w_syncs)} | {cycle_str} | {top_hours} |"
+        )
+    return lines
+
+
+def render_sjtu_sync_cycles_markdown(
+    *,
+    lug_state: dict[str, Any] | None,
+    lug_cycles: list[dict[str, Any]],
+) -> str:
+    """Render standalone reports/sjtu_sync_cycles.md (owned by Step 1)."""
+    now_str = _fmt_cst(utc_now_iso())
+    lines = [
+        "# 交大镜像站（SJTUG）索引同步频次实测报告",
+        "",
+        f"- **数据来源**：https://mirror.sjtu.edu.cn/lug/v1/manager/summary",
+        f"- **更新时间（UTC+8）**：`{now_str}`",
+        "- **说明**：通过持续采集交大 `lug` 公开状态接口中各同步 Worker 的 `LastFinished` 跳变，无需等待官方发版即可精确统计交大索引的真实更新周期与任务健康度。",
+        "",
+        "## 一、同步周期汇总",
+        "",
+    ]
+    lines.extend(_build_lug_stats_lines(lug_state, lug_cycles))
+    lines.extend(["", "---", "", "## 二、最近 50 次同步完成 / 失败记录", ""])
+
+    if not lug_cycles:
+        lines.append("暂无记录。")
+    else:
+        lines.extend(
+            [
+                "| 观测时间 (UTC+8) | Worker | 事件 | 本次完成时间 (UTC+8) | 距上次间隔 | 观测运行耗时 | 结果 | 连续失败 |",
+                "| :--- | :--- | :--- | :--- | ---: | ---: | :---: | ---: |",
+            ]
+        )
+        for ev in reversed(lug_cycles[-50:]):
+            lines.append(
+                f"| {_fmt_cst(ev.get('observed_at'))} | `{ev.get('worker', '')}` | `{ev.get('event_kind', '')}` | {_fmt_cst(ev.get('last_finished'))} | {_fmt_duration(ev.get('interval_sec'))} | {_fmt_duration(ev.get('observed_run_duration_sec'))} | `{ev.get('outcome', '')}` | {ev.get('consecutive_failures', 0)} |"
+            )
+    lines.append("")
+    return "\n".join(lines)
+
+
 def render_summary_markdown(
     *,
     watch_runs: list[dict[str, Any]],
@@ -73,6 +160,8 @@ def render_summary_markdown(
     pending_items: list[SyncTrackItem],
     full_diffs: list[dict[str, Any]],
     availability_logs: list[dict[str, Any]],
+    sjtu_lug_state: dict[str, Any] | None = None,
+    sjtu_sync_cycles: list[dict[str, Any]] | None = None,
 ) -> str:
     """Render the main replaceability dashboard reports/summary.md."""
     now_str = _fmt_cst(utc_now_iso())
@@ -151,7 +240,11 @@ def render_summary_markdown(
         f"| 索引同步延迟 (`T2 - T1` 相对本程序检出时间) | {len(idx_lags_detect)} | {_fmt_duration(min(idx_lags_detect) if idx_lags_detect else None)} | {_fmt_duration(percentile(idx_lags_detect, 50))} | {_fmt_duration(percentile(idx_lags_detect, 95))} | {_fmt_duration(max(idx_lags_detect) if idx_lags_detect else None)} |",
         f"| S3 文件落盘延迟 (`T3 - T2` 相对索引同步) | {len(s3_lags)} | {_fmt_duration(min(s3_lags) if s3_lags else None)} | {_fmt_duration(percentile(s3_lags, 50))} | {_fmt_duration(percentile(s3_lags, 95))} | {_fmt_duration(max(s3_lags) if s3_lags else None)} |",
         "",
+        "### 交大后台同步频次实测（源自交大 `lug` 状态接口，详见 [sjtu_sync_cycles.md](sjtu_sync_cycles.md)）",
+        "",
     ]
+    lines.extend(_build_lug_stats_lines(sjtu_lug_state, sjtu_sync_cycles))
+    lines.append("")
 
     # Pending items section
     lines.extend(["---", "", f"## 二、当前正在高频追踪中的变更（{len(pending_items)} 条）", ""])
