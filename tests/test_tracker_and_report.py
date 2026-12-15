@@ -1,0 +1,184 @@
+"""Unit tests for 60s sync state machine (404 window, fallback, S3 cache) and Markdown reports."""
+
+from __future__ import annotations
+
+import asyncio
+from pathlib import Path
+
+from mirror_monitor.config import MonitorConfig
+from mirror_monitor.http_client import FetchResult
+from mirror_monitor.models import ArtifactProbeResult, SyncTrackItem
+from mirror_monitor.report import render_latest_diff_markdown, render_summary_markdown
+from mirror_monitor.storage import MonitorStorage
+from mirror_monitor.tracker import _poll_once, merge_pending_items
+
+
+class FakeHttpClient:
+    """Deterministic fake client to test multi-tick SJTU sync transitions."""
+
+    def __init__(self, script: list[dict]) -> None:
+        self.script = script
+        self.step = 0
+
+    def advance(self) -> None:
+        self.step += 1
+
+    async def fetch_html(self, url: str, *, host_group: str, etag: str | None = None, max_redirects: int = 4) -> FetchResult:
+        state = self.script[min(self.step, len(self.script) - 1)]
+        html = state["pages"].get(url)
+        if html is None:
+            return FetchResult(url=url, final_url=url, status=404, elapsed_ms=20.0, error="HTTP 404")
+        return FetchResult(url=url, final_url=url, status=200, text=html, elapsed_ms=25.0)
+
+    async def probe_artifact(self, url: str, *, host_group: str = "sjtu", max_hops: int = 6) -> ArtifactProbeResult:
+        state = self.script[min(self.step, len(self.script) - 1)]
+        probe = state["probes"][url]
+        return ArtifactProbeResult(
+            probed_at=state["now"],
+            initial_url=url,
+            final_url=probe["final_url"],
+            final_status=probe["status"],
+            hop_count=probe.get("hops", 2),
+            redirect_chain=[],
+            classification=probe["classification"],
+            content_length=probe.get("cl"),
+            elapsed_ms=50.0,
+        )
+
+
+def test_poll_lifecycle_404_window_to_s3_cached():
+    cfg = MonitorConfig(data_dir=Path("unused"))
+    pkg_url = "https://mirror.sjtu.edu.cn/pytorch-wheels/cpu/torch/"
+    whl_url = "https://mirror.sjtu.edu.cn/pytorch-wheels/cpu/torch-2.16.0+cpu.whl"
+    meta_url = whl_url + ".metadata"
+
+    item = SyncTrackItem(
+        event_id="ev1",
+        change_type="file_added",
+        package="torch",
+        filename="torch-2.16.0+cpu.whl",
+        expected_sha256="deadbeef",
+        expected_core_metadata="sha256=cafebabe",
+        official_upload_time="2026-12-15T01:00:00Z",
+        official_detected_at="2026-12-15T01:05:00Z",
+        probe_artifact=True,
+    )
+
+    sjtu_html_with_file = (
+        '<a href="/pytorch-wheels/cpu/torch-2.16.0+cpu.whl#sha256=deadbeef" '
+        'data-core-metadata="sha256=cafebabe">torch-2.16.0+cpu.whl</a>'
+    )
+
+    fake = FakeHttpClient(
+        [
+            # Tick 1: SJTU index does not have the file yet
+            {"now": "2026-12-15T01:06:00Z", "pages": {pkg_url: "<html><body></body></html>"}, "probes": {}},
+            # Tick 2: SJTU index has it, but .whl returns 404 (dangerous window!) and .metadata redirects upstream
+            {
+                "now": "2026-12-15T01:10:00Z",
+                "pages": {pkg_url: sjtu_html_with_file},
+                "probes": {
+                    whl_url: {"final_url": whl_url, "status": 404, "classification": "broken_404"},
+                    meta_url: {
+                        "final_url": "https://download.pytorch.org/whl/cpu/torch-2.16.0+cpu.whl.metadata",
+                        "status": 200,
+                        "classification": "fallback_upstream",
+                    },
+                },
+            },
+            # Tick 3: SJTU .whl now serves 200 from s3.jcloud.sjtu.edu.cn!
+            {
+                "now": "2026-12-15T01:15:00Z",
+                "pages": {pkg_url: sjtu_html_with_file},
+                "probes": {
+                    whl_url: {
+                        "final_url": "https://s3.jcloud.sjtu.edu.cn/bucket/pytorch-wheels/cpu/torch-2.16.0+cpu.whl",
+                        "status": 200,
+                        "classification": "cached_sjtu_s3",
+                        "cl": 200000000,
+                    },
+                },
+            },
+        ]
+    )
+
+    async def _run():
+        p1, f1, _ = await _poll_once(fake, cfg, [item])
+        assert len(p1) == 1 and len(f1) == 0
+        assert p1[0].sjtu_index_synced_at == ""
+
+        fake.advance()
+        p2, f2, _ = await _poll_once(fake, cfg, p1)
+        assert len(p2) == 1 and len(f2) == 0
+        assert p2[0].status == "index_synced"
+        assert p2[0].broken_404_count == 1
+        assert p2[0].metadata_probe_classification == "fallback_upstream"
+
+        fake.advance()
+        p3, f3, _ = await _poll_once(fake, cfg, p2)
+        assert len(p3) == 0 and len(f3) == 1
+        done = f3[0]
+        assert done.status == "completed"
+        assert done.last_artifact_classification == "cached_sjtu_s3"
+        assert done.broken_404_count == 1
+        assert done.broken_404_duration_sec == 300.0
+        return done
+
+    completed = asyncio.run(_run())
+    md = render_summary_markdown(
+        watch_runs=[{"run_at": "2026-12-15T01:05:00Z"}],
+        completed_events=[completed],
+        pending_items=[],
+        full_diffs=[],
+        availability_logs=[{"ok": True}],
+    )
+    assert "torch-2.16.0+cpu.whl" in md
+    assert "404" in md
+
+
+def test_storage_inbox_handoff_and_dedup(tmp_path: Path):
+    storage = MonitorStorage(tmp_path)
+    it1 = SyncTrackItem(
+        event_id="e1",
+        change_type="file_added",
+        package="torch",
+        filename="a.whl",
+        expected_sha256="abc",
+        official_upload_time="2026-12-15T00:00:00Z",
+        official_detected_at="2026-12-15T00:05:00Z",
+    )
+    it2 = SyncTrackItem(
+        event_id="e2",
+        change_type="drift_missing_in_sjtu",
+        package="torch",
+        filename="a.whl",
+        expected_sha256="abc",
+        official_detected_at="2026-12-15T00:06:00Z",
+    )
+    storage.write_inbox_events([it1], batch_ts="2026-12-15T00:05:00Z")
+    assert storage.has_pending_work() is True
+
+    consumed = storage.consume_inbox_events()
+    assert len(consumed) == 1
+    assert storage.list_inbox_files() == []
+
+    merged = merge_pending_items(consumed, [it2])
+    assert len(merged) == 1
+    assert merged[0].official_upload_time == "2026-12-15T00:00:00Z"
+
+    latest_md = render_latest_diff_markdown(
+        {
+            "run_at": "2026-12-15T00:06:00Z",
+            "trigger_reason": "test",
+            "elapsed_sec": 1.2,
+            "content_identical": True,
+            "official_pkg_count": 113,
+            "sjtu_pkg_count": 113,
+            "missing_pkgs_in_sjtu": [],
+            "extra_pkgs_in_sjtu": [],
+            "totals": {"off_links": 10, "sjtu_links": 10, "off_unique": 10, "sjtu_unique": 10, "off_core_meta": 5, "sjtu_core_meta": 5, "off_upload_time": 5, "sjtu_upload_time": 0},
+            "latency_ms": {"official_p50": 100, "official_p95": 200, "sjtu_p50": 150, "sjtu_p95": 300},
+            "routes": {"official": {}, "sjtu": {}},
+        }
+    )
+    assert "完全一致" in latest_md

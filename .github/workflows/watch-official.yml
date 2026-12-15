@@ -1,0 +1,73 @@
+name: Step 1 - Watch Official PyTorch CPU Index
+
+on:
+  schedule:
+    # Run every 10 minutes on off-peak minutes to minimize GitHub Actions cron jitter
+    - cron: "3,13,23,33,43,53 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: watch-official
+  cancel-in-progress: false
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+          cache-dependency-path: pyproject.toml
+
+      - name: Install package
+        run: pip install -e .
+
+      - name: Checkout data branch
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: bash scripts/sync_data_branch.sh pull monitor_data
+
+      - name: Probe official CPU index dynamically
+        id: watch
+        run: mirror-monitor --data-dir monitor_data watch
+
+      - name: Push updated official snapshot & inbox to data branch
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          bash scripts/sync_data_branch.sh push monitor_data \
+            "chore(watch): pkgs=${{ steps.watch.outputs.official_pkg_count }} changes=${{ steps.watch.outputs.changes_count }}"
+
+      - name: Trigger Step 2 (Full Diff + 60s SJTU Sync Tracker) if needed
+        if: steps.watch.outputs.needs_track == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          QUEUED=$(gh run list --workflow track-sjtu-sync.yml --status queued --json databaseId --jq 'length')
+          if [[ "${QUEUED}" -gt 0 ]]; then
+            echo "track-sjtu-sync.yml already has ${QUEUED} queued run(s); skipping duplicate dispatch."
+            exit 0
+          fi
+          echo "Dispatching track-sjtu-sync.yml (reason=${{ steps.watch.outputs.trigger_reason }})..."
+          gh workflow run track-sjtu-sync.yml \
+            -f trigger_reason="${{ steps.watch.outputs.trigger_reason }}" \
+            -f skip_full_diff="false"
+
+      - name: Write job summary
+        run: |
+          {
+            echo "### Step 1: Official Index Watch Result"
+            echo "- **Official packages (dynamic)**: \`${{ steps.watch.outputs.official_pkg_count }}\`"
+            echo "- **Detected changes**: \`${{ steps.watch.outputs.changes_count }}\`"
+            echo "- **Needs Step 2 tracking**: \`${{ steps.watch.outputs.needs_track }}\` (\`${{ steps.watch.outputs.trigger_reason }}\`)"
+          } >> "${GITHUB_STEP_SUMMARY}"

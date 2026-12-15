@@ -1,0 +1,85 @@
+name: Step 2 - Full Diff & 60s SJTU Sync Tracker
+
+on:
+  workflow_dispatch:
+    inputs:
+      trigger_reason:
+        description: "Why Step 2 was triggered"
+        required: false
+        default: "manual_dispatch"
+      skip_full_diff:
+        description: "Skip initial full comparison and only poll pending items"
+        required: false
+        default: "false"
+      poll_interval_sec:
+        description: "High-frequency polling interval in seconds"
+        required: false
+        default: "60"
+      max_duration_sec:
+        description: "Max tracking duration for this job in seconds (default 3h)"
+        required: false
+        default: "10800"
+  schedule:
+    # Daily safety-net full comparison at 02:17 UTC (10:17 UTC+8) to detect silent SJTU drift
+    - cron: "17 2 * * *"
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: sjtu-tracker
+  cancel-in-progress: false
+
+jobs:
+  track:
+    runs-on: ubuntu-latest
+    # 3h tracking budget + full diff + setup buffer
+    timeout-minutes: 210
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+          cache-dependency-path: pyproject.toml
+
+      - name: Install package
+        run: pip install -e .
+
+      - name: Checkout data branch
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: bash scripts/sync_data_branch.sh pull monitor_data
+
+      - name: Run dynamic full comparison & 60s SJTU sync tracking
+        id: track
+        env:
+          TRIGGER_REASON: ${{ github.event.inputs.trigger_reason || (github.event_name == 'schedule' && 'daily_full_audit' || 'manual') }}
+          SKIP_FULL_DIFF: ${{ github.event.inputs.skip_full_diff || 'false' }}
+          POLL_INTERVAL: ${{ github.event.inputs.poll_interval_sec || '60' }}
+          MAX_DURATION: ${{ github.event.inputs.max_duration_sec || '10800' }}
+        run: |
+          ARGS=(--data-dir monitor_data track --trigger-reason "${TRIGGER_REASON}" --poll-interval "${POLL_INTERVAL}" --max-duration "${MAX_DURATION}")
+          if [[ "${SKIP_FULL_DIFF}" == "true" ]]; then
+            ARGS+=(--skip-full-diff)
+          fi
+          mirror-monitor "${ARGS[@]}"
+
+      - name: Push tracking results & Markdown reports to data branch
+        if: always()
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          bash scripts/sync_data_branch.sh push monitor_data \
+            "chore(track): completed=${{ steps.track.outputs.completed_count || '0' }} pending=${{ steps.track.outputs.pending_remaining || '?' }}"
+
+      - name: Publish summary report to GitHub Step Summary
+        if: always()
+        run: |
+          if [[ -f monitor_data/reports/summary.md ]]; then
+            cat monitor_data/reports/summary.md >> "${GITHUB_STEP_SUMMARY}"
+          fi
