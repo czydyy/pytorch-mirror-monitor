@@ -220,6 +220,7 @@ def build_full_diff_record(
     sjtu_route_counts: dict[str, int] = {}
     off_latencies: list[float] = []
     sjtu_latencies: list[float] = []
+    packages_detail: list[dict[str, Any]] = []
 
     total_off_links = 0
     total_sjtu_links = 0
@@ -248,6 +249,9 @@ def build_full_diff_record(
         else:
             s_status, s_links, s_files, s_ms, s_err = (404, 0, {}, 0.0, "not in sjtu root")
 
+        o_pkg_routes: dict[str, int] = {}
+        s_pkg_routes: dict[str, int] = {}
+
         if o_status == 200:
             total_off_links += o_links
             total_off_unique += len(o_files)
@@ -257,6 +261,7 @@ def build_full_diff_record(
                 if rec.core_metadata:
                     total_off_core_meta += rec.occurrences
                 off_route_counts[rec.route_kind] = off_route_counts.get(rec.route_kind, 0) + rec.occurrences
+                o_pkg_routes[rec.route_kind] = o_pkg_routes.get(rec.route_kind, 0) + rec.occurrences
 
         if s_status == 200:
             total_sjtu_links += s_links
@@ -267,6 +272,33 @@ def build_full_diff_record(
                 if rec.core_metadata:
                     total_sjtu_core_meta += rec.occurrences
                 sjtu_route_counts[rec.route_kind] = sjtu_route_counts.get(rec.route_kind, 0) + rec.occurrences
+                s_pkg_routes[rec.route_kind] = s_pkg_routes.get(rec.route_kind, 0) + rec.occurrences
+
+        pkg_row: dict[str, Any] = {
+            "pkg": pkg,
+            "in_official": pkg in off_set,
+            "in_sjtu": pkg in sjtu_set,
+            "off_status": o_status,
+            "sjtu_status": s_status,
+            "off_links": o_links,
+            "sjtu_links": s_links,
+            "off_unique": len(o_files),
+            "sjtu_unique": len(s_files),
+            "off_upload_time": sum(r.occurrences for r in o_files.values() if r.upload_time),
+            "sjtu_upload_time": sum(r.occurrences for r in s_files.values() if r.upload_time),
+            "off_core_meta": sum(r.occurrences for r in o_files.values() if r.core_metadata),
+            "sjtu_core_meta": sum(r.occurrences for r in s_files.values() if r.core_metadata),
+            "missing_files_count": 0,
+            "extra_files_count": 0,
+            "sha_diff_count": 0,
+            "meta_diff_count": 0,
+            "reqpy_diff_count": 0,
+            "yanked_diff_count": 0,
+            "off_ms": round(o_ms, 1),
+            "sjtu_ms": round(s_ms, 1),
+            "off_routes": o_pkg_routes,
+            "sjtu_routes": s_pkg_routes,
+        }
 
         # Only record unexpected HTTP errors for packages that exist on that side's root index
         if (pkg in off_set and o_status != 200) or (pkg in sjtu_set and s_status != 200):
@@ -279,13 +311,15 @@ def build_full_diff_record(
                     "sjtu_err": s_err,
                 }
             )
+            packages_detail.append(pkg_row)
             continue
 
         if o_status != 200 or s_status != 200:
+            packages_detail.append(pkg_row)
             continue
 
-        o_ut_cnt = sum(r.occurrences for r in o_files.values() if r.upload_time)
-        s_ut_cnt = sum(r.occurrences for r in s_files.values() if r.upload_time)
+        o_ut_cnt = pkg_row["off_upload_time"]
+        s_ut_cnt = pkg_row["sjtu_upload_time"]
         if o_ut_cnt != s_ut_cnt:
             upload_time_diff_pkgs.append({"pkg": pkg, "off": o_ut_cnt, "sjtu": s_ut_cnt})
 
@@ -293,6 +327,8 @@ def build_full_diff_record(
         s_keys = set(s_files.keys())
         missing_files = sorted(o_keys - s_keys)
         extra_files = sorted(s_keys - o_keys)
+        pkg_row["missing_files_count"] = len(missing_files)
+        pkg_row["extra_files_count"] = len(extra_files)
         if missing_files or extra_files:
             file_diffs.append(
                 {
@@ -309,12 +345,18 @@ def build_full_diff_record(
             s_rec = s_files[fn]
             if o_rec.sha256 != s_rec.sha256:
                 sha_diffs.append({"pkg": pkg, "file": fn, "off": o_rec.sha256, "sjtu": s_rec.sha256})
+                pkg_row["sha_diff_count"] += 1
             if o_rec.core_metadata != s_rec.core_metadata:
                 meta_diffs.append({"pkg": pkg, "file": fn, "off": o_rec.core_metadata, "sjtu": s_rec.core_metadata})
+                pkg_row["meta_diff_count"] += 1
             if o_rec.requires_python != s_rec.requires_python:
                 reqpy_diffs.append({"pkg": pkg, "file": fn, "off": o_rec.requires_python, "sjtu": s_rec.requires_python})
+                pkg_row["reqpy_diff_count"] += 1
             if o_rec.yanked != s_rec.yanked:
                 yanked_diffs.append({"pkg": pkg, "file": fn, "off": o_rec.yanked, "sjtu": s_rec.yanked})
+                pkg_row["yanked_diff_count"] += 1
+
+        packages_detail.append(pkg_row)
 
     content_identical = (
         not missing_pkgs_in_sjtu
@@ -363,4 +405,5 @@ def build_full_diff_record(
         "reqpy_diffs": reqpy_diffs,
         "yanked_diffs": yanked_diffs,
         "upload_time_diff_pkg_count": len(upload_time_diff_pkgs),
+        "packages_detail": packages_detail,
     }

@@ -101,6 +101,8 @@ def render_summary_markdown(
     # Availability & full-diff health
     total_diffs = len(full_diffs)
     identical_diffs = sum(1 for d in full_diffs if d.get("content_identical"))
+    daily_diffs = [d for d in full_diffs if str(d.get("trigger_reason", "")).lower().startswith("daily")]
+    daily_identical = sum(1 for d in daily_diffs if d.get("content_identical"))
     sha_incident_diffs = sum(1 for d in full_diffs if d.get("sha_diffs"))
     total_polls = len(availability_logs)
     ok_polls = sum(1 for a in availability_logs if a.get("ok"))
@@ -132,7 +134,7 @@ def render_summary_markdown(
         "",
         f"- **更新时间（UTC+8）**：`{now_str}`",
         f"- **评估结论**：{verdict}",
-        f"- **第一步探测总轮次**：`{len(watch_runs)}` 次 ｜ **全量比对总次数**：`{total_diffs}` 次（一致率 `{identical_diffs}/{total_diffs}`）",
+        f"- **第一步探测总轮次**：`{len(watch_runs)}` 次 ｜ **全量比对总次数**：`{total_diffs}` 次（一致率 `{identical_diffs}/{total_diffs}`）｜ **每日兜底归档**：`{len(daily_diffs)}` 天（一致 `{daily_identical}/{len(daily_diffs)}`）",
         f"- **交大高频追踪可用率**：`{poll_avail_pct}`（`{ok_polls}/{total_polls}` 轮无错）",
         "",
         "---",
@@ -189,23 +191,29 @@ def render_summary_markdown(
     lines.append("")
 
     # Recent full diff history
-    lines.extend(["---", "", "## 四、最近 15 次全量动态比对记录", ""])
+    lines.extend(["---", "", "## 四、最近 30 次全量动态比对记录（含每日兜底归档）", ""])
     if not full_diffs:
         lines.append("暂无全量比对记录。")
     else:
         lines.extend(
             [
-                "| 执行时间 (UTC+8) | 触发原因 | 耗时 | 官方包数 / 交大包数 | 唯一文件数 (官/交) | 内容一致 | 缺包/多包 | 文件差异包 | SHA 异常 | HTTP 错误 | 延迟 P50 (官/交 ms) |",
-                "| :--- | :--- | ---: | :---: | :---: | :---: | :---: | ---: | ---: | ---: | :---: |",
+                "| 执行时间 (UTC+8) | 触发原因 | 耗时 | 官方/交大包数 | 唯一文件数 (官/交) | 一致 | 缺/多包 | 文件差异包 | SHA 异常 | HTTP 错误 | 延迟 P50 (官/交 ms) | 归档数据 |",
+                "| :--- | :--- | ---: | :---: | :---: | :---: | :---: | ---: | ---: | ---: | :---: | :--- |",
             ]
         )
-        for d in reversed(full_diffs[-15:]):
+        for d in reversed(full_diffs[-30:]):
             t = d.get("totals", {})
             lat = d.get("latency_ms", {})
             ok_icon = "✅" if d.get("content_identical") else "⚠️"
             pkg_diff = f"{len(d.get('missing_pkgs_in_sjtu', []))}/{len(d.get('extra_pkgs_in_sjtu', []))}"
+            links_parts: list[str] = []
+            if d.get("archive_report"):
+                links_parts.append(f"[报告]({d['archive_report']})")
+            if d.get("archive_json"):
+                links_parts.append(f"[JSON](../{d['archive_json']})")
+            archive_cell = " / ".join(links_parts) if links_parts else "—"
             lines.append(
-                f"| {_fmt_cst(d.get('run_at'))} | `{d.get('trigger_reason', '')}` | {d.get('elapsed_sec', 0)}s | {d.get('official_pkg_count')} / {d.get('sjtu_pkg_count')} | {t.get('off_unique')} / {t.get('sjtu_unique')} | {ok_icon} | {pkg_diff} | {len(d.get('file_diffs', []))} | {len(d.get('sha_diffs', []))} | {len(d.get('http_errors', []))} | {lat.get('official_p50') or '—'} / {lat.get('sjtu_p50') or '—'} |"
+                f"| {_fmt_cst(d.get('run_at'))} | `{d.get('trigger_reason', '')}` | {d.get('elapsed_sec', 0)}s | {d.get('official_pkg_count')} / {d.get('sjtu_pkg_count')} | {t.get('off_unique')} / {t.get('sjtu_unique')} | {ok_icon} | {pkg_diff} | {len(d.get('file_diffs', []))} | {len(d.get('sha_diffs', []))} | {len(d.get('http_errors', []))} | {lat.get('official_p50') or '—'} / {lat.get('sjtu_p50') or '—'} | {archive_cell} |"
             )
     lines.append("")
     return "\n".join(lines)
@@ -284,5 +292,25 @@ def render_latest_diff_markdown(diff: dict[str, Any]) -> str:
         for e in diff["http_errors"]:
             lines.append(f"| `{e['pkg']}` | `{e['off_status']}` | `{e['off_err']}` | `{e['sjtu_status']}` | `{e['sjtu_err']}` |")
         lines.append("")
+
+    pkg_rows = diff.get("packages_detail") or []
+    if pkg_rows:
+        lines.extend(
+            [
+                f"## 全部 {len(pkg_rows)} 个包逐包比对归档",
+                "",
+                "<details>",
+                f"<summary>点击展开全部 {len(pkg_rows)} 个包逐包明细（文件数、差异数、路由与响应耗时）</summary>",
+                "",
+                "| 包名 | 官方/交大状态 | 唯一文件 (官/交) | 缺/多文件 | SHA/Meta 差异 | `upload-time` (官/交) | 交大路由 | 耗时 ms (官/交) |",
+                "| :--- | :---: | :---: | :---: | :---: | :---: | :--- | :---: |",
+            ]
+        )
+        for row in pkg_rows:
+            sjtu_route_str = ", ".join(f"{k}:{v}" for k, v in sorted((row.get("sjtu_routes") or {}).items())) or "—"
+            lines.append(
+                f"| `{row['pkg']}` | {row['off_status']}/{row['sjtu_status']} | {row['off_unique']}/{row['sjtu_unique']} | {row['missing_files_count']}/{row['extra_files_count']} | {row['sha_diff_count']}/{row['meta_diff_count']} | {row['off_upload_time']}/{row['sjtu_upload_time']} | `{sjtu_route_str}` | {row['off_ms']}/{row['sjtu_ms']} |"
+            )
+        lines.extend(["", "</details>", ""])
 
     return "\n".join(lines)

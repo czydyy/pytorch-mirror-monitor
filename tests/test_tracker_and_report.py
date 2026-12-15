@@ -257,3 +257,100 @@ def test_watch_loop_ignores_timestamp_rebuild_and_exits_early_on_change(tmp_path
     assert result["needs_track"] is True
     assert len(storage.list_inbox_files()) == 1
 
+
+def test_daily_and_history_full_diff_archives(tmp_path: Path):
+    """Verify daily_full_audit saves permanent dated JSON + MD with per-package breakdown."""
+    import json
+
+    storage = MonitorStorage(tmp_path)
+    full_rec = {
+        "run_at": "2026-12-15T02:17:00Z",  # 2026-12-15 10:17:00 UTC+8
+        "trigger_reason": "daily_full_audit",
+        "elapsed_sec": 24.5,
+        "content_identical": True,
+        "official_pkg_count": 2,
+        "sjtu_pkg_count": 2,
+        "missing_pkgs_in_sjtu": [],
+        "extra_pkgs_in_sjtu": [],
+        "totals": {
+            "off_links": 10,
+            "sjtu_links": 10,
+            "off_unique": 10,
+            "sjtu_unique": 10,
+            "off_core_meta": 5,
+            "sjtu_core_meta": 5,
+            "off_upload_time": 5,
+            "sjtu_upload_time": 0,
+        },
+        "latency_ms": {"official_p50": 25.0, "official_p95": 50.0, "sjtu_p50": 350.0, "sjtu_p95": 700.0},
+        "routes": {"official": {"pytorch_r2": 10}, "sjtu": {"sjtu_pytorch": 10}},
+        "http_errors": [],
+        "file_diffs": [],
+        "sha_diffs": [],
+        "meta_diffs": [],
+        "reqpy_diffs": [],
+        "yanked_diffs": [],
+        "upload_time_diff_pkg_count": 1,
+        "packages_detail": [
+            {
+                "pkg": "torch",
+                "in_official": True,
+                "in_sjtu": True,
+                "off_status": 200,
+                "sjtu_status": 200,
+                "off_links": 10,
+                "sjtu_links": 10,
+                "off_unique": 10,
+                "sjtu_unique": 10,
+                "off_upload_time": 5,
+                "sjtu_upload_time": 0,
+                "off_core_meta": 5,
+                "sjtu_core_meta": 5,
+                "missing_files_count": 0,
+                "extra_files_count": 0,
+                "sha_diff_count": 0,
+                "meta_diff_count": 0,
+                "reqpy_diff_count": 0,
+                "yanked_diff_count": 0,
+                "off_ms": 25.0,
+                "sjtu_ms": 350.0,
+                "off_routes": {"pytorch_r2": 10},
+                "sjtu_routes": {"sjtu_pytorch": 10},
+            }
+        ],
+    }
+
+    diff_md = render_latest_diff_markdown(full_rec)
+    assert "全部 1 个包逐包比对归档" in diff_md
+    assert "`torch`" in diff_md
+
+    paths = storage.save_full_diff_archive(full_rec, diff_md)
+    assert paths["archive_json"] == "data/daily/2026-12-15.json"
+    assert paths["archive_report"] == "daily/2026-12-15.md"
+
+    daily_json = tmp_path / "data" / "daily" / "2026-12-15.json"
+    daily_md = tmp_path / "reports" / "daily" / "2026-12-15.md"
+    assert daily_json.exists() and daily_md.exists()
+    saved = json.loads(daily_json.read_text("utf-8"))
+    assert len(saved["packages_detail"]) == 1
+
+    # Lean JSONL omits packages_detail but keeps archive links
+    full_rec.update(paths)
+    storage.append_full_diff(full_rec)
+    rows = storage.read_full_diffs()
+    assert len(rows) == 1
+    assert "packages_detail" not in rows[0]
+    assert rows[0]["archive_report"] == "daily/2026-12-15.md"
+
+    summary_md = render_summary_markdown(
+        watch_runs=[],
+        completed_events=[],
+        pending_items=[],
+        full_diffs=rows,
+        availability_logs=[],
+    )
+    assert "[报告](daily/2026-12-15.md)" in summary_md
+    assert "[JSON](../data/daily/2026-12-15.json)" in summary_md
+    assert "每日兜底归档" in summary_md
+
+

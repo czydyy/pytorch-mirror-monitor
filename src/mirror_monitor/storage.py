@@ -3,10 +3,14 @@
 from __future__ import annotations
 
 import json
+import re
+from datetime import timedelta, timezone
 from pathlib import Path
 from typing import Any
 
-from .models import OfficialSnapshot, SyncTrackItem, utc_now_iso
+from .models import OfficialSnapshot, SyncTrackItem, parse_iso_utc, utc_now_iso
+
+CST = timezone(timedelta(hours=8))
 
 
 class MonitorStorage:
@@ -26,7 +30,11 @@ class MonitorStorage:
         self.state_dir = self.data_dir / "state"
         self.inbox_dir = self.data_dir / "inbox"
         self.logs_dir = self.data_dir / "data"
+        self.daily_data_dir = self.logs_dir / "daily"
+        self.history_data_dir = self.logs_dir / "history"
         self.reports_dir = self.data_dir / "reports"
+        self.daily_reports_dir = self.reports_dir / "daily"
+        self.history_reports_dir = self.reports_dir / "history"
 
         self.official_snapshot_path = self.state_dir / "official_snapshot.json"
         self.pending_sync_path = self.state_dir / "pending_sync.json"
@@ -38,7 +46,16 @@ class MonitorStorage:
         self.latest_diff_report_path = self.reports_dir / "latest_diff.md"
 
     def ensure_dirs(self) -> None:
-        for d in (self.state_dir, self.inbox_dir, self.logs_dir, self.reports_dir):
+        for d in (
+            self.state_dir,
+            self.inbox_dir,
+            self.logs_dir,
+            self.daily_data_dir,
+            self.history_data_dir,
+            self.reports_dir,
+            self.daily_reports_dir,
+            self.history_reports_dir,
+        ):
             d.mkdir(parents=True, exist_ok=True)
 
     @staticmethod
@@ -147,7 +164,52 @@ class MonitorStorage:
         return [SyncTrackItem.from_dict(d) for d in self._read_jsonl(self.events_path)]
 
     def append_full_diff(self, record: dict[str, Any]) -> None:
-        self._append_jsonl(self.full_diffs_path, record)
+        """Append lean summary record (without bulky per-package detail array) to full_diffs.jsonl."""
+        lean = {k: v for k, v in record.items() if k != "packages_detail"}
+        self._append_jsonl(self.full_diffs_path, lean)
+
+    def save_full_diff_archive(
+        self,
+        full_record: dict[str, Any],
+        diff_markdown: str,
+    ) -> dict[str, str]:
+        """Persist complete per-package JSON & Markdown archive for every full diff.
+
+        - Always saves timestamped archive under data/history/ and reports/history/
+        - For daily audits (trigger_reason starting with 'daily'), ALSO saves canonical
+          date-keyed files under data/daily/YYYY-MM-DD.json and reports/daily/YYYY-MM-DD.md
+          (UTC+8 date) so daily snapshots are permanently preserved and never overwritten.
+        """
+        self.ensure_dirs()
+        dt = parse_iso_utc(full_record.get("run_at"))
+        dt_cst = dt.astimezone(CST) if dt else None
+        date_str = dt_cst.strftime("%Y-%m-%d") if dt_cst else utc_now_iso()[:10]
+        ts_str = dt_cst.strftime("%Y-%m-%d_%H%M%S") if dt_cst else utc_now_iso().replace(":", "").replace("-", "")
+
+        raw_reason = str(full_record.get("trigger_reason", "manual"))
+        safe_reason = re.sub(r"[^a-zA-Z0-9_-]+", "_", raw_reason).strip("_")[:40] or "manual"
+        stem = f"{ts_str}_{safe_reason}"
+
+        json_text = json.dumps(full_record, ensure_ascii=False, indent=2) + "\n"
+
+        if raw_reason.lower().startswith("daily"):
+            daily_json = self.daily_data_dir / f"{date_str}.json"
+            daily_md = self.daily_reports_dir / f"{date_str}.md"
+            self._atomic_write_text(daily_json, json_text)
+            self._atomic_write_text(daily_md, diff_markdown)
+            return {
+                "archive_json": f"data/daily/{daily_json.name}",
+                "archive_report": f"daily/{daily_md.name}",
+            }
+
+        hist_json = self.history_data_dir / f"{stem}.json"
+        hist_md = self.history_reports_dir / f"{stem}.md"
+        self._atomic_write_text(hist_json, json_text)
+        self._atomic_write_text(hist_md, diff_markdown)
+        return {
+            "archive_json": f"data/history/{hist_json.name}",
+            "archive_report": f"history/{hist_md.name}",
+        }
 
     def read_full_diffs(self) -> list[dict[str, Any]]:
         return self._read_jsonl(self.full_diffs_path)

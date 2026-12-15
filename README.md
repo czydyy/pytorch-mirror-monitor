@@ -44,10 +44,14 @@
 | `data/watch_runs.jsonl` | Step 1 | 每轮轻探耗时、304 命中率与变更日志 |
 | `state/pending_sync.json` | Step 2 | 当前正在 60s 追踪中的变更队列 |
 | `data/events.jsonl` | Step 2 | 已闭环变更的完整 `T0/T1/T2/T3` 延迟流水 |
-| `data/full_diffs.jsonl` | Step 2 | 历次全量双源比对汇总记录 |
+| `data/full_diffs.jsonl` | Step 2 | 历次全量双源比对汇总流水（精简索引） |
+| `data/daily/YYYY-MM-DD.json` | Step 2 | **每日兜底全量巡检永久归档**（含全部包逐包文件数、差异、路由与耗时明细） |
+| `data/history/*.json` | Step 2 | 变更触发 / 手动触发的全量比对完整 JSON 归档 |
 | `data/availability.jsonl` | Step 2 | 交大高频轮询健康与响应耗时日志 |
-| `reports/summary.md` | Step 2 | 自动更新的同步周期与可替换性评估报告 |
-| `reports/latest_diff.md` | Step 2 | 最近一次全量动态比对明细 |
+| `reports/summary.md` | Step 2 | 自动更新的同步周期与可替换性评估报告（含历史归档直达链接） |
+| `reports/latest_diff.md` | Step 2 | 最近一次全量动态比对明细（含全部包逐包明细折叠表） |
+| `reports/daily/YYYY-MM-DD.md` | Step 2 | **每日兜底全量巡检永久 Markdown 日报**（永不覆盖） |
+| `reports/history/*.md` | Step 2 | 变更触发 / 手动触发的全量比对 Markdown 归档 |
 
 ---
 

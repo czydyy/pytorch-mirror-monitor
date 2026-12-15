@@ -652,16 +652,19 @@ async def _poll_once(
 
 
 async def run_full_diff_only(config: MonitorConfig, trigger_reason: str = "manual") -> dict[str, Any]:
-    """Run a standalone dynamic full diff and regenerate Markdown reports."""
+    """Run a standalone dynamic full diff, save full archive (JSON + MD), and regenerate reports."""
     storage = MonitorStorage(config.data_dir)
     storage.ensure_dirs()
 
     async with MirrorHttpClient(config) as client:
         diff_record, _ = await execute_full_diff(client, config, trigger_reason=trigger_reason)
 
+    diff_md = render_latest_diff_markdown(diff_record)
+    archive_paths = storage.save_full_diff_archive(diff_record, diff_md)
+    diff_record.update(archive_paths)
     storage.append_full_diff(diff_record)
     _regenerate_reports(storage, latest_diff=diff_record)
-    return diff_record
+    return {k: v for k, v in diff_record.items() if k != "packages_detail"}
 
 
 async def run_track_sjtu(
@@ -694,6 +697,9 @@ async def run_track_sjtu(
         # 2. Immediately execute a dynamic full comparison (official root ∪ SJTU root)
         if not skip_initial_full_diff:
             latest_diff, official_files_by_pkg = await execute_full_diff(client, config, trigger_reason=trigger_reason)
+            diff_md = render_latest_diff_markdown(latest_diff)
+            archive_paths = storage.save_full_diff_archive(latest_diff, diff_md)
+            latest_diff.update(archive_paths)
             storage.append_full_diff(latest_diff)
             drift_items = drift_items_from_full_diff(
                 latest_diff,
