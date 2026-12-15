@@ -3,7 +3,7 @@ name: Step 1 - Watch Official PyTorch CPU Index (30s Loop)
 on:
   schedule:
     # Run every 15 minutes; each run loops every 30s for 14.5 minutes (~29 probes) for near-seamless handoff
-    - cron: "3,18,33,48 * * * *"
+    - cron: "*/15 * * * *"
   workflow_dispatch:
     inputs:
       force_track:
