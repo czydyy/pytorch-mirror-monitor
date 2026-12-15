@@ -10,7 +10,7 @@ from mirror_monitor.http_client import FetchResult
 from mirror_monitor.models import ArtifactProbeResult, SyncTrackItem
 from mirror_monitor.report import render_latest_diff_markdown, render_summary_markdown
 from mirror_monitor.storage import MonitorStorage
-from mirror_monitor.tracker import _poll_once, merge_pending_items
+from mirror_monitor.tracker import _poll_once, merge_pending_items, run_watch_official
 
 
 class FakeHttpClient:
@@ -182,3 +182,78 @@ def test_storage_inbox_handoff_and_dedup(tmp_path: Path):
         }
     )
     assert "完全一致" in latest_md
+
+
+def test_watch_loop_ignores_timestamp_rebuild_and_exits_early_on_change(tmp_path: Path, monkeypatch):
+    """Verify multi-tick watch loop stays alive on ETag-only rebuild and exits immediately on true change."""
+    from mirror_monitor import tracker as tracker_mod
+    from mirror_monitor.models import FileRecord, OfficialSnapshot, PackageSnapshot
+    from mirror_monitor.parser import compute_semantic_hash
+
+    storage = MonitorStorage(tmp_path)
+    init_file = FileRecord(filename="torch-2.15.0+cpu.whl", href="/whl/cpu/torch-2.15.0+cpu.whl", sha256="aaa")
+    init_snap = OfficialSnapshot(
+        source_url="https://download.pytorch.org/whl/cpu/",
+        updated_at="2026-12-15T00:00:00Z",
+        package_count=1,
+        packages={
+            "torch": PackageSnapshot(
+                package="torch",
+                etag='"etag-v1"',
+                semantic_hash=compute_semantic_hash({"torch-2.15.0+cpu.whl": init_file}),
+                total_links=1,
+                unique_files=1,
+                files={"torch-2.15.0+cpu.whl": init_file},
+            )
+        },
+    )
+    storage.save_official_snapshot(init_snap)
+
+    tick_responses = [
+        # Tick 1: ETag changed due to <!--TIMESTAMP-->, but exact same wheel content -> 0 changes, keep looping
+        {
+            "root": '<a href="torch/">torch</a><!--TIMESTAMP 1001-->',
+            "torch_etag": '"etag-v2"',
+            "torch_html": '<a href="https://download-r2.pytorch.org/whl/cpu/torch-2.15.0+cpu.whl#sha256=aaa">torch-2.15.0+cpu.whl</a><!--TIMESTAMP 1001-->',
+        },
+        # Tick 2: Real new wheel appears -> must break immediately!
+        {
+            "root": '<a href="torch/">torch</a><!--TIMESTAMP 1002-->',
+            "torch_etag": '"etag-v3"',
+            "torch_html": (
+                '<a href="https://download-r2.pytorch.org/whl/cpu/torch-2.15.0+cpu.whl#sha256=aaa">torch-2.15.0+cpu.whl</a>'
+                '<a href="https://download-r2.pytorch.org/whl/cpu/torch-2.16.0+cpu.whl#sha256=bbb" data-upload-time="2026-12-15T00:01:00Z">torch-2.16.0+cpu.whl</a>'
+            ),
+        },
+    ]
+
+    class FakeWatchClient:
+        def __init__(self, _cfg):
+            self.root_calls = 0
+
+        async def __aenter__(self):
+            return self
+
+        async def __aexit__(self, *args):
+            return None
+
+        async def fetch_html(self, url: str, *, host_group: str, etag: str | None = None, max_redirects: int = 4) -> FetchResult:
+            if url.endswith("/whl/cpu/"):
+                idx = min(self.root_calls, len(tick_responses) - 1)
+                self.root_calls += 1
+                return FetchResult(url=url, final_url=url, status=200, text=tick_responses[idx]["root"], etag=f'"r{idx}"')
+            idx = min(max(0, self.root_calls - 1), len(tick_responses) - 1)
+            resp = tick_responses[idx]
+            return FetchResult(url=url, final_url=url, status=200, text=resp["torch_html"], etag=resp["torch_etag"])
+
+    monkeypatch.setattr(tracker_mod, "MirrorHttpClient", FakeWatchClient)
+
+    cfg = MonitorConfig(data_dir=tmp_path)
+    result = asyncio.run(run_watch_official(cfg, loop_interval_sec=1, loop_duration_sec=30))
+
+    assert result["ticks"] == 2
+    assert result["changes_count"] == 1
+    assert result["changed_packages"] == ["torch"]
+    assert result["needs_track"] is True
+    assert len(storage.list_inbox_files()) == 1
+

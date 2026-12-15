@@ -1,15 +1,23 @@
-name: Step 1 - Watch Official PyTorch CPU Index
+name: Step 1 - Watch Official PyTorch CPU Index (30s Loop)
 
 on:
   schedule:
-    # Run every 10 minutes on off-peak minutes to minimize GitHub Actions cron jitter
-    - cron: "3,13,23,33,43,53 * * * *"
+    # Run every 15 minutes; each run loops every 30s for 14.5 minutes (~29 probes) for near-seamless handoff
+    - cron: "3,18,33,48 * * * *"
   workflow_dispatch:
     inputs:
       force_track:
         description: "Force-dispatch Step 2 even when no official change is detected"
         required: false
         default: "false"
+      loop_interval_sec:
+        description: "Official probe interval in seconds (default: 30; 0 for single-shot)"
+        required: false
+        default: "30"
+      loop_duration_sec:
+        description: "Loop duration per job in seconds (default: 870 = 14.5m; 0 for single-shot)"
+        required: false
+        default: "870"
 
 permissions:
   contents: write
@@ -22,7 +30,7 @@ concurrency:
 jobs:
   watch:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 20
     steps:
       - name: Checkout code
         uses: actions/checkout@v7
@@ -42,22 +50,48 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: bash scripts/sync_data_branch.sh pull monitor_data
 
-      - name: Probe official CPU index dynamically
+      - name: Resume Step 2 upfront if unfinished pending sync exists and Step 2 is idle
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          HAS_PENDING=$(python -c "from pathlib import Path; from mirror_monitor.storage import MonitorStorage; print('true' if MonitorStorage(Path('monitor_data')).has_pending_work() else 'false')")
+          if [[ "${HAS_PENDING}" != "true" ]]; then
+            echo "No existing pending sync items before watch loop."
+            exit 0
+          fi
+          ACTIVE=$(gh run list --workflow track-sjtu-sync.yml --status in_progress --json databaseId --jq 'length')
+          QUEUED=$(gh run list --workflow track-sjtu-sync.yml --status queued --json databaseId --jq 'length')
+          if [[ "$((ACTIVE + QUEUED))" -gt 0 ]]; then
+            echo "Step 2 already active (${ACTIVE}) or queued (${QUEUED}); continuing 30s official watch."
+            exit 0
+          fi
+          echo "Unfinished pending sync found while Step 2 is idle; dispatching Step 2 immediately..."
+          gh workflow run track-sjtu-sync.yml --ref main \
+            -f trigger_reason="resume_pending_sync" \
+            -f skip_full_diff="true" || true
+
+      - name: Probe official CPU index every 30s (exit immediately on real change)
         id: watch
-        run: mirror-monitor --data-dir monitor_data watch
+        env:
+          LOOP_INTERVAL: ${{ github.event.inputs.loop_interval_sec || '30' }}
+          LOOP_DURATION: ${{ github.event.inputs.loop_duration_sec || '870' }}
+        run: |
+          mirror-monitor --data-dir monitor_data watch \
+            --loop-interval "${LOOP_INTERVAL}" \
+            --loop-duration "${LOOP_DURATION}"
 
       - name: Push updated official snapshot & inbox to data branch
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           bash scripts/sync_data_branch.sh push monitor_data \
-            "chore(watch): pkgs=${{ steps.watch.outputs.official_pkg_count }} changes=${{ steps.watch.outputs.changes_count }}"
+            "chore(watch): ticks=${{ steps.watch.outputs.ticks }} pkgs=${{ steps.watch.outputs.official_pkg_count }} changes=${{ steps.watch.outputs.changes_count }}"
 
       - name: Trigger Step 2 (Full Diff + 60s SJTU Sync Tracker) if needed
-        if: steps.watch.outputs.needs_track == 'true' || github.event.inputs.force_track == 'true'
+        if: steps.watch.outputs.is_bootstrap == 'true' || steps.watch.outputs.changes_count != '0' || github.event.inputs.force_track == 'true'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          REASON: ${{ steps.watch.outputs.needs_track == 'true' && steps.watch.outputs.trigger_reason || 'manual_force_track' }}
+          REASON: ${{ (steps.watch.outputs.is_bootstrap == 'true' || steps.watch.outputs.changes_count != '0') && steps.watch.outputs.trigger_reason || 'manual_force_track' }}
         run: |
           QUEUED=$(gh run list --workflow track-sjtu-sync.yml --status queued --json databaseId --jq 'length')
           if [[ "${QUEUED}" -gt 0 ]]; then
@@ -81,7 +115,8 @@ jobs:
       - name: Write job summary
         run: |
           {
-            echo "### Step 1: Official Index Watch Result"
+            echo "### Step 1: Official Index 30s Watch Result"
+            echo "- **Probe ticks completed**: \`${{ steps.watch.outputs.ticks }}\`"
             echo "- **Official packages (dynamic)**: \`${{ steps.watch.outputs.official_pkg_count }}\`"
             echo "- **Detected changes**: \`${{ steps.watch.outputs.changes_count }}\`"
             echo "- **Needs Step 2 tracking**: \`${{ steps.watch.outputs.needs_track }}\` (\`${{ steps.watch.outputs.trigger_reason }}\`)"

@@ -42,7 +42,9 @@ def _build_parser() -> argparse.ArgumentParser:
 
     sub = parser.add_subparsers(dest="command", required=True)
 
-    sub.add_parser("watch", help="Step 1: Fast official-only probe to detect dynamic changes")
+    p_watch = sub.add_parser("watch", help="Step 1: Fast official-only probe to detect dynamic changes")
+    p_watch.add_argument("--loop-interval", type=int, default=0, help="Continuous probe interval in seconds (0=single-shot)")
+    p_watch.add_argument("--loop-duration", type=int, default=0, help="Max loop duration in seconds before handoff (0=single-shot)")
 
     p_track = sub.add_parser(
         "track",
@@ -98,7 +100,13 @@ def main(argv: list[str] | None = None) -> int:
     config = _make_config(args)
 
     if args.command == "watch":
-        result = asyncio.run(run_watch_official(config))
+        result = asyncio.run(
+            run_watch_official(
+                config,
+                loop_interval_sec=args.loop_interval,
+                loop_duration_sec=args.loop_duration,
+            )
+        )
         _write_github_outputs(
             {
                 "needs_track": result["needs_track"],
@@ -106,6 +114,7 @@ def main(argv: list[str] | None = None) -> int:
                 "trigger_reason": result["trigger_reason"],
                 "official_pkg_count": result["official_pkg_count"],
                 "is_bootstrap": result["is_bootstrap"],
+                "ticks": result["ticks"],
             }
         )
         print(json.dumps(result, ensure_ascii=False, indent=2))

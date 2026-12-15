@@ -173,31 +173,28 @@ def drift_items_from_full_diff(
     return items
 
 
-async def run_watch_official(config: MonitorConfig) -> dict[str, Any]:
-    """Step 1: Fast, official-only dynamic probe to detect true package/file changes."""
+async def _watch_single_tick(
+    client: MirrorHttpClient,
+    config: MonitorConfig,
+    prev_snapshot: OfficialSnapshot | None,
+) -> tuple[OfficialSnapshot, list[SyncTrackItem], dict[str, Any]]:
+    """Run one official-only probe using an active HTTP/2 client."""
     t0 = time.perf_counter()
     detected_at = utc_now_iso()
-    storage = MonitorStorage(config.data_dir)
-    storage.ensure_dirs()
 
-    prev_snapshot = storage.load_official_snapshot()
-    is_bootstrap = prev_snapshot is None
+    root_res = await client.fetch_html(config.official_url, host_group="official")
+    if root_res.status != 200:
+        raise RuntimeError(f"Failed to fetch official root {config.official_url}: {root_res.error}")
 
-    async with MirrorHttpClient(config) as client:
-        root_res = await client.fetch_html(config.official_url, host_group="official")
-        if root_res.status != 200:
-            raise RuntimeError(f"Failed to fetch official root {config.official_url}: {root_res.error}")
+    official_pkgs = parse_root_index(root_res.text)
 
-        official_pkgs = parse_root_index(root_res.text)
-        logger.info("Official root dynamically lists %d packages", len(official_pkgs))
+    async def _fetch_pkg(pkg: str) -> tuple[str, FetchResult]:
+        prev_pkg = prev_snapshot.packages.get(pkg) if prev_snapshot else None
+        etag = prev_pkg.etag if prev_pkg and prev_pkg.etag else None
+        res = await client.fetch_html(f"{config.official_url}{pkg}/", host_group="official", etag=etag)
+        return pkg, res
 
-        async def _fetch_pkg(pkg: str) -> tuple[str, FetchResult]:
-            prev_pkg = prev_snapshot.packages.get(pkg) if prev_snapshot else None
-            etag = prev_pkg.etag if prev_pkg and prev_pkg.etag else None
-            res = await client.fetch_html(f"{config.official_url}{pkg}/", host_group="official", etag=etag)
-            return pkg, res
-
-        fetched = await asyncio.gather(*[_fetch_pkg(p) for p in official_pkgs])
+    fetched = await asyncio.gather(*[_fetch_pkg(p) for p in official_pkgs])
 
     packages: dict[str, PackageSnapshot] = {}
     http_304_count = 0
@@ -223,7 +220,6 @@ async def run_watch_official(config: MonitorConfig) -> dict[str, Any]:
             )
         else:
             error_pkgs.append({"pkg": pkg, "status": res.status, "error": res.error})
-            # Preserve previous package snapshot on transient error to avoid false file_removed alarms
             if prev_pkg is not None:
                 packages[pkg] = prev_pkg
 
@@ -243,7 +239,101 @@ async def run_watch_official(config: MonitorConfig) -> dict[str, Any]:
         max_artifact_probes_per_package=config.max_artifact_probes_per_package,
     )
 
-    storage.save_official_snapshot(curr_snapshot)
+    tick_info = {
+        "detected_at": detected_at,
+        "elapsed_sec": round(time.perf_counter() - t0, 2),
+        "official_pkg_count": len(official_pkgs),
+        "http_304_count": http_304_count,
+        "http_200_count": http_200_count,
+        "error_pkgs": error_pkgs,
+    }
+    return curr_snapshot, changes, tick_info
+
+
+async def run_watch_official(
+    config: MonitorConfig,
+    *,
+    loop_interval_sec: int = 0,
+    loop_duration_sec: int = 0,
+) -> dict[str, Any]:
+    """Step 1: Fast, official-only dynamic probe (single-shot or high-frequency continuous loop).
+
+    When loop_interval_sec > 0 and loop_duration_sec > 0, keeps one HTTP/2 connection warm and
+    probes every loop_interval_sec seconds up to loop_duration_sec, exiting immediately as soon
+    as bootstrap completes or any true official package/file change is detected.
+    """
+    run_t0 = time.perf_counter()
+    storage = MonitorStorage(config.data_dir)
+    storage.ensure_dirs()
+
+    prev_snapshot = storage.load_official_snapshot()
+    is_bootstrap = prev_snapshot is None
+
+    ticks = 0
+    total_304 = 0
+    total_200 = 0
+    all_errors: list[dict[str, Any]] = []
+    changes: list[SyncTrackItem] = []
+    curr_snapshot = prev_snapshot
+    last_tick_info: dict[str, Any] = {}
+
+    async with MirrorHttpClient(config) as client:
+        while True:
+            tick_start = time.perf_counter()
+            ticks += 1
+            try:
+                curr_snapshot, tick_changes, last_tick_info = await _watch_single_tick(client, config, prev_snapshot)
+            except Exception as exc:
+                logger.warning("Watch tick %d failed: %s", ticks, exc)
+                all_errors.append({"tick": ticks, "error": str(exc)})
+                if loop_duration_sec <= 0 or loop_interval_sec <= 0 or prev_snapshot is None:
+                    raise
+                elapsed_total = time.perf_counter() - run_t0
+                remaining = loop_duration_sec - elapsed_total
+                if remaining <= 1:
+                    break
+                await asyncio.sleep(min(loop_interval_sec, remaining))
+                continue
+
+            total_304 += last_tick_info["http_304_count"]
+            total_200 += last_tick_info["http_200_count"]
+            all_errors.extend(last_tick_info["error_pkgs"])
+            prev_snapshot = curr_snapshot
+
+            logger.info(
+                "Watch tick %d: pkgs=%d 304=%d 200=%d changes=%d (%.2fs)",
+                ticks,
+                last_tick_info["official_pkg_count"],
+                last_tick_info["http_304_count"],
+                last_tick_info["http_200_count"],
+                len(tick_changes),
+                last_tick_info["elapsed_sec"],
+            )
+
+            if tick_changes:
+                changes = tick_changes
+                logger.info("Detected %d official change(s) on tick %d; exiting watch loop immediately!", len(changes), ticks)
+                break
+
+            if is_bootstrap:
+                break
+
+            if loop_interval_sec <= 0 or loop_duration_sec <= 0:
+                break
+
+            elapsed_total = time.perf_counter() - run_t0
+            remaining_budget = loop_duration_sec - elapsed_total
+            if remaining_budget <= 1:
+                break
+
+            tick_cost = time.perf_counter() - tick_start
+            sleep_sec = min(max(0.0, loop_interval_sec - tick_cost), remaining_budget)
+            if sleep_sec > 0:
+                await asyncio.sleep(sleep_sec)
+
+    detected_at = last_tick_info.get("detected_at", utc_now_iso())
+    if curr_snapshot is not None:
+        storage.save_official_snapshot(curr_snapshot)
     inbox_path = storage.write_inbox_events(changes, batch_ts=detected_at)
 
     existing_pending = storage.has_pending_work()
@@ -257,16 +347,18 @@ async def run_watch_official(config: MonitorConfig) -> dict[str, Any]:
     else:
         trigger_reason = "none"
 
-    elapsed_sec = round(time.perf_counter() - t0, 2)
+    elapsed_sec = round(time.perf_counter() - run_t0, 2)
     run_record = {
         "run_at": detected_at,
         "elapsed_sec": elapsed_sec,
+        "ticks": ticks,
+        "loop_interval_sec": loop_interval_sec,
         "is_bootstrap": is_bootstrap,
-        "official_pkg_count": len(official_pkgs),
-        "http_304_count": http_304_count,
-        "http_200_count": http_200_count,
-        "error_count": len(error_pkgs),
-        "errors": error_pkgs[:10],
+        "official_pkg_count": last_tick_info.get("official_pkg_count", curr_snapshot.package_count if curr_snapshot else 0),
+        "http_304_count": total_304,
+        "http_200_count": total_200,
+        "error_count": len(all_errors),
+        "errors": all_errors[:10],
         "changes_count": len(changes),
         "changed_packages": sorted({c.package for c in changes}),
         "inbox_file": str(inbox_path.name) if inbox_path else "",
