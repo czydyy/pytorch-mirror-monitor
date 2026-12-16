@@ -1,6 +1,6 @@
 {
   "source_url": "https://download.pytorch.org/whl/cpu/",
-  "updated_at": "2026-12-16T07:03:55Z",
+  "updated_at": "2026-12-16T07:18:55Z",
   "root_etag": "\"69ae28e33ad9bea88829350c6bce7205\"",
   "root_last_modified": "Wed, 16 Dec 2026 06:15:22 GMT",
   "package_count": 113,
@@ -13904,8 +13904,8 @@
     },
     "mypy-extensions": {
       "package": "mypy-extensions",
-      "etag": "\"b43a6768b8bee1ae97efd9c63d2de0c0\"",
-      "last_modified": "Wed, 16 Dec 2026 06:15:24 GMT",
+      "etag": "\"ada1a4e4b6c43e6ca0ca894b3657ba71\"",
+      "last_modified": "Wed, 16 Dec 2026 07:18:16 GMT",
       "semantic_hash": "cf0fb4621fd9d5ab16d7ab79bd7d5f6cf962a6a6cef689ce142ca7100608df10",
       "total_links": 1,
       "unique_files": 1,
@@ -125113,8 +125113,8 @@
     },
     "portalocker": {
       "package": "portalocker",
-      "etag": "\"ba17727f4bae760bb6fbdd24c54bb8b9\"",
-      "last_modified": "Wed, 16 Dec 2026 06:15:25 GMT",
+      "etag": "\"ab5bb22f6ae45ca9d8a0b5598d6433a1\"",
+      "last_modified": "Wed, 16 Dec 2026 07:18:18 GMT",
       "semantic_hash": "d423a6b4823a64d59065484be22c43b2de350724832efd1b730cc3969c779622",
       "total_links": 1,
       "unique_files": 1,
