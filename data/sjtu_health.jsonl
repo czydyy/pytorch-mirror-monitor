@@ -121,3 +121,6 @@
 {"probed_at": "2026-12-16T00:19:56Z", "status": 200, "ok": true, "elapsed_ms": 310.0, "sjtu_pkg_count": 113, "error": ""}
 {"probed_at": "2026-12-16T00:25:26Z", "status": 200, "ok": true, "elapsed_ms": 1987.2, "sjtu_pkg_count": 113, "error": ""}
 {"probed_at": "2026-12-16T00:30:56Z", "status": 200, "ok": true, "elapsed_ms": 1854.1, "sjtu_pkg_count": 113, "error": ""}
+{"probed_at": "2026-12-16T00:34:59Z", "status": 200, "ok": true, "elapsed_ms": 336.7, "sjtu_pkg_count": 113, "error": ""}
+{"probed_at": "2026-12-16T00:40:29Z", "status": 200, "ok": true, "elapsed_ms": 1757.2, "sjtu_pkg_count": 113, "error": ""}
+{"probed_at": "2026-12-16T00:45:59Z", "status": 200, "ok": true, "elapsed_ms": 1852.4, "sjtu_pkg_count": 113, "error": ""}
