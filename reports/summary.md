@@ -1,9 +1,9 @@
 # PyTorch 官方 CPU 源 vs 交大镜像源 — 动态同步与可替换性评估报告
 
-- **更新时间（UTC+8）**：`2026-12-17 00:32:52`
+- **更新时间（UTC+8）**：`2026-12-17 03:33:21`
 - **评估结论**：🟡 存在需关注的风险项：最近一次全量比对存在差异（见下方明细）
-- **第一步探测总轮次**：`106` 次 ｜ **全量比对总次数**：`6` 次（一致率 `5/6`）｜ **每日兜底归档**：`3` 天（一致 `3/3`）
-- **交大 5 分钟常态探活 SLA**：`100.00%`（`286/286`，P50 `1374.7ms` / P95 `2473.6ms`）｜ **高频追踪可用率**：`100.00%`（`72/72`）
+- **第一步探测总轮次**：`111` 次 ｜ **全量比对总次数**：`7` 次（一致率 `5/7`）｜ **每日兜底归档**：`3` 天（一致 `3/3`）
+- **交大 5 分钟常态探活 SLA**：`100.00%`（`294/294`，P50 `1362.0ms` / P95 `2472.5ms`）｜ **高频追踪可用率**：`100.00%`（`253/253`）
 
 ---
 
@@ -11,7 +11,7 @@
 
 - **交大同步周期推算**：已观测 1 次同步批次（北京时间 00:xx (1次)），需累计 >= 2 次独立同步批次以推算固定周期
 - **累计闭环事件**：`36` 条（正常落盘 `36` ｜ 回源可用 `0` ｜ 超时 `0`）
-- **风险事件**：SHA256 异常 `0` 次 ｜ 404 断链窗口 `0` 次 ｜ 当前同步中 `0` 条
+- **风险事件**：SHA256 异常 `0` 次 ｜ 404 断链窗口 `0` 次 ｜ 当前同步中 `1902` 条
 
 | 延迟指标 | 样本数 | 最小 | 中位数 (P50) | P95 | 最大 |
 | :--- | ---: | ---: | ---: | ---: | ---: |
@@ -24,13 +24,64 @@
 | Worker | 当前状态 | 最近同步完成 (UTC+8) | 最近结果 / 连续失败 | 观测同步次数 | 实测同步周期 (最小 / P50 / P95 / 最大) | 高发完成时段 (UTC+8) |
 | :--- | :---: | :--- | :---: | ---: | :---: | :--- |
 | `pypi-packages` | `idle` | 2026-12-16 14:39:06 | `success / 0` | 1 | 23h 57m / 23h 57m / 23h 57m / 23h 57m | 14:xx(2) |
-| `pytorch-wheels` | `idle` | 2026-12-16 20:07:18 | `success / 0` | 7 | 3h 49m / 3h 56m / 4h 8m / 4h 9m | 16:xx(2), 20:xx(2), 00:xx(1), 04:xx(1) |
+| `pytorch-wheels` | `idle` | 2026-12-17 00:04:49 | `success / 0` | 8 | 3h 49m / 3h 56m / 4h 7m / 4h 9m | 16:xx(2), 20:xx(2), 00:xx(2), 04:xx(1) |
 
 ---
 
-## 二、当前正在高频追踪中的变更（0 条）
+## 二、当前正在高频追踪中的变更（1902 条）
 
-当前无待同步项（交大源与官方源保持一致）。
+| 类型 | 包名 | 文件名 | 检出时间 (UTC+8) | 轮询次数 | 当前状态 | 404 次数 | 最近文件探测 |
+| :--- | :--- | :--- | :--- | ---: | :--- | ---: | :--- |
+| `file_added` | `nvidia-cublas` | `nvidia_cublas-13.1.2.11-py3-none-manylinux_2_27_aarch64.whl` | 2026-12-16 23:56:53 | 181 | `pending` | 0 | `—` |
+| `file_added` | `nvidia-cublas` | `nvidia_cublas-13.1.2.11-py3-none-manylinux_2_27_x86_64.whl` | 2026-12-16 23:56:53 | 181 | `pending` | 0 | `—` |
+| `file_added` | `nvidia-cublas` | `nvidia_cublas-13.10.0.20-py3-none-manylinux1_x86_64.manylinux_2_5_x86_64.whl` | 2026-12-16 23:56:53 | 181 | `pending` | 0 | `—` |
+| `file_added` | `nvidia-cublas` | `nvidia_cublas-13.10.0.20-py3-none-manylinux2014_aarch64.manylinux_2_17_aarch64.whl` | 2026-12-16 23:56:53 | 181 | `pending` | 0 | `—` |
+| `file_added` | `nvidia-cublas` | `nvidia_cublas-13.10.0.20-py3-none-win_amd64.whl` | 2026-12-16 23:56:53 | 181 | `pending` | 0 | `—` |
+| `file_added` | `nvidia-cublas` | `nvidia_cublas-13.10.0.20-py3-none-win_arm64.whl` | 2026-12-16 23:56:53 | 181 | `pending` | 0 | `—` |
+| `file_added` | `nvidia-cublas` | `nvidia_cublas-13.10.1.6-py3-none-manylinux1_x86_64.manylinux_2_5_x86_64.whl` | 2026-12-16 23:56:53 | 181 | `pending` | 0 | `—` |
+| `file_added` | `nvidia-cublas` | `nvidia_cublas-13.10.1.6-py3-none-manylinux2014_aarch64.manylinux_2_17_aarch64.whl` | 2026-12-16 23:56:53 | 181 | `pending` | 0 | `—` |
+| `file_added` | `nvidia-cublas` | `nvidia_cublas-13.11.0.59-py3-none-manylinux1_x86_64.manylinux_2_5_x86_64.whl` | 2026-12-16 23:56:53 | 181 | `pending` | 0 | `—` |
+| `file_added` | `nvidia-cublas` | `nvidia_cublas-13.11.0.59-py3-none-manylinux2014_aarch64.manylinux_2_17_aarch64.whl` | 2026-12-16 23:56:53 | 181 | `pending` | 0 | `—` |
+| `file_added` | `nvidia-cublas` | `nvidia_cublas-13.11.0.59-py3-none-win_amd64.whl` | 2026-12-16 23:56:53 | 181 | `pending` | 0 | `—` |
+| `file_added` | `nvidia-cublas` | `nvidia_cublas-13.11.0.59-py3-none-win_arm64.whl` | 2026-12-16 23:56:53 | 181 | `pending` | 0 | `—` |
+| `file_added` | `nvidia-cublas` | `nvidia_cublas-13.4.3.11-py3-none-manylinux_2_27_aarch64.whl` | 2026-12-16 23:56:53 | 181 | `pending` | 0 | `—` |
+| `file_added` | `nvidia-cublas` | `nvidia_cublas-13.4.3.11-py3-none-manylinux_2_27_x86_64.whl` | 2026-12-16 23:56:53 | 181 | `pending` | 0 | `—` |
+| `file_modified` | `nvidia-cublas` | `nvidia_cublas-13.0.0.19-py3-none-manylinux_2_27_aarch64.whl` | 2026-12-16 23:56:53 | 181 | `pending` | 0 | `—` |
+| `file_modified` | `nvidia-cublas` | `nvidia_cublas-13.0.0.19-py3-none-manylinux_2_27_x86_64.whl` | 2026-12-16 23:56:53 | 181 | `pending` | 0 | `—` |
+| `file_modified` | `nvidia-cublas` | `nvidia_cublas-13.0.0.19-py3-none-win_amd64.whl` | 2026-12-16 23:56:53 | 181 | `pending` | 0 | `—` |
+| `file_modified` | `nvidia-cublas` | `nvidia_cublas-13.0.2.14-py3-none-manylinux_2_27_aarch64.whl` | 2026-12-16 23:56:53 | 181 | `pending` | 0 | `—` |
+| `file_modified` | `nvidia-cublas` | `nvidia_cublas-13.0.2.14-py3-none-manylinux_2_27_x86_64.whl` | 2026-12-16 23:56:53 | 181 | `pending` | 0 | `—` |
+| `file_modified` | `nvidia-cublas` | `nvidia_cublas-13.0.2.14-py3-none-win_amd64.whl` | 2026-12-16 23:56:53 | 181 | `pending` | 0 | `—` |
+| `file_modified` | `nvidia-cublas` | `nvidia_cublas-13.1.0.3-py3-none-manylinux_2_27_aarch64.whl` | 2026-12-16 23:56:53 | 181 | `pending` | 0 | `—` |
+| `file_modified` | `nvidia-cublas` | `nvidia_cublas-13.1.0.3-py3-none-manylinux_2_27_x86_64.whl` | 2026-12-16 23:56:53 | 181 | `pending` | 0 | `—` |
+| `file_modified` | `nvidia-cublas` | `nvidia_cublas-13.1.0.3-py3-none-win_amd64.whl` | 2026-12-16 23:56:53 | 181 | `pending` | 0 | `—` |
+| `file_modified` | `nvidia-cublas` | `nvidia_cublas-13.1.1.3-py3-none-manylinux_2_27_aarch64.whl` | 2026-12-16 23:56:53 | 181 | `pending` | 0 | `—` |
+| `file_modified` | `nvidia-cublas` | `nvidia_cublas-13.1.1.3-py3-none-manylinux_2_27_x86_64.whl` | 2026-12-16 23:56:53 | 181 | `pending` | 0 | `—` |
+| `file_modified` | `nvidia-cublas` | `nvidia_cublas-13.1.1.3-py3-none-win_amd64.whl` | 2026-12-16 23:56:53 | 181 | `pending` | 0 | `—` |
+| `file_modified` | `nvidia-cublas` | `nvidia_cublas-13.2.0.9-py3-none-manylinux_2_27_aarch64.whl` | 2026-12-16 23:56:53 | 181 | `pending` | 0 | `—` |
+| `file_modified` | `nvidia-cublas` | `nvidia_cublas-13.2.0.9-py3-none-manylinux_2_27_x86_64.whl` | 2026-12-16 23:56:53 | 181 | `pending` | 0 | `—` |
+| `file_modified` | `nvidia-cublas` | `nvidia_cublas-13.2.0.9-py3-none-win_amd64.whl` | 2026-12-16 23:56:53 | 181 | `pending` | 0 | `—` |
+| `file_modified` | `nvidia-cublas` | `nvidia_cublas-13.2.1.1-py3-none-manylinux_2_27_aarch64.whl` | 2026-12-16 23:56:53 | 181 | `pending` | 0 | `—` |
+| `file_modified` | `nvidia-cublas` | `nvidia_cublas-13.2.1.1-py3-none-manylinux_2_27_x86_64.whl` | 2026-12-16 23:56:53 | 181 | `pending` | 0 | `—` |
+| `file_modified` | `nvidia-cublas` | `nvidia_cublas-13.2.1.1-py3-none-win_amd64.whl` | 2026-12-16 23:56:53 | 181 | `pending` | 0 | `—` |
+| `file_modified` | `nvidia-cublas` | `nvidia_cublas-13.2.2.2-py3-none-manylinux_2_27_aarch64.whl` | 2026-12-16 23:56:53 | 181 | `pending` | 0 | `—` |
+| `file_modified` | `nvidia-cublas` | `nvidia_cublas-13.2.2.2-py3-none-manylinux_2_27_x86_64.whl` | 2026-12-16 23:56:53 | 181 | `pending` | 0 | `—` |
+| `file_modified` | `nvidia-cublas` | `nvidia_cublas-13.2.2.2-py3-none-win_amd64.whl` | 2026-12-16 23:56:53 | 181 | `pending` | 0 | `—` |
+| `file_modified` | `nvidia-cublas` | `nvidia_cublas-13.3.0.5-py3-none-manylinux_2_27_aarch64.whl` | 2026-12-16 23:56:53 | 181 | `pending` | 0 | `—` |
+| `file_modified` | `nvidia-cublas` | `nvidia_cublas-13.3.0.5-py3-none-manylinux_2_27_x86_64.whl` | 2026-12-16 23:56:53 | 181 | `pending` | 0 | `—` |
+| `file_modified` | `nvidia-cublas` | `nvidia_cublas-13.3.0.5-py3-none-win_amd64.whl` | 2026-12-16 23:56:53 | 181 | `pending` | 0 | `—` |
+| `file_modified` | `nvidia-cublas` | `nvidia_cublas-13.4.0.1-py3-none-manylinux_2_27_aarch64.whl` | 2026-12-16 23:56:53 | 181 | `pending` | 0 | `—` |
+| `file_modified` | `nvidia-cublas` | `nvidia_cublas-13.4.0.1-py3-none-manylinux_2_27_x86_64.whl` | 2026-12-16 23:56:53 | 181 | `pending` | 0 | `—` |
+| `file_modified` | `nvidia-cublas` | `nvidia_cublas-13.4.0.1-py3-none-win_amd64.whl` | 2026-12-16 23:56:53 | 181 | `pending` | 0 | `—` |
+| `file_modified` | `nvidia-cublas` | `nvidia_cublas-13.4.1.1-py3-none-manylinux_2_27_aarch64.whl` | 2026-12-16 23:56:53 | 181 | `pending` | 0 | `—` |
+| `file_modified` | `nvidia-cublas` | `nvidia_cublas-13.4.1.1-py3-none-manylinux_2_27_x86_64.whl` | 2026-12-16 23:56:53 | 181 | `pending` | 0 | `—` |
+| `file_modified` | `nvidia-cublas` | `nvidia_cublas-13.4.1.3-py3-none-manylinux_2_27_aarch64.whl` | 2026-12-16 23:56:53 | 181 | `pending` | 0 | `—` |
+| `file_modified` | `nvidia-cublas` | `nvidia_cublas-13.4.1.3-py3-none-manylinux_2_27_x86_64.whl` | 2026-12-16 23:56:53 | 181 | `pending` | 0 | `—` |
+| `file_modified` | `nvidia-cublas` | `nvidia_cublas-13.4.1.3-py3-none-win_amd64.whl` | 2026-12-16 23:56:53 | 181 | `pending` | 0 | `—` |
+| `file_modified` | `nvidia-cublas` | `nvidia_cublas-13.4.2.4-py3-none-manylinux_2_27_aarch64.whl` | 2026-12-16 23:56:53 | 181 | `pending` | 0 | `—` |
+| `file_modified` | `nvidia-cublas` | `nvidia_cublas-13.4.2.4-py3-none-manylinux_2_27_x86_64.whl` | 2026-12-16 23:56:53 | 181 | `pending` | 0 | `—` |
+| `file_modified` | `nvidia-cublas` | `nvidia_cublas-13.5.1.27-py3-none-manylinux_2_27_aarch64.whl` | 2026-12-16 23:56:53 | 181 | `pending` | 0 | `—` |
+| `file_modified` | `nvidia-cublas` | `nvidia_cublas-13.5.1.27-py3-none-manylinux_2_27_x86_64.whl` | 2026-12-16 23:56:53 | 181 | `pending` | 0 | `—` |
 
 ---
 
@@ -81,6 +132,7 @@
 
 | 执行时间 (UTC+8) | 触发原因 | 耗时 | 官方/交大包数 | 唯一文件数 (官/交) | 一致 | 缺/多包 | 文件差异包 | SHA 异常 | HTTP 错误 | 延迟 P50 (官/交 ms) | 归档数据 |
 | :--- | :--- | ---: | :---: | :---: | :---: | :---: | ---: | ---: | ---: | :---: | :--- |
+| 2026-12-17 00:33:10 | `official_changed:375_events` | 23.55s | 113 / 113 | 16709 / 16377 | ⚠️ | 0/0 | 24 | 0 | 0 | 31.4 / 320.8 | [报告](history/2026-12-17_003310_official_changed_375_events.md) / [JSON](../data/history/2026-12-17_003310_official_changed_375_events.json) |
 | 2026-12-16 23:21:15 | `official_changed:36_events` | 23.92s | 113 / 113 | 16377 / 16341 | ⚠️ | 0/0 | 1 | 0 | 0 | 20.2 / 347.3 | [报告](history/2026-12-16_232115_official_changed_36_events.md) / [JSON](../data/history/2026-12-16_232115_official_changed_36_events.json) |
 | 2026-12-16 21:34:50 | `daily_full_audit` | 29.52s | 113 / 113 | 16341 / 16341 | ✅ | 0/0 | 0 | 0 | 0 | 43.4 / 385.7 | [报告](daily/2026-12-16.md) / [JSON](../data/daily/2026-12-16.json) |
 | 2026-12-16 10:17:24 | `daily_full_audit` | 24.86s | 113 / 113 | 16341 / 16341 | ✅ | 0/0 | 0 | 0 | 0 | 43.7 / 342.7 | [报告](daily/2026-12-16.md) / [JSON](../data/daily/2026-12-16.json) |
