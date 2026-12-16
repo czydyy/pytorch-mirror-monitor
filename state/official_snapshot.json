@@ -1,8 +1,8 @@
 {
   "source_url": "https://download.pytorch.org/whl/cpu/",
-  "updated_at": "2026-12-16T22:03:56Z",
-  "root_etag": "\"0170a9925ee9dac9b7b54f4c63c83522\"",
-  "root_last_modified": "Wed, 16 Dec 2026 20:14:42 GMT",
+  "updated_at": "2026-12-16T22:18:59Z",
+  "root_etag": "\"dd5f5c72f5899cf9c05f244156a2b7ca\"",
+  "root_last_modified": "Wed, 16 Dec 2026 22:16:04 GMT",
   "package_count": 113,
   "packages": {
     "certifi": {
@@ -28,8 +28,8 @@
     },
     "charset-normalizer": {
       "package": "charset-normalizer",
-      "etag": "\"c76f01ffda3b2277759ca007631c1d00\"",
-      "last_modified": "Wed, 16 Dec 2026 20:14:43 GMT",
+      "etag": "\"716878ab02121afb6988b53a6a289e07\"",
+      "last_modified": "Wed, 16 Dec 2026 22:16:05 GMT",
       "semantic_hash": "dacaa7c4a2497c64512ab9f30c38a16e737be2a7abd91a00935bc26e7c7fa780",
       "total_links": 1,
       "unique_files": 1,
@@ -10291,8 +10291,8 @@
     },
     "idna": {
       "package": "idna",
-      "etag": "\"572b6313924bf8ea3502647a02336367\"",
-      "last_modified": "Wed, 16 Dec 2026 20:14:43 GMT",
+      "etag": "\"5e068ec9947e8a944df4208f3fcd45e5\"",
+      "last_modified": "Wed, 16 Dec 2026 22:16:05 GMT",
       "semantic_hash": "ee8396212388b21c7dc5cf644a046461c35e055d14d6a18c45007eb1f50bc46e",
       "total_links": 1,
       "unique_files": 1,
@@ -10621,8 +10621,8 @@
     },
     "jinja2": {
       "package": "jinja2",
-      "etag": "\"ceda56361427c99d2de07f88d0da3716\"",
-      "last_modified": "Wed, 16 Dec 2026 20:14:43 GMT",
+      "etag": "\"72b90f55743cb9f8a64bb75364993d88\"",
+      "last_modified": "Wed, 16 Dec 2026 22:16:05 GMT",
       "semantic_hash": "bccc029a039d08df91ec782f324ae7bc6221708be1d8788e0a267fe3006cdd8b",
       "total_links": 4,
       "unique_files": 4,
@@ -10696,8 +10696,8 @@
     },
     "lit": {
       "package": "lit",
-      "etag": "\"1ff1c8c94bf9f5dbe3fd607058892f2b\"",
-      "last_modified": "Wed, 16 Dec 2026 20:14:43 GMT",
+      "etag": "\"83881c3277c8069cd8a1d4f0f3fa09b4\"",
+      "last_modified": "Wed, 16 Dec 2026 22:16:05 GMT",
       "semantic_hash": "8aab4be458aa02406a0ce2ad01030a74ce1cd6eb75e6a9e211ce60c80245adda",
       "total_links": 1,
       "unique_files": 1,
@@ -157853,8 +157853,8 @@
     },
     "torchcodec": {
       "package": "torchcodec",
-      "etag": "\"681a0a5c4b248fd858e06bd48ce6d506\"",
-      "last_modified": "Wed, 16 Dec 2026 20:14:44 GMT",
+      "etag": "\"1aa4b1ef53c15ea6f1972cccf89652cb\"",
+      "last_modified": "Wed, 16 Dec 2026 22:16:07 GMT",
       "semantic_hash": "53e791106a7a3d66a6ca7b32b1cfde6b80d306a449b54c605d2df23d7b071dc6",
       "total_links": 309,
       "unique_files": 309,
@@ -162031,8 +162031,8 @@
     },
     "torchdata": {
       "package": "torchdata",
-      "etag": "\"fa542c29cb1aebccf18ffe1e6e3941bf\"",
-      "last_modified": "Wed, 16 Dec 2026 20:14:44 GMT",
+      "etag": "\"0feba95604eadf6609410d0ce0a43094\"",
+      "last_modified": "Wed, 16 Dec 2026 22:16:07 GMT",
       "semantic_hash": "0c3601381105274a3230714c0395a158da5fe69692030257e0371abd3f482b24",
       "total_links": 100,
       "unique_files": 96,
@@ -168348,8 +168348,8 @@
     },
     "torchvision": {
       "package": "torchvision",
-      "etag": "\"3ab8b356809a14026461cd79cf9bdac2\"",
-      "last_modified": "Wed, 16 Dec 2026 20:14:44 GMT",
+      "etag": "\"a1ffc328a9abc533e64c8df82c6d046c\"",
+      "last_modified": "Wed, 16 Dec 2026 22:16:07 GMT",
       "semantic_hash": "3750f14878d84b128a03f9ac786f75a4c076b224f28904d162820fc4a3171b5b",
       "total_links": 1049,
       "unique_files": 1045,
@@ -184840,8 +184840,8 @@
     },
     "urllib3": {
       "package": "urllib3",
-      "etag": "\"715003d0036976cded1279c597d72665\"",
-      "last_modified": "Wed, 16 Dec 2026 20:14:45 GMT",
+      "etag": "\"dd4f9adf6f3e60aef90d8f05cff19f75\"",
+      "last_modified": "Wed, 16 Dec 2026 22:16:07 GMT",
       "semantic_hash": "c82ab552e3d3cab73322379bc3ae611f2b78e57313afdb29a8097432d3c97411",
       "total_links": 1,
       "unique_files": 1,
