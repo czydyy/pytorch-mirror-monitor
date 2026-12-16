@@ -1,8 +1,8 @@
 # 最近一次全量动态比对明细
 
-- **执行时间（UTC+8）**：`2026-12-17 00:33:10`
-- **触发原因**：`official_changed:375_events`
-- **总耗时**：`23.55s`
+- **执行时间（UTC+8）**：`2026-12-17 03:33:41`
+- **触发原因**：`official_changed:8_events`
+- **总耗时**：`25.07s`
 - **内容一致性**：⚠️ 发现差异
 
 ## 核心指标对比
@@ -10,15 +10,15 @@
 | 维度 | 官方源 | 交大镜像源 | 差异 |
 | :--- | ---: | ---: | ---: |
 | 根索引包总数（动态） | 113 | 113 | 缺 0 / 多 0 |
-| 文件链接总数 | 16742 | 16410 | -332 |
-| 唯一文件总数 | 16709 | 16377 | -332 |
-| `data-core-metadata` 数 | 11846 | 10020 | 异常 1510 |
-| `data-upload-time` 数 | 5316 | 0 | 缺失 59 个包 |
-| 响应延迟 P50 / P95 (ms) | 31.4 / 67.9 | 320.8 / 842.7 | — |
+| 文件链接总数 | 16750 | 16410 | -340 |
+| 唯一文件总数 | 16717 | 16377 | -340 |
+| `data-core-metadata` 数 | 11854 | 10020 | 异常 1510 |
+| `data-upload-time` 数 | 5324 | 0 | 缺失 59 个包 |
+| 响应延迟 P50 / P95 (ms) | 60.0 / 102.3 | 313.3 / 893.1 | — |
 
 ## 下载路由分布（按链接条数）
 
-- **官方源**：`{'pytorch_whl': 1264, 'pytorch_r2': 4082, 'pypi_official': 9850, 'nvidia_com': 1546}`
+- **官方源**：`{'pytorch_whl': 1264, 'pytorch_r2': 4090, 'pypi_official': 9850, 'nvidia_com': 1546}`
 - **交大源**：`{'sjtu_pytorch': 5346, 'sjtu_pypi': 9513, 'nvidia_cn': 1551}`
 
 ## 文件集合差异明细
@@ -49,6 +49,7 @@
 | `nvidia-nvtx` | 48 | 40 | `nvidia_nvtx-13.5.25-py3-none-manylinux2014_aarch64.manylinux_2_17_aarch64.whl`, `nvidia_nvtx-13.5.25-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl`, `nvidia_nvtx-13.5.25-py3-none-win_amd64.whl`, `nvidia_nvtx-13.5.25-py3-none-win_arm64.whl`, `nvidia_nvtx-13.5.76-py3-none-manylinux2014_aarch64.manylinux_2_17_aarch64.whl`, `nvidia_nvtx-13.5.76-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl`, `nvidia_nvtx-13.5.76-py3-none-win_amd64.whl`, `nvidia_nvtx-13.5.76-py3-none-win_arm64.whl` | — |
 | `spmd-types` | 21 | 19 | `spmd_types-0.3.2-py3-none-any.whl`, `spmd_types-0.3.2.tar.gz` | — |
 | `sympy` | 126 | 120 | `sympy-1.15.0rc1-py3-none-any.whl`, `sympy-1.15.0rc1.tar.gz`, `sympy-1.15.0rc2-py3-none-any.whl`, `sympy-1.15.0rc2.tar.gz`, `sympy-1.15.0rc3-py3-none-any.whl`, `sympy-1.15.0rc3.tar.gz` | — |
+| `triton-xpu` | 94 | 86 | `triton_xpu-3.9.1-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl`, `triton_xpu-3.9.1-cp311-cp311-win_amd64.whl`, `triton_xpu-3.9.1-cp312-abi3-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl`, `triton_xpu-3.9.1-cp312-abi3-win_amd64.whl`, `triton_xpu-3.9.1-cp314-cp314t-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl`, `triton_xpu-3.9.1-cp314-cp314t-win_amd64.whl`, `triton_xpu-3.9.1-cp315-cp315t-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl`, `triton_xpu-3.9.1-cp315-cp315t-win_amd64.whl` | — |
 
 ## Core Metadata 不一致明细（1510 条）
 
@@ -135,118 +136,118 @@
 
 | 包名 | 官方/交大状态 | 唯一文件 (官/交) | 缺/多文件 | SHA/Meta 差异 | `upload-time` (官/交) | 交大路由 | 耗时 ms (官/交) |
 | :--- | :---: | :---: | :---: | :---: | :---: | :--- | :---: |
-| `certifi` | 200/200 | 1/1 | 0/0 | 0/0 | 1/0 | `sjtu_pytorch:1` | 15.1/315.0 |
-| `charset-normalizer` | 200/200 | 1/1 | 0/0 | 0/0 | 1/0 | `sjtu_pytorch:1` | 16.0/311.7 |
-| `cmake` | 200/200 | 3/3 | 0/0 | 0/0 | 3/0 | `sjtu_pytorch:3` | 29.5/427.7 |
-| `colorama` | 200/200 | 1/1 | 0/0 | 0/0 | 1/0 | `sjtu_pytorch:1` | 16.6/317.8 |
-| `cuda-bindings` | 200/200 | 29/29 | 0/0 | 0/0 | 29/0 | `sjtu_pytorch:29` | 32.3/393.3 |
-| `cuda-pathfinder` | 200/200 | 1/1 | 0/0 | 0/0 | 1/0 | `sjtu_pytorch:1` | 29.8/307.8 |
-| `cuda-python` | 200/200 | 1/1 | 0/0 | 0/0 | 1/0 | `sjtu_pytorch:1` | 31.4/313.5 |
-| `dpcpp-cpp-rt` | 200/200 | 2/2 | 0/0 | 0/0 | 2/0 | `sjtu_pytorch:2` | 41.4/301.7 |
-| `executorch` | 200/200 | 210/210 | 0/0 | 0/0 | 210/0 | `sjtu_pytorch:210` | 42.9/915.8 |
-| `fbgemm-gpu` | 200/200 | 199/199 | 0/0 | 0/0 | 204/0 | `sjtu_pytorch:204` | 43.3/959.3 |
-| `filelock` | 200/200 | 295/253 | 42/0 | 0/0 | 0/0 | `sjtu_pypi:253` | 30.2/977.3 |
-| `fsspec` | 200/200 | 181/181 | 0/0 | 0/0 | 0/0 | `sjtu_pypi:181` | 32.1/491.2 |
-| `idna` | 200/200 | 1/1 | 0/0 | 0/0 | 1/0 | `sjtu_pytorch:1` | 16.1/321.5 |
-| `impi-rt` | 200/200 | 2/2 | 0/0 | 0/0 | 2/0 | `sjtu_pytorch:2` | 40.0/320.5 |
-| `importlib-metadata` | 200/200 | 1/1 | 0/0 | 0/0 | 1/0 | `sjtu_pytorch:1` | 14.1/318.8 |
-| `intel-cmplr-lib-rt` | 200/200 | 2/2 | 0/0 | 0/0 | 2/0 | `sjtu_pytorch:2` | 36.7/309.0 |
-| `intel-cmplr-lib-ur` | 200/200 | 2/2 | 0/0 | 0/0 | 2/0 | `sjtu_pytorch:2` | 42.7/326.2 |
-| `intel-cmplr-lic-rt` | 200/200 | 2/2 | 0/0 | 0/0 | 2/0 | `sjtu_pytorch:2` | 38.0/332.6 |
-| `intel-opencl-rt` | 200/200 | 2/2 | 0/0 | 0/0 | 2/0 | `sjtu_pytorch:2` | 68.1/310.5 |
-| `intel-openmp` | 200/200 | 3/3 | 0/0 | 0/0 | 3/0 | `sjtu_pytorch:3` | 32.2/311.3 |
-| `intel-pti` | 200/200 | 2/2 | 0/0 | 0/0 | 2/0 | `sjtu_pytorch:2` | 39.2/311.8 |
-| `intel-sycl-rt` | 200/200 | 2/2 | 0/0 | 0/0 | 2/0 | `sjtu_pytorch:2` | 40.2/314.2 |
-| `iopath` | 200/200 | 1/1 | 0/0 | 0/0 | 1/0 | `sjtu_pytorch:1` | 12.0/332.3 |
-| `jinja2` | 200/200 | 4/4 | 0/0 | 0/0 | 4/0 | `sjtu_pytorch:4` | 9.7/317.1 |
-| `lightning-utilities` | 200/200 | 1/1 | 0/0 | 0/0 | 1/0 | `sjtu_pytorch:1` | 21.5/330.4 |
-| `lit` | 200/200 | 1/1 | 0/0 | 0/0 | 1/0 | `sjtu_pytorch:1` | 10.6/319.7 |
-| `markupsafe` | 200/200 | 141/141 | 0/0 | 0/0 | 141/0 | `sjtu_pytorch:141` | 10.9/347.5 |
-| `mkl` | 200/200 | 102/102 | 0/0 | 0/0 | 0/0 | `sjtu_pypi:102` | 70.3/344.3 |
-| `mpmath` | 200/200 | 88/86 | 2/0 | 0/0 | 0/0 | `sjtu_pypi:86` | 14.6/320.9 |
-| `mypy-extensions` | 200/200 | 1/1 | 0/0 | 0/0 | 1/0 | `sjtu_pytorch:1` | 14.5/313.1 |
-| `networkx` | 200/200 | 256/256 | 0/0 | 0/0 | 0/0 | `sjtu_pypi:256` | 18.9/570.3 |
-| `numpy` | 200/200 | 4438/4298 | 140/0 | 0/0 | 0/0 | `sjtu_pypi:4298` | 51.8/1225.3 |
-| `nvidia-cublas` | 200/200 | 76/62 | 14/0 | 0/62 | 0/0 | `nvidia_cn:62` | 42.2/1041.9 |
-| `nvidia-cublas-cu12` | 200/200 | 64/62 | 2/0 | 0/61 | 0/0 | `nvidia_cn:62` | 37.7/841.0 |
-| `nvidia-cuda-cccl` | 200/200 | 43/39 | 4/0 | 0/39 | 0/0 | `nvidia_cn:39` | 38.8/317.2 |
-| `nvidia-cuda-cccl-cu12` | 200/200 | 54/54 | 0/0 | 0/53 | 0/0 | `nvidia_cn:54` | 35.0/315.8 |
-| `nvidia-cuda-cupti` | 200/200 | 47/39 | 8/0 | 0/39 | 0/0 | `nvidia_cn:39` | 35.7/316.3 |
-| `nvidia-cuda-cupti-cu12` | 200/200 | 55/55 | 0/0 | 0/54 | 0/0 | `nvidia_cn:55` | 34.0/320.4 |
-| `nvidia-cuda-nvrtc` | 200/200 | 53/45 | 8/0 | 0/45 | 0/0 | `nvidia_cn:45` | 36.7/319.5 |
-| `nvidia-cuda-nvrtc-cu12` | 200/200 | 58/58 | 0/0 | 0/57 | 0/0 | `nvidia_cn:58` | 33.6/327.5 |
-| `nvidia-cuda-runtime` | 200/200 | 52/44 | 8/0 | 0/44 | 0/0 | `nvidia_cn:44` | 33.3/330.3 |
-| `nvidia-cuda-runtime-cu12` | 200/200 | 55/55 | 0/0 | 0/54 | 0/0 | `nvidia_cn:55` | 12.5/321.4 |
-| `nvidia-cudnn-cu11` | 200/200 | 2/2 | 0/0 | 0/0 | 0/0 | `sjtu_pytorch:2` | 34.9/320.5 |
-| `nvidia-cudnn-cu12` | 200/200 | 195/174 | 21/0 | 0/173 | 0/0 | `nvidia_cn:173, sjtu_pytorch:1` | 19.8/311.9 |
-| `nvidia-cudnn-cu13` | 200/200 | 117/110 | 37/30 | 0/80 | 0/0 | `nvidia_cn:110` | 35.0/336.7 |
-| `nvidia-cufft` | 200/200 | 53/45 | 8/0 | 0/45 | 0/0 | `nvidia_cn:45` | 36.3/312.8 |
-| `nvidia-cufft-cu12` | 200/200 | 55/55 | 0/0 | 0/54 | 0/0 | `nvidia_cn:55` | 16.5/321.6 |
-| `nvidia-cufile` | 200/200 | 26/22 | 4/0 | 0/22 | 0/0 | `nvidia_cn:22` | 30.2/330.2 |
-| `nvidia-cufile-cu12` | 200/200 | 10/10 | 0/0 | 0/10 | 0/0 | `nvidia_cn:10` | 14.2/311.1 |
-| `nvidia-curand` | 200/200 | 50/42 | 8/0 | 0/42 | 0/0 | `nvidia_cn:42` | 35.3/317.8 |
-| `nvidia-curand-cu12` | 200/200 | 54/54 | 0/0 | 0/53 | 0/0 | `nvidia_cn:54` | 14.3/327.2 |
-| `nvidia-cusolver` | 200/200 | 60/52 | 8/0 | 0/52 | 0/0 | `nvidia_cn:52` | 32.8/323.4 |
-| `nvidia-cusolver-cu12` | 200/200 | 55/55 | 0/0 | 0/54 | 0/0 | `nvidia_cn:55` | 10.2/322.5 |
-| `nvidia-cusparse` | 200/200 | 57/49 | 8/0 | 0/49 | 0/0 | `nvidia_cn:49` | 32.8/326.0 |
-| `nvidia-cusparse-cu12` | 200/200 | 55/55 | 0/0 | 0/54 | 0/0 | `nvidia_cn:55` | 18.7/317.1 |
-| `nvidia-cusparselt-cu12` | 200/200 | 18/18 | 0/0 | 0/18 | 0/0 | `nvidia_cn:18` | 18.8/311.5 |
-| `nvidia-cusparselt-cu13` | 200/200 | 18/18 | 0/0 | 0/18 | 0/0 | `nvidia_cn:18` | 42.0/313.2 |
-| `nvidia-nccl-cu12` | 200/200 | 55/51 | 4/0 | 0/51 | 0/0 | `nvidia_cn:51` | 17.0/314.6 |
-| `nvidia-nccl-cu13` | 200/200 | 30/26 | 4/0 | 0/0 | 0/0 | `sjtu_pypi:26` | 15.4/314.2 |
-| `nvidia-nvjitlink` | 200/200 | 44/36 | 8/0 | 0/36 | 0/0 | `nvidia_cn:36` | 21.2/325.2 |
-| `nvidia-nvjitlink-cu12` | 200/200 | 56/56 | 0/0 | 0/55 | 0/0 | `nvidia_cn:56` | 10.8/319.5 |
-| `nvidia-nvshmem-cu12` | 200/200 | 26/24 | 2/0 | 0/24 | 0/0 | `nvidia_cn:24` | 15.9/845.3 |
-| `nvidia-nvshmem-cu13` | 200/200 | 24/18 | 6/0 | 0/18 | 0/0 | `nvidia_cn:18` | 51.1/334.0 |
-| `nvidia-nvtx` | 200/200 | 48/40 | 8/0 | 0/40 | 0/0 | `nvidia_cn:40` | 48.9/329.3 |
-| `nvidia-nvtx-cu12` | 200/200 | 55/55 | 0/0 | 0/54 | 0/0 | `nvidia_cn:55` | 14.5/328.5 |
-| `oneccl` | 200/200 | 11/11 | 0/0 | 0/0 | 0/0 | `sjtu_pypi:11` | 106.8/310.2 |
-| `oneccl-devel` | 200/200 | 1/1 | 0/0 | 0/0 | 1/0 | `sjtu_pytorch:1` | 43.9/329.9 |
-| `onemkl-sycl-blas` | 200/200 | 2/2 | 0/0 | 0/0 | 2/0 | `sjtu_pytorch:2` | 43.6/339.6 |
-| `onemkl-sycl-dft` | 200/200 | 2/2 | 0/0 | 0/0 | 2/0 | `sjtu_pytorch:2` | 43.9/331.0 |
-| `onemkl-sycl-lapack` | 200/200 | 2/2 | 0/0 | 0/0 | 2/0 | `sjtu_pytorch:2` | 41.9/327.8 |
-| `onemkl-sycl-rng` | 200/200 | 2/2 | 0/0 | 0/0 | 2/0 | `sjtu_pytorch:2` | 45.0/327.1 |
-| `onemkl-sycl-sparse` | 200/200 | 2/2 | 0/0 | 0/0 | 2/0 | `sjtu_pytorch:2` | 41.2/330.6 |
-| `packaging` | 200/200 | 2/2 | 0/0 | 0/0 | 2/0 | `sjtu_pytorch:2` | 10.7/370.3 |
-| `pillow` | 200/200 | 3910/3910 | 0/0 | 0/0 | 0/0 | `sjtu_pypi:3910` | 23.5/496.0 |
-| `portalocker` | 200/200 | 1/1 | 0/0 | 0/0 | 1/0 | `sjtu_pytorch:1` | 26.2/335.1 |
-| `pyelftools` | 200/200 | 21/21 | 0/0 | 0/0 | 0/0 | `sjtu_pypi:21` | 12.6/315.3 |
-| `pyre-extensions` | 200/200 | 1/1 | 0/0 | 0/0 | 1/0 | `sjtu_pytorch:1` | 25.1/331.8 |
-| `pytorch-triton` | 200/200 | 50/50 | 0/0 | 0/0 | 50/0 | `sjtu_pytorch:50` | 46.8/320.8 |
-| `pytorch-triton-rocm` | 200/200 | 78/78 | 0/0 | 0/0 | 78/0 | `sjtu_pytorch:78` | 46.7/310.2 |
-| `pytorch-triton-xpu` | 200/200 | 58/58 | 0/0 | 0/0 | 58/0 | `sjtu_pytorch:58` | 78.6/325.0 |
-| `requests` | 200/200 | 1/1 | 0/0 | 0/0 | 1/0 | `sjtu_pytorch:1` | 10.0/331.6 |
-| `setuptools` | 200/200 | 4/4 | 0/0 | 0/0 | 4/0 | `sjtu_pytorch:4` | 12.1/310.5 |
-| `spmd-types` | 200/200 | 21/19 | 2/0 | 0/0 | 0/0 | `sjtu_pypi:19` | 54.5/316.8 |
-| `sympy` | 200/200 | 126/120 | 6/0 | 0/0 | 0/0 | `sjtu_pypi:120` | 11.6/311.1 |
-| `tbb` | 200/200 | 94/94 | 0/0 | 0/0 | 0/0 | `sjtu_pypi:94` | 17.1/319.8 |
-| `tcmlib` | 200/200 | 8/8 | 0/0 | 0/0 | 0/0 | `sjtu_pypi:8` | 14.4/312.0 |
-| `torch` | 200/200 | 1287/1287 | 0/0 | 0/0 | 1291/0 | `sjtu_pytorch:1291` | 14.2/327.9 |
-| `torch-cuda80` | 200/200 | 4/4 | 0/0 | 0/0 | 0/0 | `sjtu_pytorch:4` | 35.9/314.8 |
-| `torch-model-archiver` | 200/200 | 2/2 | 0/0 | 0/0 | 0/0 | `sjtu_pytorch:2` | 94.1/328.4 |
-| `torch-tb-profiler` | 200/200 | 1/1 | 0/0 | 0/0 | 0/0 | `sjtu_pytorch:1` | 43.9/309.6 |
-| `torchao` | 200/200 | 49/49 | 0/0 | 0/0 | 49/0 | `sjtu_pytorch:49` | 14.1/315.9 |
-| `torchaudio` | 200/200 | 830/830 | 0/0 | 0/0 | 834/0 | `sjtu_pytorch:834` | 11.1/323.1 |
-| `torchcodec` | 200/200 | 309/309 | 0/0 | 0/0 | 309/0 | `sjtu_pytorch:309` | 11.6/319.0 |
-| `torchcsprng` | 200/200 | 69/69 | 0/0 | 0/0 | 69/0 | `sjtu_pytorch:69` | 36.4/328.9 |
-| `torchdata` | 200/200 | 96/96 | 0/0 | 0/0 | 100/0 | `sjtu_pytorch:100` | 11.3/315.7 |
-| `torchdistx` | 200/200 | 7/7 | 0/0 | 0/0 | 7/0 | `sjtu_pytorch:7` | 39.8/305.7 |
-| `torchmetrics` | 200/200 | 1/1 | 0/0 | 0/0 | 1/0 | `sjtu_pytorch:1` | 12.5/307.5 |
-| `torchrec` | 200/200 | 19/19 | 0/0 | 0/0 | 19/0 | `sjtu_pytorch:19` | 67.8/310.3 |
-| `torchrec-cpu` | 200/200 | 6/6 | 0/0 | 0/0 | 0/0 | `sjtu_pytorch:6` | 34.2/315.4 |
-| `torchserve` | 200/200 | 2/2 | 0/0 | 0/0 | 0/0 | `sjtu_pytorch:2` | 40.5/302.2 |
-| `torchtext` | 200/200 | 427/427 | 0/0 | 0/0 | 439/0 | `sjtu_pytorch:439` | 14.8/307.6 |
-| `torchtune` | 200/200 | 9/9 | 0/0 | 0/0 | 9/0 | `sjtu_pytorch:9` | 28.4/323.7 |
-| `torchvision` | 200/200 | 1045/1045 | 0/0 | 0/0 | 1049/0 | `sjtu_pytorch:1049` | 23.2/329.5 |
-| `tqdm` | 200/200 | 2/2 | 0/0 | 0/0 | 2/0 | `sjtu_pytorch:2` | 10.7/298.2 |
-| `triton` | 200/200 | 188/188 | 0/0 | 0/0 | 188/0 | `sjtu_pytorch:188` | 17.1/306.1 |
-| `triton-rocm` | 200/200 | 34/34 | 0/0 | 0/0 | 34/0 | `sjtu_pytorch:34` | 59.3/299.2 |
-| `triton-xpu` | 200/200 | 86/86 | 0/0 | 0/0 | 86/0 | `sjtu_pytorch:86` | 70.5/340.8 |
-| `typing-extensions` | 200/200 | 116/116 | 0/0 | 0/0 | 0/0 | `sjtu_pypi:116` | 10.4/315.1 |
-| `typing-inspect` | 200/200 | 1/1 | 0/0 | 0/0 | 1/0 | `sjtu_pytorch:1` | 8.3/323.1 |
-| `umf` | 200/200 | 12/12 | 0/0 | 0/0 | 0/0 | `sjtu_pypi:12` | 50.6/328.6 |
-| `urllib3` | 200/200 | 1/1 | 0/0 | 0/0 | 1/0 | `sjtu_pytorch:1` | 8.9/324.4 |
-| `xformers` | 200/200 | 12/12 | 0/0 | 0/0 | 0/0 | `sjtu_pytorch:12` | 42.3/321.8 |
-| `zipp` | 200/200 | 1/1 | 0/0 | 0/0 | 1/0 | `sjtu_pytorch:1` | 24.3/317.6 |
+| `certifi` | 200/200 | 1/1 | 0/0 | 0/0 | 1/0 | `sjtu_pytorch:1` | 21.2/318.0 |
+| `charset-normalizer` | 200/200 | 1/1 | 0/0 | 0/0 | 1/0 | `sjtu_pytorch:1` | 21.9/351.5 |
+| `cmake` | 200/200 | 3/3 | 0/0 | 0/0 | 3/0 | `sjtu_pytorch:3` | 58.0/313.3 |
+| `colorama` | 200/200 | 1/1 | 0/0 | 0/0 | 1/0 | `sjtu_pytorch:1` | 56.9/339.2 |
+| `cuda-bindings` | 200/200 | 29/29 | 0/0 | 0/0 | 29/0 | `sjtu_pytorch:29` | 64.6/451.5 |
+| `cuda-pathfinder` | 200/200 | 1/1 | 0/0 | 0/0 | 1/0 | `sjtu_pytorch:1` | 59.3/307.1 |
+| `cuda-python` | 200/200 | 1/1 | 0/0 | 0/0 | 1/0 | `sjtu_pytorch:1` | 59.8/313.3 |
+| `dpcpp-cpp-rt` | 200/200 | 2/2 | 0/0 | 0/0 | 2/0 | `sjtu_pytorch:2` | 85.8/319.9 |
+| `executorch` | 200/200 | 210/210 | 0/0 | 0/0 | 210/0 | `sjtu_pytorch:210` | 67.1/1235.7 |
+| `fbgemm-gpu` | 200/200 | 199/199 | 0/0 | 0/0 | 204/0 | `sjtu_pytorch:204` | 66.1/840.4 |
+| `filelock` | 200/200 | 295/253 | 42/0 | 0/0 | 0/0 | `sjtu_pypi:253` | 42.3/1097.8 |
+| `fsspec` | 200/200 | 181/181 | 0/0 | 0/0 | 0/0 | `sjtu_pypi:181` | 63.7/510.9 |
+| `idna` | 200/200 | 1/1 | 0/0 | 0/0 | 1/0 | `sjtu_pytorch:1` | 44.1/457.5 |
+| `impi-rt` | 200/200 | 2/2 | 0/0 | 0/0 | 2/0 | `sjtu_pytorch:2` | 62.8/311.0 |
+| `importlib-metadata` | 200/200 | 1/1 | 0/0 | 0/0 | 1/0 | `sjtu_pytorch:1` | 19.6/308.0 |
+| `intel-cmplr-lib-rt` | 200/200 | 2/2 | 0/0 | 0/0 | 2/0 | `sjtu_pytorch:2` | 68.7/306.8 |
+| `intel-cmplr-lib-ur` | 200/200 | 2/2 | 0/0 | 0/0 | 2/0 | `sjtu_pytorch:2` | 70.0/332.2 |
+| `intel-cmplr-lic-rt` | 200/200 | 2/2 | 0/0 | 0/0 | 2/0 | `sjtu_pytorch:2` | 67.2/322.8 |
+| `intel-opencl-rt` | 200/200 | 2/2 | 0/0 | 0/0 | 2/0 | `sjtu_pytorch:2` | 56.6/301.0 |
+| `intel-openmp` | 200/200 | 3/3 | 0/0 | 0/0 | 3/0 | `sjtu_pytorch:3` | 56.3/313.7 |
+| `intel-pti` | 200/200 | 2/2 | 0/0 | 0/0 | 2/0 | `sjtu_pytorch:2` | 68.5/312.9 |
+| `intel-sycl-rt` | 200/200 | 2/2 | 0/0 | 0/0 | 2/0 | `sjtu_pytorch:2` | 107.8/311.0 |
+| `iopath` | 200/200 | 1/1 | 0/0 | 0/0 | 1/0 | `sjtu_pytorch:1` | 23.1/312.3 |
+| `jinja2` | 200/200 | 4/4 | 0/0 | 0/0 | 4/0 | `sjtu_pytorch:4` | 20.8/315.6 |
+| `lightning-utilities` | 200/200 | 1/1 | 0/0 | 0/0 | 1/0 | `sjtu_pytorch:1` | 21.2/310.3 |
+| `lit` | 200/200 | 1/1 | 0/0 | 0/0 | 1/0 | `sjtu_pytorch:1` | 92.6/312.9 |
+| `markupsafe` | 200/200 | 141/141 | 0/0 | 0/0 | 141/0 | `sjtu_pytorch:141` | 21.8/334.6 |
+| `mkl` | 200/200 | 102/102 | 0/0 | 0/0 | 0/0 | `sjtu_pypi:102` | 103.2/340.5 |
+| `mpmath` | 200/200 | 88/86 | 2/0 | 0/0 | 0/0 | `sjtu_pypi:86` | 28.5/325.6 |
+| `mypy-extensions` | 200/200 | 1/1 | 0/0 | 0/0 | 1/0 | `sjtu_pytorch:1` | 26.8/318.6 |
+| `networkx` | 200/200 | 256/256 | 0/0 | 0/0 | 0/0 | `sjtu_pypi:256` | 19.0/510.7 |
+| `numpy` | 200/200 | 4438/4298 | 140/0 | 0/0 | 0/0 | `sjtu_pypi:4298` | 65.6/1305.7 |
+| `nvidia-cublas` | 200/200 | 76/62 | 14/0 | 0/62 | 0/0 | `nvidia_cn:62` | 60.0/1149.7 |
+| `nvidia-cublas-cu12` | 200/200 | 64/62 | 2/0 | 0/61 | 0/0 | `nvidia_cn:62` | 96.4/972.2 |
+| `nvidia-cuda-cccl` | 200/200 | 43/39 | 4/0 | 0/39 | 0/0 | `nvidia_cn:39` | 53.5/314.4 |
+| `nvidia-cuda-cccl-cu12` | 200/200 | 54/54 | 0/0 | 0/53 | 0/0 | `nvidia_cn:54` | 107.0/299.5 |
+| `nvidia-cuda-cupti` | 200/200 | 47/39 | 8/0 | 0/39 | 0/0 | `nvidia_cn:39` | 158.0/300.2 |
+| `nvidia-cuda-cupti-cu12` | 200/200 | 55/55 | 0/0 | 0/54 | 0/0 | `nvidia_cn:55` | 61.2/303.6 |
+| `nvidia-cuda-nvrtc` | 200/200 | 53/45 | 8/0 | 0/45 | 0/0 | `nvidia_cn:45` | 47.5/304.0 |
+| `nvidia-cuda-nvrtc-cu12` | 200/200 | 58/58 | 0/0 | 0/57 | 0/0 | `nvidia_cn:58` | 56.6/305.7 |
+| `nvidia-cuda-runtime` | 200/200 | 52/44 | 8/0 | 0/44 | 0/0 | `nvidia_cn:44` | 40.7/297.8 |
+| `nvidia-cuda-runtime-cu12` | 200/200 | 55/55 | 0/0 | 0/54 | 0/0 | `nvidia_cn:55` | 62.5/298.5 |
+| `nvidia-cudnn-cu11` | 200/200 | 2/2 | 0/0 | 0/0 | 0/0 | `sjtu_pytorch:2` | 70.5/318.8 |
+| `nvidia-cudnn-cu12` | 200/200 | 195/174 | 21/0 | 0/173 | 0/0 | `nvidia_cn:173, sjtu_pytorch:1` | 95.4/301.6 |
+| `nvidia-cudnn-cu13` | 200/200 | 117/110 | 37/30 | 0/80 | 0/0 | `nvidia_cn:110` | 60.4/304.0 |
+| `nvidia-cufft` | 200/200 | 53/45 | 8/0 | 0/45 | 0/0 | `nvidia_cn:45` | 52.6/302.3 |
+| `nvidia-cufft-cu12` | 200/200 | 55/55 | 0/0 | 0/54 | 0/0 | `nvidia_cn:55` | 81.1/298.3 |
+| `nvidia-cufile` | 200/200 | 26/22 | 4/0 | 0/22 | 0/0 | `nvidia_cn:22` | 62.0/307.7 |
+| `nvidia-cufile-cu12` | 200/200 | 10/10 | 0/0 | 0/10 | 0/0 | `nvidia_cn:10` | 76.7/301.3 |
+| `nvidia-curand` | 200/200 | 50/42 | 8/0 | 0/42 | 0/0 | `nvidia_cn:42` | 53.7/301.1 |
+| `nvidia-curand-cu12` | 200/200 | 54/54 | 0/0 | 0/53 | 0/0 | `nvidia_cn:54` | 56.6/299.0 |
+| `nvidia-cusolver` | 200/200 | 60/52 | 8/0 | 0/52 | 0/0 | `nvidia_cn:52` | 55.5/298.8 |
+| `nvidia-cusolver-cu12` | 200/200 | 55/55 | 0/0 | 0/54 | 0/0 | `nvidia_cn:55` | 101.7/298.3 |
+| `nvidia-cusparse` | 200/200 | 57/49 | 8/0 | 0/49 | 0/0 | `nvidia_cn:49` | 62.5/305.6 |
+| `nvidia-cusparse-cu12` | 200/200 | 55/55 | 0/0 | 0/54 | 0/0 | `nvidia_cn:55` | 62.3/303.4 |
+| `nvidia-cusparselt-cu12` | 200/200 | 18/18 | 0/0 | 0/18 | 0/0 | `nvidia_cn:18` | 76.5/301.2 |
+| `nvidia-cusparselt-cu13` | 200/200 | 18/18 | 0/0 | 0/18 | 0/0 | `nvidia_cn:18` | 70.4/298.3 |
+| `nvidia-nccl-cu12` | 200/200 | 55/51 | 4/0 | 0/51 | 0/0 | `nvidia_cn:51` | 21.4/300.0 |
+| `nvidia-nccl-cu13` | 200/200 | 30/26 | 4/0 | 0/0 | 0/0 | `sjtu_pypi:26` | 17.1/300.2 |
+| `nvidia-nvjitlink` | 200/200 | 44/36 | 8/0 | 0/36 | 0/0 | `nvidia_cn:36` | 66.1/297.9 |
+| `nvidia-nvjitlink-cu12` | 200/200 | 56/56 | 0/0 | 0/55 | 0/0 | `nvidia_cn:56` | 54.5/309.1 |
+| `nvidia-nvshmem-cu12` | 200/200 | 26/24 | 2/0 | 0/24 | 0/0 | `nvidia_cn:24` | 64.8/1838.0 |
+| `nvidia-nvshmem-cu13` | 200/200 | 24/18 | 6/0 | 0/18 | 0/0 | `nvidia_cn:18` | 62.3/475.3 |
+| `nvidia-nvtx` | 200/200 | 48/40 | 8/0 | 0/40 | 0/0 | `nvidia_cn:40` | 53.0/298.2 |
+| `nvidia-nvtx-cu12` | 200/200 | 55/55 | 0/0 | 0/54 | 0/0 | `nvidia_cn:55` | 59.7/305.1 |
+| `oneccl` | 200/200 | 11/11 | 0/0 | 0/0 | 0/0 | `sjtu_pypi:11` | 89.1/489.1 |
+| `oneccl-devel` | 200/200 | 1/1 | 0/0 | 0/0 | 1/0 | `sjtu_pytorch:1` | 79.0/311.2 |
+| `onemkl-sycl-blas` | 200/200 | 2/2 | 0/0 | 0/0 | 2/0 | `sjtu_pytorch:2` | 76.6/314.0 |
+| `onemkl-sycl-dft` | 200/200 | 2/2 | 0/0 | 0/0 | 2/0 | `sjtu_pytorch:2` | 68.5/308.3 |
+| `onemkl-sycl-lapack` | 200/200 | 2/2 | 0/0 | 0/0 | 2/0 | `sjtu_pytorch:2` | 72.6/314.3 |
+| `onemkl-sycl-rng` | 200/200 | 2/2 | 0/0 | 0/0 | 2/0 | `sjtu_pytorch:2` | 70.7/306.9 |
+| `onemkl-sycl-sparse` | 200/200 | 2/2 | 0/0 | 0/0 | 2/0 | `sjtu_pytorch:2` | 62.4/315.2 |
+| `packaging` | 200/200 | 2/2 | 0/0 | 0/0 | 2/0 | `sjtu_pytorch:2` | 14.3/833.9 |
+| `pillow` | 200/200 | 3910/3910 | 0/0 | 0/0 | 0/0 | `sjtu_pypi:3910` | 46.6/551.1 |
+| `portalocker` | 200/200 | 1/1 | 0/0 | 0/0 | 1/0 | `sjtu_pytorch:1` | 36.9/370.3 |
+| `pyelftools` | 200/200 | 21/21 | 0/0 | 0/0 | 0/0 | `sjtu_pypi:21` | 51.0/304.0 |
+| `pyre-extensions` | 200/200 | 1/1 | 0/0 | 0/0 | 1/0 | `sjtu_pytorch:1` | 29.3/312.0 |
+| `pytorch-triton` | 200/200 | 50/50 | 0/0 | 0/0 | 50/0 | `sjtu_pytorch:50` | 83.4/323.8 |
+| `pytorch-triton-rocm` | 200/200 | 78/78 | 0/0 | 0/0 | 78/0 | `sjtu_pytorch:78` | 138.6/322.6 |
+| `pytorch-triton-xpu` | 200/200 | 58/58 | 0/0 | 0/0 | 58/0 | `sjtu_pytorch:58` | 110.9/318.5 |
+| `requests` | 200/200 | 1/1 | 0/0 | 0/0 | 1/0 | `sjtu_pytorch:1` | 23.6/326.7 |
+| `setuptools` | 200/200 | 4/4 | 0/0 | 0/0 | 4/0 | `sjtu_pytorch:4` | 23.7/309.5 |
+| `spmd-types` | 200/200 | 21/19 | 2/0 | 0/0 | 0/0 | `sjtu_pypi:19` | 100.1/302.7 |
+| `sympy` | 200/200 | 126/120 | 6/0 | 0/0 | 0/0 | `sjtu_pypi:120` | 28.4/302.4 |
+| `tbb` | 200/200 | 94/94 | 0/0 | 0/0 | 0/0 | `sjtu_pypi:94` | 38.7/313.8 |
+| `tcmlib` | 200/200 | 8/8 | 0/0 | 0/0 | 0/0 | `sjtu_pypi:8` | 35.4/313.7 |
+| `torch` | 200/200 | 1287/1287 | 0/0 | 0/0 | 1291/0 | `sjtu_pytorch:1291` | 24.3/324.8 |
+| `torch-cuda80` | 200/200 | 4/4 | 0/0 | 0/0 | 0/0 | `sjtu_pytorch:4` | 62.0/325.4 |
+| `torch-model-archiver` | 200/200 | 2/2 | 0/0 | 0/0 | 0/0 | `sjtu_pytorch:2` | 61.9/313.2 |
+| `torch-tb-profiler` | 200/200 | 1/1 | 0/0 | 0/0 | 0/0 | `sjtu_pytorch:1` | 76.3/317.3 |
+| `torchao` | 200/200 | 49/49 | 0/0 | 0/0 | 49/0 | `sjtu_pytorch:49` | 16.5/317.8 |
+| `torchaudio` | 200/200 | 830/830 | 0/0 | 0/0 | 834/0 | `sjtu_pytorch:834` | 24.5/343.9 |
+| `torchcodec` | 200/200 | 309/309 | 0/0 | 0/0 | 309/0 | `sjtu_pytorch:309` | 19.5/323.9 |
+| `torchcsprng` | 200/200 | 69/69 | 0/0 | 0/0 | 69/0 | `sjtu_pytorch:69` | 70.8/305.7 |
+| `torchdata` | 200/200 | 96/96 | 0/0 | 0/0 | 100/0 | `sjtu_pytorch:100` | 18.6/310.7 |
+| `torchdistx` | 200/200 | 7/7 | 0/0 | 0/0 | 7/0 | `sjtu_pytorch:7` | 82.6/315.9 |
+| `torchmetrics` | 200/200 | 1/1 | 0/0 | 0/0 | 1/0 | `sjtu_pytorch:1` | 24.5/318.7 |
+| `torchrec` | 200/200 | 19/19 | 0/0 | 0/0 | 19/0 | `sjtu_pytorch:19` | 90.8/311.2 |
+| `torchrec-cpu` | 200/200 | 6/6 | 0/0 | 0/0 | 0/0 | `sjtu_pytorch:6` | 57.5/310.8 |
+| `torchserve` | 200/200 | 2/2 | 0/0 | 0/0 | 0/0 | `sjtu_pytorch:2` | 64.7/296.4 |
+| `torchtext` | 200/200 | 427/427 | 0/0 | 0/0 | 439/0 | `sjtu_pytorch:439` | 70.4/309.0 |
+| `torchtune` | 200/200 | 9/9 | 0/0 | 0/0 | 9/0 | `sjtu_pytorch:9` | 66.4/323.4 |
+| `torchvision` | 200/200 | 1045/1045 | 0/0 | 0/0 | 1049/0 | `sjtu_pytorch:1049` | 22.3/322.8 |
+| `tqdm` | 200/200 | 2/2 | 0/0 | 0/0 | 2/0 | `sjtu_pytorch:2` | 15.7/297.8 |
+| `triton` | 200/200 | 188/188 | 0/0 | 0/0 | 188/0 | `sjtu_pytorch:188` | 18.8/324.1 |
+| `triton-rocm` | 200/200 | 34/34 | 0/0 | 0/0 | 34/0 | `sjtu_pytorch:34` | 66.7/304.3 |
+| `triton-xpu` | 200/200 | 94/86 | 8/0 | 0/0 | 94/0 | `sjtu_pytorch:86` | 74.6/320.5 |
+| `typing-extensions` | 200/200 | 116/116 | 0/0 | 0/0 | 0/0 | `sjtu_pypi:116` | 19.3/314.8 |
+| `typing-inspect` | 200/200 | 1/1 | 0/0 | 0/0 | 1/0 | `sjtu_pytorch:1` | 19.2/317.4 |
+| `umf` | 200/200 | 12/12 | 0/0 | 0/0 | 0/0 | `sjtu_pypi:12` | 51.9/306.6 |
+| `urllib3` | 200/200 | 1/1 | 0/0 | 0/0 | 1/0 | `sjtu_pytorch:1` | 29.2/321.3 |
+| `xformers` | 200/200 | 12/12 | 0/0 | 0/0 | 0/0 | `sjtu_pytorch:12` | 68.2/330.0 |
+| `zipp` | 200/200 | 1/1 | 0/0 | 0/0 | 1/0 | `sjtu_pytorch:1` | 33.4/304.3 |
 
 </details>
