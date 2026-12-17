@@ -24,6 +24,29 @@ function Write-Log([string]$Message) {
     }
 }
 
+function Invoke-GhWithRetry {
+    param(
+        [string]$GhExe,
+        [string[]]$Arguments,
+        [int]$MaxAttempts = 3,
+        [int]$BaseDelaySec = 5
+    )
+    $lastOut = ""
+    $lastCode = 1
+    for ($attempt = 1; $attempt -le $MaxAttempts; $attempt++) {
+        $lastOut = (& $GhExe @Arguments 2>&1 | Out-String).Trim()
+        $lastCode = $LASTEXITCODE
+        if ($lastCode -eq 0) {
+            return @{ Ok = $true; Output = $lastOut; ExitCode = 0; Attempts = $attempt }
+        }
+        if ($attempt -lt $MaxAttempts) {
+            Write-Log "WARN: gh attempt $attempt/$MaxAttempts failed (exit $lastCode): $lastOut; retrying in $($BaseDelaySec * $attempt)s..."
+            Start-Sleep -Seconds ($BaseDelaySec * $attempt)
+        }
+    }
+    return @{ Ok = $false; Output = $lastOut; ExitCode = $lastCode; Attempts = $MaxAttempts }
+}
+
 try {
     $ghCmd = Get-Command gh -ErrorAction SilentlyContinue
     if (-not $ghCmd) {
@@ -45,27 +68,30 @@ try {
     }
 
     if ($Mode -eq "step1") {
-        $runsJson = (& $gh run list -R $Repo --workflow watch-official.yml --limit 10 --json status 2>&1 | Out-String)
-        if ($LASTEXITCODE -eq 0 -and $runsJson.Trim().StartsWith("[")) {
-            $runs = $runsJson | ConvertFrom-Json
+        $listRes = Invoke-GhWithRetry -GhExe $gh -Arguments @("run", "list", "-R", $Repo, "--workflow", "watch-official.yml", "--limit", "10", "--json", "status")
+        if ($listRes.Ok -and $listRes.Output.StartsWith("[")) {
+            $runs = $listRes.Output | ConvertFrom-Json
             $pending = @($runs | Where-Object { $_.status -in @("queued", "pending", "waiting") }).Count
             if ($pending -gt 0) {
                 Write-Log "SKIP: watch-official.yml already has $pending queued/pending run(s)."
                 exit 0
             }
         }
-        $out = (& $gh workflow run watch-official.yml -R $Repo --ref main 2>&1 | Out-String).Trim()
-        if ($LASTEXITCODE -ne 0) {
-            throw "gh workflow run failed (exit $LASTEXITCODE): $out"
+        $dispRes = Invoke-GhWithRetry -GhExe $gh -Arguments @("workflow", "run", "watch-official.yml", "-R", $Repo, "--ref", "main")
+        if (-not $dispRes.Ok) {
+            throw "gh workflow run failed after $($dispRes.Attempts) attempts (exit $($dispRes.ExitCode)): $($dispRes.Output)"
         }
-        Write-Log "OK: dispatched watch-official.yml -> $out"
+        Write-Log "OK: dispatched watch-official.yml (attempt $($dispRes.Attempts)) -> $($dispRes.Output)"
     }
     elseif ($Mode -eq "step2-daily") {
-        $out = (& $gh workflow run track-sjtu-sync.yml -R $Repo --ref main -f trigger_reason=daily_full_audit -f skip_full_diff=false 2>&1 | Out-String).Trim()
-        if ($LASTEXITCODE -ne 0) {
-            throw "gh workflow run failed (exit $LASTEXITCODE): $out"
+        $dispRes = Invoke-GhWithRetry -GhExe $gh -Arguments @(
+            "workflow", "run", "track-sjtu-sync.yml", "-R", $Repo, "--ref", "main",
+            "-f", "trigger_reason=daily_full_audit", "-f", "skip_full_diff=false"
+        )
+        if (-not $dispRes.Ok) {
+            throw "gh workflow run failed after $($dispRes.Attempts) attempts (exit $($dispRes.ExitCode)): $($dispRes.Output)"
         }
-        Write-Log "OK: dispatched track-sjtu-sync.yml (daily_full_audit) -> $out"
+        Write-Log "OK: dispatched track-sjtu-sync.yml (daily_full_audit, attempt $($dispRes.Attempts)) -> $($dispRes.Output)"
     }
 }
 catch {

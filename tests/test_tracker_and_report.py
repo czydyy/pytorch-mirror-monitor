@@ -354,3 +354,88 @@ def test_daily_and_history_full_diff_archives(tmp_path: Path):
     assert "每日兜底归档" in summary_md
 
 
+def test_track_runs_post_sync_verify_after_all_pending_complete(tmp_path: Path, monkeypatch):
+    """Verify Step 2 runs post_sync_verify full diff once pending drains to 0 after initial diff=False."""
+    from mirror_monitor import tracker as tracker_mod
+
+    storage = MonitorStorage(tmp_path)
+    storage.save_pending_items(
+        [
+            SyncTrackItem(
+                event_id="ev-sync",
+                change_type="file_removed",
+                package="torch",
+                filename="old.whl",
+                probe_artifact=False,
+                official_detected_at="2026-12-17T00:00:00Z",
+            )
+        ]
+    )
+
+    class DummyClient:
+        def __init__(self, _cfg):
+            pass
+
+        async def __aenter__(self):
+            return self
+
+        async def __aexit__(self, *args):
+            return None
+
+    diff_reasons: list[str] = []
+
+    async def fake_execute_full_diff(_client, _cfg, trigger_reason: str):
+        diff_reasons.append(trigger_reason)
+        is_verify = trigger_reason == "post_sync_verify"
+        rec = {
+            "run_at": "2026-12-17T01:00:00Z" if is_verify else "2026-12-17T00:01:00Z",
+            "trigger_reason": trigger_reason,
+            "elapsed_sec": 1.0,
+            "content_identical": is_verify,
+            "official_pkg_count": 1,
+            "sjtu_pkg_count": 1,
+            "missing_pkgs_in_sjtu": [],
+            "extra_pkgs_in_sjtu": [],
+            "totals": {"off_links": 1, "sjtu_links": 1, "off_unique": 1, "sjtu_unique": 1, "off_core_meta": 0, "sjtu_core_meta": 0, "off_upload_time": 0, "sjtu_upload_time": 0},
+            "latency_ms": {"official_p50": 20.0, "official_p95": 30.0, "sjtu_p50": 100.0, "sjtu_p95": 150.0},
+            "routes": {"official": {}, "sjtu": {}},
+            "http_errors": [],
+            "file_diffs": [],
+            "sha_diffs": [],
+            "meta_diffs": [],
+            "reqpy_diffs": [],
+            "yanked_diffs": [],
+            "upload_time_diff_pkg_count": 0,
+            "packages_detail": [],
+        }
+        return rec, {}
+
+    async def fake_poll_once(_client, _cfg, pending_items):
+        done = []
+        for it in pending_items:
+            it.status = "completed"
+            it.sjtu_index_synced_at = "2026-12-17T00:59:00Z"
+            done.append(it)
+        return [], done, {"polled_at": "2026-12-17T00:59:00Z", "ok": True, "error_count": 0}
+
+    monkeypatch.setattr(tracker_mod, "MirrorHttpClient", DummyClient)
+    monkeypatch.setattr(tracker_mod, "execute_full_diff", fake_execute_full_diff)
+    monkeypatch.setattr(tracker_mod, "_poll_once", fake_poll_once)
+
+    res = asyncio.run(
+        tracker_mod.run_track_sjtu(
+            MonitorConfig(data_dir=tmp_path),
+            trigger_reason="official_changed:1_events",
+            poll_interval_sec=1,
+            max_duration_sec=30,
+        )
+    )
+    assert diff_reasons == ["official_changed:1_events", "post_sync_verify"]
+    assert res["completed_count"] == 1
+    assert res["pending_remaining"] == 0
+    assert res["full_diff_identical"] is True
+    summary_text = storage.summary_report_path.read_text("utf-8")
+    assert "🟢 满足可替换条件" in summary_text
+
+
+

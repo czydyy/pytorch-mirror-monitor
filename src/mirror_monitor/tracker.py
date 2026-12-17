@@ -810,6 +810,23 @@ async def run_track_sjtu(
             if sleep_sec > 0:
                 await asyncio.sleep(sleep_sec)
 
+        # 4. Post-sync convergence verification: when all tracked items finished syncing
+        #    and the most recent full diff showed lag/differences (or was skipped), run one
+        #    closing full diff so reports/summary.md immediately reflects the converged state.
+        if total_completed > 0 and not pending and (
+            latest_diff is None or not latest_diff.get("content_identical")
+        ):
+            logger.info(
+                "All tracked items synced (completed=%d); running post_sync_verify full diff...",
+                total_completed,
+            )
+            verify_diff, _ = await execute_full_diff(client, config, trigger_reason="post_sync_verify")
+            verify_md = render_latest_diff_markdown(verify_diff)
+            verify_paths = storage.save_full_diff_archive(verify_diff, verify_md)
+            verify_diff.update(verify_paths)
+            storage.append_full_diff(verify_diff)
+            latest_diff = verify_diff
+
     storage.save_pending_items(pending)
     _regenerate_reports(storage, latest_diff=latest_diff)
 
