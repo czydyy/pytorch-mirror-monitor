@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-17T06:48:38Z",
+  "updated_at": "2026-12-17T07:03:44Z",
   "source_url": "https://mirror.sjtu.edu.cn/lug/v1/manager/summary",
   "workers": {
     "pytorch-wheels": {
@@ -11,18 +11,18 @@
       "result_ok": true,
       "consecutive_failures": 0,
       "running_started_at": "",
-      "last_observed_at": "2026-12-17T06:48:38Z"
+      "last_observed_at": "2026-12-17T07:03:44Z"
     },
     "pypi-packages": {
       "last_finished": "2026-12-16T06:39:06.124894Z",
       "last_attempt_finished": "2026-12-16T06:39:06.124894Z",
-      "state": "queued",
-      "idle": true,
+      "state": "running",
+      "idle": false,
       "outcome": "success",
       "result_ok": true,
       "consecutive_failures": 0,
-      "running_started_at": "",
-      "last_observed_at": "2026-12-17T06:48:38Z"
+      "running_started_at": "2026-12-17T06:53:13Z",
+      "last_observed_at": "2026-12-17T07:03:44Z"
     }
   }
 }
