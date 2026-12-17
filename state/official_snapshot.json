@@ -1,6 +1,6 @@
 {
   "source_url": "https://download.pytorch.org/whl/cpu/",
-  "updated_at": "2026-12-17T06:24:59Z",
+  "updated_at": "2026-12-17T06:49:05Z",
   "root_etag": "\"1aa91422d609e94353e8bea2208ecf7c\"",
   "root_last_modified": "Thu, 17 Dec 2026 06:15:20 GMT",
   "package_count": 113,
@@ -184840,8 +184840,8 @@
     },
     "urllib3": {
       "package": "urllib3",
-      "etag": "\"b090c7d3f4110ac4556b0f3915ccdf64\"",
-      "last_modified": "Thu, 17 Dec 2026 05:17:54 GMT",
+      "etag": "\"08b88196002f6800bead848c29a9f32e\"",
+      "last_modified": "Thu, 17 Dec 2026 06:15:23 GMT",
       "semantic_hash": "c82ab552e3d3cab73322379bc3ae611f2b78e57313afdb29a8097432d3c97411",
       "total_links": 1,
       "unique_files": 1,
