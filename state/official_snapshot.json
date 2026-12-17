@@ -1,6 +1,6 @@
 {
   "source_url": "https://download.pytorch.org/whl/cpu/",
-  "updated_at": "2026-12-17T10:04:00Z",
+  "updated_at": "2026-12-17T10:19:04Z",
   "root_etag": "\"b27ed4b8ac0841f26d57d7a1cf07d44f\"",
   "root_last_modified": "Thu, 17 Dec 2026 09:12:18 GMT",
   "package_count": 113,
@@ -10717,8 +10717,8 @@
     },
     "markupsafe": {
       "package": "markupsafe",
-      "etag": "\"dcaf4d10c849263e4b86ee4ff9e91ac0\"",
-      "last_modified": "Thu, 17 Dec 2026 09:12:19 GMT",
+      "etag": "\"19a9ff584c3c4a5e02cdd281da682b7a\"",
+      "last_modified": "Thu, 17 Dec 2026 10:17:49 GMT",
       "semantic_hash": "6e168c6e9412a1d5eb3f1677b8899d1d3ed6a494fa53d500f928f669d0797730",
       "total_links": 141,
       "unique_files": 141,
@@ -128960,8 +128960,8 @@
     },
     "pytorch-triton": {
       "package": "pytorch-triton",
-      "etag": "\"f5ddbef3ea6dcf762c5d14b42ac96ace\"",
-      "last_modified": "Thu, 17 Dec 2026 09:12:20 GMT",
+      "etag": "\"c3e147db19448944ef909050b41a8bd4\"",
+      "last_modified": "Thu, 17 Dec 2026 10:17:51 GMT",
       "semantic_hash": "fd38ac3e6430e90913dfc2cb0322950ac9b9962bc4a5eeccd376b78de5ae914b",
       "total_links": 50,
       "unique_files": 50,
@@ -161262,8 +161262,8 @@
     },
     "torchcsprng": {
       "package": "torchcsprng",
-      "etag": "\"2152fab3a67543dd98992f665b9ad8e7\"",
-      "last_modified": "Thu, 17 Dec 2026 09:12:20 GMT",
+      "etag": "\"a0929100f3e6897e7ca497592e5f8338\"",
+      "last_modified": "Thu, 17 Dec 2026 10:17:52 GMT",
       "semantic_hash": "2004defccfdcd0c81066206a03104c4ae7bb476e0c95f832303819e08dc4aa36",
       "total_links": 69,
       "unique_files": 69,
@@ -168348,8 +168348,8 @@
     },
     "torchvision": {
       "package": "torchvision",
-      "etag": "\"191bdaecffe02a0904d319362a09bce3\"",
-      "last_modified": "Thu, 17 Dec 2026 09:12:20 GMT",
+      "etag": "\"065beec0f5aa473c6c47d53195465048\"",
+      "last_modified": "Thu, 17 Dec 2026 10:17:52 GMT",
       "semantic_hash": "3750f14878d84b128a03f9ac786f75a4c076b224f28904d162820fc4a3171b5b",
       "total_links": 1049,
       "unique_files": 1045,
@@ -182347,8 +182347,8 @@
     },
     "triton-xpu": {
       "package": "triton-xpu",
-      "etag": "\"38cf11be4e9d84a228490b023cf2d59c\"",
-      "last_modified": "Thu, 17 Dec 2026 09:12:20 GMT",
+      "etag": "\"2e15ba15bb018bb0c38be61cf3a796b5\"",
+      "last_modified": "Thu, 17 Dec 2026 10:17:52 GMT",
       "semantic_hash": "685de67714e0744be0983d08f3617a4eb7a839f7a22f93b26c2dda3a8bfc8b81",
       "total_links": 94,
       "unique_files": 94,
