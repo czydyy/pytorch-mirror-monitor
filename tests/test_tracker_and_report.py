@@ -8,7 +8,7 @@ from pathlib import Path
 from mirror_monitor.config import MonitorConfig
 from mirror_monitor.http_client import FetchResult
 from mirror_monitor.models import ArtifactProbeResult, SyncTrackItem
-from mirror_monitor.report import render_latest_diff_markdown, render_summary_markdown
+from mirror_monitor.report import render_changes_markdown, render_latest_diff_markdown, render_summary_markdown
 from mirror_monitor.storage import MonitorStorage
 from mirror_monitor.tracker import _poll_once, merge_pending_items, run_watch_official
 
@@ -132,8 +132,14 @@ def test_poll_lifecycle_404_window_to_s3_cached():
         full_diffs=[],
         availability_logs=[{"ok": True}],
     )
-    assert "torch-2.16.0+cpu.whl" in md
+    assert "`torch`" in md
+    assert "`2.16.0+cpu`" in md
     assert "404" in md
+
+    changes_md = render_changes_markdown(completed_events=[completed], pending_items=[])
+    assert "torch-2.16.0+cpu.whl" in changes_md
+    assert "批次 #1" in changes_md
+    assert "S3落盘" in changes_md
 
 
 def test_storage_inbox_handoff_and_dedup(tmp_path: Path):

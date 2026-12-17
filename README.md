@@ -4,6 +4,7 @@
 
 > 📊 **实时在线报告（`data` 分支自动更新）**：
 > - [总决策看板：综合评估与同步延迟 (`reports/summary.md`)](https://github.com/czydyy/pytorch-mirror-monitor/blob/data/reports/summary.md)
+> - [官方变更与交大同步完整台账 (`reports/changes.md`)](https://github.com/czydyy/pytorch-mirror-monitor/blob/data/reports/changes.md)
 > - [交大索引同步频次与全天候 SLA (`reports/sjtu_sync_cycles.md`)](https://github.com/czydyy/pytorch-mirror-monitor/blob/data/reports/sjtu_sync_cycles.md)
 > - [最近一次全量动态比对明细 (`reports/latest_diff.md`)](https://github.com/czydyy/pytorch-mirror-monitor/blob/data/reports/latest_diff.md)
 > - [每日全量兜底永久归档目录 (`reports/daily/`)](https://github.com/czydyy/pytorch-mirror-monitor/tree/data/reports/daily)
@@ -109,7 +110,8 @@
 | `data/daily/YYYY-MM-DD.json` | Step 2 | **每日兜底全量巡检永久 JSON 归档**（含全部包逐包明细） |
 | `data/history/*.json` | Step 2 | 变更触发 / 手动触发的全量比对完整 JSON 归档 |
 | `data/availability.jsonl` | Step 2 | 变更高频追踪期间的交大可用性日志 |
-| `reports/summary.md` | Step 2 | 综合评估与同步延迟总看板（含归档直达链接） |
+| `reports/summary.md` | Step 2 | 综合评估与按批次/包聚合的同步总看板（含归档直达链接） |
+| `reports/changes.md` | Step 2 | **官方变更与交大同步完整台账**（按批次分节 + 版本号摘要 + 可折叠逐文件明细） |
 | `reports/latest_diff.md` | Step 2 | 最近一次全量动态比对明细（含全部包逐包折叠表） |
 | `reports/daily/YYYY-MM-DD.md` | Step 2 | **每日兜底全量巡检永久 Markdown 日报**（永不覆盖） |
 | `reports/history/*.md` | Step 2 | 变更触发 / 手动触发的全量比对 Markdown 归档 |

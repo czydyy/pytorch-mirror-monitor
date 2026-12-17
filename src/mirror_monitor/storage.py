@@ -50,6 +50,7 @@ class MonitorStorage:
         self.availability_path = self.logs_dir / "availability.jsonl"
         self.summary_report_path = self.reports_dir / "summary.md"
         self.latest_diff_report_path = self.reports_dir / "latest_diff.md"
+        self.changes_report_path = self.reports_dir / "changes.md"
         self.sjtu_cycles_report_path = self.reports_dir / "sjtu_sync_cycles.md"
 
     def ensure_dirs(self) -> None:
@@ -258,8 +259,15 @@ class MonitorStorage:
 
     # --- Reports ---
 
-    def write_reports(self, summary_md: str, latest_diff_md: str | None = None) -> None:
+    def write_reports(
+        self,
+        summary_md: str,
+        latest_diff_md: str | None = None,
+        changes_md: str | None = None,
+    ) -> None:
         self.ensure_dirs()
         self._atomic_write_text(self.summary_report_path, summary_md)
         if latest_diff_md is not None:
             self._atomic_write_text(self.latest_diff_report_path, latest_diff_md)
+        if changes_md is not None:
+            self._atomic_write_text(self.changes_report_path, changes_md)

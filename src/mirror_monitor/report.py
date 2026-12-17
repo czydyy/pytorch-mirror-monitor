@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import re
 from collections import Counter
 from datetime import timedelta, timezone
 from typing import Any
@@ -32,6 +33,300 @@ def _fmt_cst(iso_ts: str | None) -> str:
     if dt is None:
         return "—"
     return dt.astimezone(CST).strftime("%Y-%m-%d %H:%M:%S")
+
+
+def _fmt_range(values: list[float]) -> str:
+    """Format a list of durations in seconds as a single value or 'min ~ max'."""
+    valid = [v for v in values if v is not None and v >= 0]
+    if not valid:
+        return "—"
+    lo = min(valid)
+    hi = max(valid)
+    if abs(hi - lo) < 2.0:
+        return _fmt_duration(lo)
+    return f"{_fmt_duration(lo)} ~ {_fmt_duration(hi)}"
+
+
+def _extract_version_from_filename(package: str, filename: str) -> str:
+    """Extract PEP 440 version from a wheel (.whl) or sdist (.tar.gz / .zip) filename."""
+    if not filename:
+        return ""
+    if filename.endswith(".whl"):
+        parts = filename[:-4].split("-")
+        if len(parts) >= 2:
+            return parts[1]
+    stem = filename
+    for ext in (".tar.gz", ".tar.bz2", ".zip", ".tgz"):
+        if stem.endswith(ext):
+            stem = stem[: -len(ext)]
+            break
+    norm_pkg = re.sub(r"[-_.]+", "[-_.]", re.escape(package.lower()))
+    m = re.match(rf"^{norm_pkg}-(.+)$", stem, flags=re.IGNORECASE)
+    if m:
+        return m.group(1)
+    parts = stem.rsplit("-", 1)
+    return parts[1] if len(parts) == 2 else ""
+
+
+def _version_sort_key(ver: str) -> tuple[Any, ...]:
+    """Natural-ish sort key for version strings."""
+    tokens = re.split(r"(\d+)", ver)
+    return tuple((0, int(t)) if t.isdigit() else (1, t) for t in tokens if t)
+
+
+def _format_version_summary(versions: set[str], max_inline: int = 3) -> str:
+    """Format a set of extracted versions concisely."""
+    clean = sorted({v for v in versions if v}, key=_version_sort_key)
+    if not clean:
+        return ""
+    if len(clean) <= max_inline:
+        return ", ".join(f"`{v}`" for v in clean)
+    return f"`{clean[0]}` ~ `{clean[-1]}` (共 {len(clean)} 版)"
+
+
+def _format_artifact_classes(items: list[SyncTrackItem]) -> str:
+    """Summarize artifact hosting classifications for a package group."""
+    label_map = {
+        "cached_sjtu_s3": "S3落盘",
+        "cached_sjtu_local": "交大本地",
+        "external_nvidia_cn": "nvidia.cn",
+        "fallback_upstream": "回源官方",
+        "broken_404": "404断链",
+        "http_error": "HTTP异常",
+    }
+    counts = Counter(
+        label_map.get(it.last_artifact_classification, it.last_artifact_classification)
+        for it in items
+        if it.last_artifact_classification
+    )
+    if not counts:
+        return "仅索引同步"
+    return " / ".join(f"{k}({v})" for k, v in counts.most_common())
+
+
+def _group_events_into_sync_batches(events: list[SyncTrackItem]) -> list[dict[str, Any]]:
+    """Cluster completed events into SJTU sync waves (within 10 min of T2) and aggregate by package."""
+    if not events:
+        return []
+
+    def _event_batch_time(ev: SyncTrackItem):
+        return parse_iso_utc(ev.sjtu_index_synced_at) or parse_iso_utc(ev.official_detected_at)
+
+    sorted_evs = sorted(events, key=lambda e: (_event_batch_time(e) or parse_iso_utc("1970-01-01T00:00:00Z"), e.package, e.filename))
+
+    raw_batches: list[list[SyncTrackItem]] = []
+    batch_anchor_dts = []
+    for ev in sorted_evs:
+        dt = _event_batch_time(ev)
+        if not raw_batches or dt is None or batch_anchor_dts[-1] is None:
+            raw_batches.append([ev])
+            batch_anchor_dts.append(dt)
+        elif abs((dt - batch_anchor_dts[-1]).total_seconds()) <= 600:
+            raw_batches[-1].append(ev)
+        else:
+            raw_batches.append([ev])
+            batch_anchor_dts.append(dt)
+
+    batches: list[dict[str, Any]] = []
+    for ev_list in reversed(raw_batches):  # Newest sync wave first
+        t2_vals = sorted([e.sjtu_index_synced_at for e in ev_list if e.sjtu_index_synced_at])
+        t0_vals = sorted([e.official_upload_time for e in ev_list if e.official_upload_time])
+        t1_vals = sorted([e.official_detected_at for e in ev_list if e.official_detected_at])
+        t3_vals = sorted([e.sjtu_artifact_cached_at for e in ev_list if e.sjtu_artifact_cached_at])
+
+        by_pkg: dict[str, list[SyncTrackItem]] = {}
+        for ev in ev_list:
+            by_pkg.setdefault(ev.package, []).append(ev)
+
+        pkg_rows: list[dict[str, Any]] = []
+        for pkg, items in by_pkg.items():
+            added = [x for x in items if x.change_type in ("file_added", "drift_missing_in_sjtu")]
+            removed = [x for x in items if x.change_type in ("file_removed", "drift_extra_in_sjtu")]
+            modified = [x for x in items if x.change_type == "file_modified"]
+            pkg_added = [x for x in items if x.change_type in ("package_added", "drift_missing_pkg")]
+            pkg_removed = [x for x in items if x.change_type in ("package_removed", "drift_extra_pkg")]
+
+            added_vers = {_extract_version_from_filename(pkg, x.filename) for x in added}
+            removed_vers = {_extract_version_from_filename(pkg, x.filename) for x in removed}
+            sha_mods = [x for x in modified if "sha256" in (x.modified_fields or [])]
+            sha_mod_vers = {_extract_version_from_filename(pkg, x.filename) for x in sha_mods}
+            mod_field_counts = Counter(
+                "+".join(sorted(x.modified_fields or ["attr"])) for x in modified
+            )
+
+            parts: list[str] = []
+            if pkg_added:
+                parts.append("**新增整包**")
+            if pkg_removed:
+                parts.append("**移除整包**")
+            if added:
+                v_str = _format_version_summary(added_vers)
+                parts.append(f"新增 `{len(added)}` ({v_str})" if v_str else f"新增 `{len(added)}`")
+            if removed:
+                v_str = _format_version_summary(removed_vers)
+                parts.append(f"删除 `{len(removed)}` ({v_str})" if v_str else f"删除 `{len(removed)}`")
+            if modified:
+                if sha_mods:
+                    v_str = _format_version_summary(sha_mod_vers)
+                    parts.append(f"**覆写sha256** `{len(sha_mods)}` ({v_str})" if v_str else f"**覆写sha256** `{len(sha_mods)}`")
+                non_sha = len(modified) - len(sha_mods)
+                if non_sha > 0:
+                    top_fields = ", ".join(
+                        f"{k}:{c}" for k, c in mod_field_counts.most_common(2) if "sha256" not in k
+                    )
+                    parts.append(f"属性变更 `{non_sha}` ({top_fields})" if top_fields else f"属性变更 `{non_sha}`")
+
+            p_t0 = sorted([x.official_upload_time for x in items if x.official_upload_time])
+            p_t1 = sorted([x.official_detected_at for x in items if x.official_detected_at])
+            p_t2 = sorted([x.sjtu_index_synced_at for x in items if x.sjtu_index_synced_at])
+            lag_t0 = [x.index_lag_from_upload_sec for x in items if x.index_lag_from_upload_sec is not None and x.index_lag_from_upload_sec >= 0]
+            lag_t1 = [x.index_lag_from_detect_sec for x in items if x.index_lag_from_detect_sec is not None and x.index_lag_from_detect_sec >= 0]
+            usable_lags = [x.artifact_usable_lag_from_index_sec for x in items if x.artifact_usable_lag_from_index_sec is not None and x.artifact_usable_lag_from_index_sec >= 0]
+            s3_lags = [x.artifact_cache_lag_from_index_sec for x in items if x.artifact_cache_lag_from_index_sec is not None and x.artifact_cache_lag_from_index_sec >= 0]
+            broken_404_cnt = sum(x.broken_404_count for x in items)
+
+            # Priority: real content releases (added / removed / sha256 / new pkg) first, then core PyTorch pkgs, then file count
+            is_content_release = bool(added or removed or sha_mods or pkg_added or pkg_removed)
+            is_core_pkg = pkg in ("torch", "torchvision", "torchaudio", "triton", "triton-xpu", "triton-rocm", "numpy", "sympy", "filelock", "pillow")
+            pkg_rows.append(
+                {
+                    "pkg": pkg,
+                    "total_events": len(items),
+                    "added_count": len(added),
+                    "removed_count": len(removed),
+                    "modified_count": len(modified),
+                    "sha_mod_count": len(sha_mods),
+                    "is_content_release": is_content_release,
+                    "is_core_pkg": is_core_pkg,
+                    "summary_text": "；".join(parts) or f"变更 `{len(items)}`",
+                    "t0_min": p_t0[0] if p_t0 else "",
+                    "t1_min": p_t1[0] if p_t1 else "",
+                    "t2_min": p_t2[0] if p_t2 else "",
+                    "lag_t0_str": _fmt_range(lag_t0) if lag_t0 else _fmt_range(lag_t1),
+                    "usable_lag_str": _fmt_range(usable_lags),
+                    "s3_lag_str": _fmt_range(s3_lags),
+                    "artifact_status": _format_artifact_classes(items),
+                    "broken_404_cnt": broken_404_cnt,
+                    "items": items,
+                }
+            )
+
+        pkg_rows.sort(
+            key=lambda r: (
+                0 if r["is_content_release"] else 1,
+                0 if r["is_core_pkg"] else 1,
+                -r["added_count"],
+                -r["sha_mod_count"],
+                -r["total_events"],
+                r["pkg"],
+            )
+        )
+
+        batches.append(
+            {
+                "batch_time": t2_vals[0] if t2_vals else (t1_vals[0] if t1_vals else ""),
+                "t0_min": t0_vals[0] if t0_vals else "",
+                "t1_min": t1_vals[0] if t1_vals else "",
+                "t2_min": t2_vals[0] if t2_vals else "",
+                "t3_max": t3_vals[-1] if t3_vals else "",
+                "total_events": len(ev_list),
+                "pkg_count": len(pkg_rows),
+                "added_total": sum(r["added_count"] for r in pkg_rows),
+                "removed_total": sum(r["removed_count"] for r in pkg_rows),
+                "sha_mod_total": sum(r["sha_mod_count"] for r in pkg_rows),
+                "attr_mod_total": sum(r["modified_count"] - r["sha_mod_count"] for r in pkg_rows),
+                "broken_404_total": sum(r["broken_404_cnt"] for r in pkg_rows),
+                "lag_t0_str": _fmt_range([e.index_lag_from_upload_sec for e in ev_list if e.index_lag_from_upload_sec is not None and e.index_lag_from_upload_sec >= 0]),
+                "s3_lag_str": _fmt_range([e.artifact_cache_lag_from_index_sec for e in ev_list if e.artifact_cache_lag_from_index_sec is not None and e.artifact_cache_lag_from_index_sec >= 0]),
+                "packages": pkg_rows,
+            }
+        )
+
+    return batches
+
+
+def render_changes_markdown(
+    *,
+    completed_events: list[SyncTrackItem],
+    pending_items: list[SyncTrackItem],
+) -> str:
+    """Render standalone reports/changes.md showing complete batch/package/file sync details."""
+    now_str = _fmt_cst(utc_now_iso())
+    batches = _group_events_into_sync_batches(completed_events)
+    lines = [
+        "# 官方源变更与交大同步完整台账（按同步批次 & 包归类）",
+        "",
+        f"- **更新时间（UTC+8）**：`{now_str}`",
+        f"- **累计已闭环同步批次**：`{len(batches)}` 批 ｜ **累计事件**：`{len(completed_events)}` 条 ｜ **正在追踪**：`{len(pending_items)}` 条",
+        "- **返回总览**：[reports/summary.md](summary.md)",
+        "",
+    ]
+
+    if pending_items:
+        lines.extend(["---", "", f"## 正在同步追踪中（{len(pending_items)} 条）", ""])
+        lines.extend(
+            [
+                "| 类型 | 包名 | 文件名 | 检出时间 T1 (UTC+8) | 当前状态 | 轮询次数 | 404 次数 |",
+                "| :--- | :--- | :--- | :--- | :--- | ---: | ---: |",
+            ]
+        )
+        for it in pending_items[:50]:
+            lines.append(
+                f"| `{it.change_type}` | `{it.package}` | `{it.filename or '—'}` | {_fmt_cst(it.official_detected_at)} | `{it.status}` | {it.poll_count} | {it.broken_404_count} |"
+            )
+        lines.append("")
+
+    if not batches:
+        lines.extend(["---", "", "暂无已闭环的官方变更同步记录。"])
+        return "\n".join(lines)
+
+    for idx, b in enumerate(batches, 1):
+        lines.extend(
+            [
+                "---",
+                "",
+                f"## 批次 #{idx}：交大同步于 `{_fmt_cst(b['batch_time'])}`（共 `{b['pkg_count']}` 个包 / `{b['total_events']}` 条变更）",
+                "",
+                f"- **变更概况**：新增文件 `{b['added_total']}` ｜ 覆写 SHA256 `{b['sha_mod_total']}` ｜ 删除文件 `{b['removed_total']}` ｜ 仅属性/元数据更新 `{b['attr_mod_total']}`",
+                f"- **时间线**：官方最早 `T0 = {_fmt_cst(b['t0_min'])}` → 本程序检出 `T1 = {_fmt_cst(b['t1_min'])}` → 交大索引生效 `T2 = {_fmt_cst(b['t2_min'])}` → 全部落盘 `T3 = {_fmt_cst(b['t3_max'])}`",
+                f"- **同步延迟与风险**：索引同步延迟 `{b['lag_t0_str']}` ｜ S3 落盘延迟 `{b['s3_lag_str']}` ｜ 404 断链次数 `{b['broken_404_total']}`",
+                "",
+                "| 包名 | 变更摘要（含版本号） | 官方 T0 (UTC+8) | 检出 T1 (UTC+8) | 索引延迟 (T2-T0) | 首次可用 | S3 落盘 (T3-T2) | 落盘去向 | 404 |",
+                "| :--- | :--- | :--- | :--- | ---: | ---: | ---: | :--- | ---: |",
+            ]
+        )
+        for r in b["packages"]:
+            lines.append(
+                f"| `{r['pkg']}` | {r['summary_text']} | {_fmt_cst(r['t0_min'])} | {_fmt_cst(r['t1_min'])} | {r['lag_t0_str']} | {r['usable_lag_str']} | {r['s3_lag_str']} | {r['artifact_status']} | {r['broken_404_cnt']} |"
+            )
+
+        # Collapsible file-level list for content-changing packages (new/removed/sha256-overwritten files)
+        content_pkgs = [r for r in b["packages"] if r["is_content_release"]]
+        if content_pkgs:
+            lines.extend(["", "<details>", f"<summary>展开本批次 {len(content_pkgs)} 个实质发版/删改包的具体文件名明细</summary>", ""])
+            for r in content_pkgs:
+                interesting = [
+                    it for it in r["items"]
+                    if it.change_type != "file_modified" or "sha256" in (it.modified_fields or [])
+                ]
+                lines.append(f"#### `{r['pkg']}`（{len(interesting)} 条实质文件变更）")
+                lines.append("")
+                lines.append("| 类型 | 文件名 | 官方 T0 | 交大索引 T2 | 首次可用 | S3 落盘 | 状态 / 去向 |")
+                lines.append("| :--- | :--- | :--- | :--- | ---: | ---: | :--- |")
+                for it in interesting[:40]:
+                    st = it.last_artifact_classification or it.status
+                    if it.metadata_probe_classification:
+                        st += f" / meta:{it.metadata_probe_classification}"
+                    lines.append(
+                        f"| `{it.change_type}` | `{it.filename or '—'}` | {_fmt_cst(it.official_upload_time)} | {_fmt_cst(it.sjtu_index_synced_at)} | {_fmt_duration(it.artifact_usable_lag_from_index_sec)} | {_fmt_duration(it.artifact_cache_lag_from_index_sec)} | `{st}` |"
+                    )
+                if len(interesting) > 40:
+                    lines.append(f"| … | *其余 {len(interesting) - 40} 个文件已省略，完整记录见 `data/events.jsonl`* | — | — | — | — | — |")
+                lines.append("")
+            lines.append("</details>")
+        lines.append("")
+
+    return "\n".join(lines)
 
 
 def _infer_sync_cycle(events: list[SyncTrackItem]) -> str:
@@ -291,24 +586,48 @@ def render_summary_markdown(
             )
     lines.append("")
 
-    # Completed events timeline
-    lines.extend(["---", "", "## 三、历史官方变更与交大同步明细（最近 50 条）", ""])
-    if not completed_events:
+    # Completed events timeline — grouped by SJTU sync wave & package so major releases are never buried
+    batches = _group_events_into_sync_batches(completed_events)
+    lines.extend(
+        [
+            "---",
+            "",
+            f"## 三、官方变更与交大同步情况（按同步批次 & 包聚合，共 {len(batches)} 批 / {len(completed_events)} 条）",
+            "",
+            "👉 **查看每批次逐文件明细与可折叠版本清单**：[reports/changes.md](changes.md)",
+            "",
+        ]
+    )
+    if not batches:
         lines.append("暂无已闭环的历史变更事件（等待官方源发生更新）。")
     else:
-        lines.extend(
-            [
-                "| 类型 | 包名 | 文件名 | 官方时间 T0 (UTC+8) | 交大索引 T2 (UTC+8) | 索引延迟 (T2-T0) | S3 落盘延迟 (T3-T2) | 404 窗口 | 最终状态 / metadata |",
-                "| :--- | :--- | :--- | :--- | :--- | ---: | ---: | ---: | :--- |",
-            ]
-        )
-        for ev in reversed(completed_events[-50:]):
-            status_desc = ev.status
-            if ev.metadata_probe_classification:
-                status_desc += f" / meta:{ev.metadata_probe_classification}"
-            lines.append(
-                f"| `{ev.change_type}` | `{ev.package}` | `{ev.filename or '—'}` | {_fmt_cst(ev.official_upload_time or ev.official_detected_at)} | {_fmt_cst(ev.sjtu_index_synced_at)} | {_fmt_duration(ev.index_lag_from_upload_sec if ev.index_lag_from_upload_sec is not None else ev.index_lag_from_detect_sec)} | {_fmt_duration(ev.artifact_cache_lag_from_index_sec)} | {_fmt_duration(ev.broken_404_duration_sec)} | `{status_desc}` |"
+        for idx, b in enumerate(batches[:10], 1):
+            content_pkgs = [r for r in b["packages"] if r["is_content_release"]]
+            attr_only_pkgs = [r for r in b["packages"] if not r["is_content_release"]]
+            lines.extend(
+                [
+                    f"### 同步批次 #{idx}：交大同步于 `{_fmt_cst(b['batch_time'])}`（`{b['pkg_count']}` 个包 / `{b['total_events']}` 条变更）",
+                    "",
+                    f"- **变更构成**：实质发版/删改 `{len(content_pkgs)}` 个包（新增 `{b['added_total']}`、覆写 SHA256 `{b['sha_mod_total']}`、删除 `{b['removed_total']}`）｜ 仅元数据属性更新 `{len(attr_only_pkgs)}` 个包（`{b['attr_mod_total']}` 条）",
+                    f"- **同步表现**：索引延迟 `{b['lag_t0_str']}` ｜ S3 落盘延迟 `{b['s3_lag_str']}` ｜ 404 断链 `{b['broken_404_total']}` 次",
+                    "",
+                    "| 包名 | 变更摘要（含版本号） | 官方 T0 (UTC+8) | 检出 T1 (UTC+8) | 索引延迟 (T2-T0) | 首次可用 | S3 落盘 (T3-T2) | 落盘去向 | 404 |",
+                    "| :--- | :--- | :--- | :--- | ---: | ---: | ---: | :--- | ---: |",
+                ]
             )
+            # Always display all content-changing packages (e.g. torch 2.16.0, numpy 2.5.5, triton-xpu, etc.)
+            for r in content_pkgs:
+                lines.append(
+                    f"| `{r['pkg']}` | {r['summary_text']} | {_fmt_cst(r['t0_min'])} | {_fmt_cst(r['t1_min'])} | {r['lag_t0_str']} | {r['usable_lag_str']} | {r['s3_lag_str']} | {r['artifact_status']} | {r['broken_404_cnt']} |"
+                )
+            if attr_only_pkgs:
+                attr_names = ", ".join(f"`{r['pkg']}`({r['total_events']})" for r in attr_only_pkgs[:8])
+                if len(attr_only_pkgs) > 8:
+                    attr_names += f" 等共 {len(attr_only_pkgs)} 个包"
+                lines.append(
+                    f"| *仅元数据属性更新* | {attr_names}（无 `.whl` 内容改动，共 `{sum(r['total_events'] for r in attr_only_pkgs)}` 条） | {_fmt_cst(attr_only_pkgs[0]['t0_min'])} | {_fmt_cst(attr_only_pkgs[0]['t1_min'])} | {attr_only_pkgs[0]['lag_t0_str']} | — | — | 仅索引同步 | 0 |"
+                )
+            lines.append("")
     lines.append("")
 
     # Recent full diff history

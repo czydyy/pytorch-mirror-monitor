@@ -20,7 +20,12 @@ from .models import (
     utc_now_iso,
 )
 from .parser import compute_semantic_hash, parse_package_index, parse_root_index
-from .report import render_latest_diff_markdown, render_sjtu_sync_cycles_markdown, render_summary_markdown
+from .report import (
+    render_changes_markdown,
+    render_latest_diff_markdown,
+    render_sjtu_sync_cycles_markdown,
+    render_summary_markdown,
+)
 from .sjtu_lug import poll_sjtu_lug_once
 from .storage import MonitorStorage
 
@@ -844,19 +849,25 @@ async def run_track_sjtu(
 
 
 def _regenerate_reports(storage: MonitorStorage, latest_diff: dict[str, Any] | None = None) -> None:
-    """Rebuild summary.md and latest_diff.md from stored JSON/JSONL files."""
+    """Rebuild summary.md, changes.md, and latest_diff.md from stored JSON/JSONL files."""
     diffs = storage.read_full_diffs()
+    completed = storage.read_completed_events()
+    pending = storage.load_pending_items()
     if latest_diff is None and diffs:
         latest_diff = diffs[-1]
     summary_md = render_summary_markdown(
         watch_runs=storage.read_watch_runs(),
-        completed_events=storage.read_completed_events(),
-        pending_items=storage.load_pending_items(),
+        completed_events=completed,
+        pending_items=pending,
         full_diffs=diffs,
         availability_logs=storage.read_availability(),
         sjtu_lug_state=storage.load_sjtu_lug_state(),
         sjtu_sync_cycles=storage.read_sjtu_sync_cycles(),
         sjtu_health_logs=storage.read_sjtu_health(),
     )
+    changes_md = render_changes_markdown(
+        completed_events=completed,
+        pending_items=pending,
+    )
     latest_diff_md = render_latest_diff_markdown(latest_diff) if latest_diff else None
-    storage.write_reports(summary_md, latest_diff_md)
+    storage.write_reports(summary_md, latest_diff_md, changes_md)
