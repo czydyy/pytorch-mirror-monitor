@@ -1,6 +1,6 @@
 # PyTorch 官方 CPU 源 vs 交大镜像源 — 动态同步与可替换性评估报告
 
-- **更新时间（UTC+8）**：`2026-12-17 14:33:00`
+- **更新时间（UTC+8）**：`2026-12-17 14:36:34`
 - **评估结论**：🟢 满足可替换条件（未观测到 SHA256 异常或 404 断链窗口）
 - **第一步探测总轮次**：`167` 次 ｜ **全量比对总次数**：`9` 次（一致率 `6/9`）｜ **每日兜底归档**：`4` 天（一致 `4/4`）
 - **交大 5 分钟常态探活 SLA**：`100.00%`（`459/459`，P50 `1407.8ms` / P95 `2476.6ms`）｜ **高频追踪可用率**：`100.00%`（`286/286`）
@@ -34,60 +34,53 @@
 
 ---
 
-## 三、历史官方变更与交大同步明细（最近 50 条）
+## 三、官方变更与交大同步情况（按同步批次 & 包聚合，共 2 批 / 1954 条）
 
-| 类型 | 包名 | 文件名 | 官方时间 T0 (UTC+8) | 交大索引 T2 (UTC+8) | 索引延迟 (T2-T0) | S3 落盘延迟 (T3-T2) | 404 窗口 | 最终状态 / metadata |
-| :--- | :--- | :--- | :--- | :--- | ---: | ---: | ---: | :--- |
-| `file_modified` | `triton-xpu` | `triton_xpu-3.9.1-cp315-cp315t-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl` | 2026-12-17 01:13:58 | 2026-12-17 04:03:08 | 2h 49m | 4m 46s | — | `completed / meta:cached_sjtu_s3` |
-| `file_modified` | `triton-xpu` | `triton_xpu-3.9.1-cp314-cp314t-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl` | 2026-12-17 01:13:18 | 2026-12-17 04:03:08 | 2h 49m | 4m 46s | — | `completed / meta:cached_sjtu_s3` |
-| `file_modified` | `triton-xpu` | `triton_xpu-3.9.1-cp312-abi3-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl` | 2026-12-17 01:11:18 | 2026-12-17 04:03:08 | 2h 51m | 4m 45s | — | `completed / meta:cached_sjtu_s3` |
-| `file_modified` | `triton-xpu` | `triton_xpu-3.9.1-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl` | 2026-12-17 01:10:28 | 2026-12-17 04:03:08 | 2h 52m | 4m 44s | — | `completed / meta:cached_sjtu_s3` |
-| `file_added` | `triton-xpu` | `triton_xpu-3.9.1-cp315-cp315t-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl` | 2026-12-17 01:02:42 | 2026-12-17 04:03:08 | 3h 0m | 4m 44s | — | `completed / meta:fallback_upstream` |
-| `file_added` | `triton-xpu` | `triton_xpu-3.9.1-cp314-cp314t-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl` | 2026-12-17 01:02:35 | 2026-12-17 04:03:08 | 3h 0m | 4m 43s | — | `completed / meta:fallback_upstream` |
-| `file_added` | `triton-xpu` | `triton_xpu-3.9.1-cp312-abi3-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl` | 2026-12-17 01:02:35 | 2026-12-17 04:03:08 | 3h 0m | 4m 42s | — | `completed / meta:fallback_upstream` |
-| `file_added` | `triton-xpu` | `triton_xpu-3.9.1-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl` | 2026-12-17 01:02:35 | 2026-12-17 04:03:08 | 3h 0m | 4m 40s | — | `completed / meta:fallback_upstream` |
-| `file_modified` | `triton-xpu` | `triton_xpu-3.9.1-cp315-cp315t-win_amd64.whl` | 2026-12-17 01:14:18 | 2026-12-17 04:03:08 | 2h 48m | 3m 49s | — | `completed / meta:cached_sjtu_s3` |
-| `file_modified` | `triton-xpu` | `triton_xpu-3.9.1-cp314-cp314t-win_amd64.whl` | 2026-12-17 01:13:39 | 2026-12-17 04:03:08 | 2h 49m | 3m 48s | — | `completed / meta:cached_sjtu_s3` |
-| `file_modified` | `triton-xpu` | `triton_xpu-3.9.1-cp312-abi3-win_amd64.whl` | 2026-12-17 01:11:45 | 2026-12-17 04:03:08 | 2h 51m | 3m 47s | — | `completed / meta:cached_sjtu_s3` |
-| `file_modified` | `triton-xpu` | `triton_xpu-3.9.1-cp311-cp311-win_amd64.whl` | 2026-12-17 01:10:53 | 2026-12-17 04:03:08 | 2h 52m | 3m 46s | — | `completed / meta:cached_sjtu_s3` |
-| `file_added` | `triton-xpu` | `triton_xpu-3.9.1-cp315-cp315t-win_amd64.whl` | 2026-12-17 01:02:44 | 2026-12-17 04:03:08 | 3h 0m | 3m 45s | — | `completed / meta:fallback_upstream` |
-| `file_added` | `triton-xpu` | `triton_xpu-3.9.1-cp314-cp314t-win_amd64.whl` | 2026-12-17 01:02:41 | 2026-12-17 04:03:08 | 3h 0m | 3m 44s | — | `completed / meta:fallback_upstream` |
-| `file_added` | `triton-xpu` | `triton_xpu-3.9.1-cp312-abi3-win_amd64.whl` | 2026-12-17 01:02:35 | 2026-12-17 04:03:08 | 3h 0m | 3m 43s | — | `completed / meta:fallback_upstream` |
-| `file_added` | `triton-xpu` | `triton_xpu-3.9.1-cp311-cp311-win_amd64.whl` | 2026-12-17 01:02:35 | 2026-12-17 04:03:08 | 3h 0m | 3m 40s | — | `completed / meta:fallback_upstream` |
-| `file_added` | `spmd-types` | `spmd_types-0.3.2.tar.gz` | 2026-12-16 23:55:18 | 2026-12-17 04:03:08 | 4h 7m | 2m 38s | — | `completed` |
-| `file_modified` | `nvidia-cuda-cccl` | `nvidia_cuda_cccl-13.3.4.3.1-py3-none-win_arm64.whl` | 2026-12-16 23:55:13 | 2026-12-17 04:03:08 | 4h 7m | — | — | `completed` |
-| `file_modified` | `nvidia-cuda-cccl` | `nvidia_cuda_cccl-13.3.4.3.1-py3-none-win_amd64.whl` | 2026-12-16 23:55:13 | 2026-12-17 04:03:08 | 4h 7m | — | — | `completed` |
-| `file_modified` | `nvidia-cuda-cccl` | `nvidia_cuda_cccl-13.3.4.3.1-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl` | 2026-12-16 23:55:13 | 2026-12-17 04:03:08 | 4h 7m | — | — | `completed` |
-| `file_modified` | `nvidia-cuda-cccl` | `nvidia_cuda_cccl-13.3.4.3.1-py3-none-manylinux2014_aarch64.manylinux_2_17_aarch64.whl` | 2026-12-16 23:55:13 | 2026-12-17 04:03:08 | 4h 7m | — | — | `completed` |
-| `file_modified` | `nvidia-cuda-cccl` | `nvidia_cuda_cccl-13.3.4.2.1-py3-none-win_arm64.whl` | 2026-12-16 23:55:13 | 2026-12-17 04:03:08 | 4h 7m | — | — | `completed` |
-| `file_modified` | `nvidia-cuda-cccl` | `nvidia_cuda_cccl-13.3.4.2.1-py3-none-win_amd64.whl` | 2026-12-16 23:55:13 | 2026-12-17 04:03:08 | 4h 7m | — | — | `completed` |
-| `file_modified` | `nvidia-cuda-cccl` | `nvidia_cuda_cccl-13.3.4.2.1-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl` | 2026-12-16 23:55:13 | 2026-12-17 04:03:08 | 4h 7m | — | — | `completed` |
-| `file_modified` | `nvidia-cuda-cccl` | `nvidia_cuda_cccl-13.3.4.2.1-py3-none-manylinux2014_aarch64.manylinux_2_17_aarch64.whl` | 2026-12-16 23:55:13 | 2026-12-17 04:03:08 | 4h 7m | — | — | `completed` |
-| `file_modified` | `nvidia-cuda-cccl` | `nvidia_cuda_cccl-13.3.4.1.2rc1-py3-none-win_arm64.whl` | 2026-12-16 23:55:13 | 2026-12-17 04:03:08 | 4h 7m | — | — | `completed` |
-| `file_modified` | `nvidia-cuda-cccl` | `nvidia_cuda_cccl-13.3.4.1.2rc1-py3-none-win_amd64.whl` | 2026-12-16 23:55:13 | 2026-12-17 04:03:08 | 4h 7m | — | — | `completed` |
-| `file_modified` | `nvidia-cuda-cccl` | `nvidia_cuda_cccl-13.3.4.1.2rc1-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl` | 2026-12-16 23:55:13 | 2026-12-17 04:03:08 | 4h 7m | — | — | `completed` |
-| `file_modified` | `nvidia-cuda-cccl` | `nvidia_cuda_cccl-13.3.4.1.2rc1-py3-none-manylinux2014_aarch64.manylinux_2_17_aarch64.whl` | 2026-12-16 23:55:13 | 2026-12-17 04:03:08 | 4h 7m | — | — | `completed` |
-| `file_modified` | `nvidia-cuda-cccl` | `nvidia_cuda_cccl-13.3.3.4.1-py3-none-win_amd64.whl` | 2026-12-16 23:55:13 | 2026-12-17 04:03:08 | 4h 7m | — | — | `completed` |
-| `file_modified` | `nvidia-cuda-cccl` | `nvidia_cuda_cccl-13.3.3.4.1-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl` | 2026-12-16 23:55:13 | 2026-12-17 04:03:08 | 4h 7m | — | — | `completed` |
-| `file_modified` | `nvidia-cuda-cccl` | `nvidia_cuda_cccl-13.3.3.4.1-py3-none-manylinux2014_aarch64.manylinux_2_17_aarch64.whl` | 2026-12-16 23:55:13 | 2026-12-17 04:03:08 | 4h 7m | — | — | `completed` |
-| `file_modified` | `nvidia-cuda-cccl` | `nvidia_cuda_cccl-13.3.3.3.1-py3-none-win_amd64.whl` | 2026-12-16 23:55:13 | 2026-12-17 04:03:08 | 4h 7m | — | — | `completed` |
-| `file_modified` | `nvidia-cuda-cccl` | `nvidia_cuda_cccl-13.3.3.3.1-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl` | 2026-12-16 23:55:13 | 2026-12-17 04:03:08 | 4h 7m | — | — | `completed` |
-| `file_modified` | `nvidia-cuda-cccl` | `nvidia_cuda_cccl-13.3.3.3.1-py3-none-manylinux2014_aarch64.manylinux_2_17_aarch64.whl` | 2026-12-16 23:55:13 | 2026-12-17 04:03:08 | 4h 7m | — | — | `completed` |
-| `file_modified` | `nvidia-cuda-cccl` | `nvidia_cuda_cccl-13.2.86-py3-none-win_amd64.whl` | 2026-12-16 23:55:13 | 2026-12-17 04:03:08 | 4h 7m | — | — | `completed` |
-| `file_modified` | `nvidia-cuda-cccl` | `nvidia_cuda_cccl-13.2.86-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl` | 2026-12-16 23:55:13 | 2026-12-17 04:03:08 | 4h 7m | — | — | `completed` |
-| `file_modified` | `nvidia-cuda-cccl` | `nvidia_cuda_cccl-13.2.86-py3-none-manylinux2014_aarch64.manylinux_2_17_aarch64.whl` | 2026-12-16 23:55:13 | 2026-12-17 04:03:08 | 4h 7m | — | — | `completed` |
-| `file_modified` | `nvidia-cuda-cccl` | `nvidia_cuda_cccl-13.2.75-py3-none-win_amd64.whl` | 2026-12-16 23:55:13 | 2026-12-17 04:03:08 | 4h 7m | — | — | `completed` |
-| `file_modified` | `nvidia-cuda-cccl` | `nvidia_cuda_cccl-13.2.75-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl` | 2026-12-16 23:55:13 | 2026-12-17 04:03:08 | 4h 7m | — | — | `completed` |
-| `file_modified` | `nvidia-cuda-cccl` | `nvidia_cuda_cccl-13.2.75-py3-none-manylinux2014_aarch64.manylinux_2_17_aarch64.whl` | 2026-12-16 23:55:13 | 2026-12-17 04:03:08 | 4h 7m | — | — | `completed` |
-| `file_modified` | `nvidia-cuda-cccl` | `nvidia_cuda_cccl-13.2.27-py3-none-win_amd64.whl` | 2026-12-16 23:55:13 | 2026-12-17 04:03:08 | 4h 7m | — | — | `completed` |
-| `file_modified` | `nvidia-cuda-cccl` | `nvidia_cuda_cccl-13.2.27-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl` | 2026-12-16 23:55:13 | 2026-12-17 04:03:08 | 4h 7m | — | — | `completed` |
-| `file_modified` | `nvidia-cuda-cccl` | `nvidia_cuda_cccl-13.2.27-py3-none-manylinux2014_aarch64.manylinux_2_17_aarch64.whl` | 2026-12-16 23:55:13 | 2026-12-17 04:03:08 | 4h 7m | — | — | `completed` |
-| `file_modified` | `nvidia-cuda-cccl` | `nvidia_cuda_cccl-13.1.78-py3-none-win_amd64.whl` | 2026-12-16 23:55:13 | 2026-12-17 04:03:08 | 4h 7m | — | — | `completed` |
-| `file_modified` | `nvidia-cuda-cccl` | `nvidia_cuda_cccl-13.1.78-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl` | 2026-12-16 23:55:13 | 2026-12-17 04:03:08 | 4h 7m | — | — | `completed` |
-| `file_modified` | `nvidia-cuda-cccl` | `nvidia_cuda_cccl-13.1.78-py3-none-manylinux2014_aarch64.manylinux_2_17_aarch64.whl` | 2026-12-16 23:55:13 | 2026-12-17 04:03:08 | 4h 7m | — | — | `completed` |
-| `file_modified` | `nvidia-cuda-cccl` | `nvidia_cuda_cccl-13.1.115-py3-none-win_amd64.whl` | 2026-12-16 23:55:13 | 2026-12-17 04:03:08 | 4h 7m | — | — | `completed` |
-| `file_modified` | `nvidia-cuda-cccl` | `nvidia_cuda_cccl-13.1.115-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl` | 2026-12-16 23:55:13 | 2026-12-17 04:03:08 | 4h 7m | — | — | `completed` |
-| `file_modified` | `nvidia-cuda-cccl` | `nvidia_cuda_cccl-13.1.115-py3-none-manylinux2014_aarch64.manylinux_2_17_aarch64.whl` | 2026-12-16 23:55:13 | 2026-12-17 04:03:08 | 4h 7m | — | — | `completed` |
+👉 **查看每批次逐文件明细与可折叠版本清单**：[reports/changes.md](changes.md)
+
+### 同步批次 #1：交大同步于 `2026-12-17 04:03:08`（`38` 个包 / `1918` 条变更）
+
+- **变更构成**：实质发版/删改 `25` 个包（新增 `370`、覆写 SHA256 `8`、删除 `30`）｜ 仅元数据属性更新 `13` 个包（`1510` 条）
+- **同步表现**：索引延迟 `2h 48m ~ 4h 7m` ｜ S3 落盘延迟 `11s ~ 4m 46s` ｜ 404 断链 `0` 次
+
+| 包名 | 变更摘要（含版本号） | 官方 T0 (UTC+8) | 检出 T1 (UTC+8) | 索引延迟 (T2-T0) | 首次可用 | S3 落盘 (T3-T2) | 落盘去向 | 404 |
+| :--- | :--- | :--- | :--- | ---: | ---: | ---: | :--- | ---: |
+| `numpy` | 新增 `140` (`2.5.5`, `2.6.0rc1`) | 2026-12-16 23:55:14 | 2026-12-17 00:05:04 | 4h 7m | 1m 28s ~ 1m 50s | 1m 28s ~ 1m 50s | S3落盘(20) | 0 |
+| `filelock` | 新增 `42` (`4.2.5` ~ `4.6.1` (共 21 版)) | 2026-12-16 23:55:13 | 2026-12-17 00:05:04 | 4h 7m | 1m 8s ~ 1m 25s | 1m 8s ~ 1m 25s | S3落盘(20) | 0 |
+| `triton-xpu` | 新增 `8` (`3.9.1`)；**覆写sha256** `8` (`3.9.1`) | 2026-12-17 01:02:35 | 2026-12-17 01:14:27 | 2h 48m ~ 3h 0m | 2m 16s ~ 2m 36s | 3m 40s ~ 4m 46s | S3落盘(16) | 0 |
+| `sympy` | 新增 `6` (`1.15.0rc1`, `1.15.0rc2`, `1.15.0rc3`) | 2026-12-16 23:55:18 | 2026-12-17 00:05:04 | 4h 7m | 2m 10s ~ 2m 14s | 2m 10s ~ 2m 14s | S3落盘(6) | 0 |
+| `nvidia-cudnn-cu13` | 新增 `37` (`0.0.0a0` ~ `9.30.0.22.dev87760846` (共 22 版))；删除 `30` (`9.22.0.31.dev48605812` ~ `9.28.0.42.dev76646929` (共 19 版))；属性变更 `80` (core_metadata+requires_python:77, core_metadata+requires_python+yanked:3) | 2026-12-16 23:55:14 | 2026-12-16 23:56:53 | 4h 7m | 23s ~ 47s | 23s ~ 47s | S3落盘(20) | 0 |
+| `nvidia-cudnn-cu12` | 新增 `21` (`9.26.1.1` ~ `9.30.0.22.dev87760846` (共 8 版))；属性变更 `173` (core_metadata+requires_python:173) | 2026-12-16 23:55:14 | 2026-12-17 00:05:04 | 4h 7m | 1m 51s ~ 1m 56s | 1m 51s ~ 1m 56s | nvidia.cn(20) | 0 |
+| `nvidia-cublas` | 新增 `14` (`13.1.2.11` ~ `13.11.0.59` (共 5 版))；属性变更 `62` (core_metadata+requires_python:59, core_metadata:3) | 2026-12-16 23:55:13 | 2026-12-16 23:56:53 | 4h 7m | 11s ~ 15s | 11s ~ 15s | nvidia.cn(14) | 0 |
+| `nvidia-cusolver` | 新增 `8` (`12.4.1.2`, `12.4.2.4`)；属性变更 `52` (core_metadata+requires_python:44, core_metadata:8) | 2026-12-16 23:55:14 | 2026-12-16 23:57:17 | 4h 7m | 52s ~ 54s | 52s ~ 54s | nvidia.cn(8) | 0 |
+| `nvidia-cusparse` | 新增 `8` (`12.9.4.2`, `12.9.8.2`)；属性变更 `49` (core_metadata+requires_python:41, core_metadata:8) | 2026-12-16 23:55:14 | 2026-12-16 23:57:17 | 4h 7m | 54s ~ 56s | 54s ~ 56s | nvidia.cn(8) | 0 |
+| `nvidia-cuda-nvrtc` | 新增 `8` (`13.5.37`, `13.5.79`)；属性变更 `45` (core_metadata+requires_python:38, core_metadata:7) | 2026-12-16 23:55:13 | 2026-12-16 23:56:53 | 4h 7m | 19s | 19s | nvidia.cn(8) | 0 |
+| `nvidia-cufft` | 新增 `8` (`12.5.0.14`, `12.5.0.65`)；属性变更 `45` (core_metadata+requires_python:38, core_metadata:7) | 2026-12-16 23:55:14 | 2026-12-16 23:57:17 | 4h 7m | 47s ~ 49s | 47s ~ 49s | nvidia.cn(8) | 0 |
+| `nvidia-cuda-runtime` | 新增 `8` (`13.5.37`, `13.5.76`)；属性变更 `44` (core_metadata+requires_python:37, core_metadata:7) | 2026-12-16 23:55:14 | 2026-12-16 23:56:53 | 4h 7m | 21s | 21s | nvidia.cn(8) | 0 |
+| `nvidia-curand` | 新增 `8` (`10.4.5.25`, `10.4.5.76`)；属性变更 `42` (core_metadata+requires_python:35, core_metadata:7) | 2026-12-16 23:55:14 | 2026-12-16 23:57:17 | 4h 7m | 50s ~ 52s | 50s ~ 52s | nvidia.cn(8) | 0 |
+| `nvidia-nvtx` | 新增 `8` (`13.5.25`, `13.5.76`)；属性变更 `40` (core_metadata+requires_python:35, core_metadata:5) | 2026-12-16 23:55:14 | 2026-12-17 00:05:04 | 4h 7m | 2m 6s ~ 2m 8s | 2m 6s ~ 2m 8s | nvidia.cn(8) | 0 |
+| `nvidia-cuda-cupti` | 新增 `8` (`13.5.25`, `13.5.76`)；属性变更 `39` (core_metadata+requires_python:36, core_metadata:3) | 2026-12-16 23:55:13 | 2026-12-16 23:56:53 | 4h 7m | 16s ~ 18s | 16s ~ 18s | nvidia.cn(8) | 0 |
+| `nvidia-nvjitlink` | 新增 `8` (`13.5.37`, `13.5.79`)；属性变更 `36` (core_metadata+requires_python:33, core_metadata:3) | 2026-12-16 23:55:14 | 2026-12-16 23:57:17 | 4h 7m | 56s ~ 59s | 56s ~ 59s | nvidia.cn(8) | 0 |
+| `nvidia-nvshmem-cu13` | 新增 `6` (`0.0.0a0`, `3.8.0`, `3.9.1`)；属性变更 `18` (core_metadata+requires_python:18) | 2026-12-16 23:55:14 | 2026-12-16 23:57:17 | 4h 7m | 59s ~ 1m 7s | 59s ~ 1m 7s | S3落盘(6) | 0 |
+| `nvidia-nccl-cu12` | 新增 `4` (`2.32.6`, `2.32.7`)；属性变更 `51` (core_metadata+requires_python:51) | 2026-12-16 23:55:14 | 2026-12-17 00:05:04 | 4h 7m | 1m 56s | 1m 56s | nvidia.cn(4) | 0 |
+| `nvidia-cuda-cccl` | 新增 `4` (`13.3.5.0.6`)；属性变更 `39` (core_metadata+requires_python:36, core_metadata:3) | 2026-12-16 23:55:13 | 2026-12-17 00:20:03 | 4h 7m | 2m 15s | 2m 15s | nvidia.cn(4) | 0 |
+| `nvidia-cufile` | 新增 `4` (`1.20.0.107`, `1.20.1.14`)；属性变更 `22` (core_metadata+requires_python:22) | 2026-12-16 23:55:14 | 2026-12-16 23:57:17 | 4h 7m | 49s | 49s | nvidia.cn(4) | 0 |
+| `nvidia-nccl-cu13` | 新增 `4` (`2.32.6`, `2.32.7`) | 2026-12-16 23:55:14 | 2026-12-17 00:05:04 | 4h 7m | 1m 58s ~ 2m 4s | 1m 58s ~ 2m 4s | S3落盘(4) | 0 |
+| `nvidia-cublas-cu12` | 新增 `2` (`12.9.3.13`)；属性变更 `61` (core_metadata+requires_python:61) | 2026-12-16 23:55:13 | 2026-12-17 00:05:04 | 4h 7m | 1m 50s | 1m 50s | nvidia.cn(2) | 0 |
+| `nvidia-nvshmem-cu12` | 新增 `2` (`3.9.1`)；属性变更 `24` (core_metadata+requires_python:24) | 2026-12-16 23:55:14 | 2026-12-17 00:05:04 | 4h 7m | 2m 6s | 2m 6s | nvidia.cn(2) | 0 |
+| `mpmath` | 新增 `2` (`1.5.0a2`) | 2026-12-16 23:55:13 | 2026-12-17 00:05:04 | 4h 7m | 1m 26s | 1m 26s | S3落盘(2) | 0 |
+| `spmd-types` | 新增 `2` (`0.3.2`) | 2026-12-16 23:55:18 | 2026-12-17 00:05:04 | 4h 7m | 2m 8s | 2m 8s ~ 2m 38s | S3落盘(2) | 0 |
+| *仅元数据属性更新* | `nvidia-cuda-nvrtc-cu12`(57), `nvidia-nvjitlink-cu12`(55), `nvidia-cuda-cupti-cu12`(54), `nvidia-cuda-runtime-cu12`(54), `nvidia-cufft-cu12`(54), `nvidia-cusolver-cu12`(54), `nvidia-cusparse-cu12`(54), `nvidia-nvtx-cu12`(54) 等共 13 个包（无 `.whl` 内容改动，共 `588` 条） | 2026-12-16 23:55:14 | 2026-12-17 00:05:04 | 4h 7m | — | — | 仅索引同步 | 0 |
+
+### 同步批次 #2：交大同步于 `2026-12-17 00:04:41`（`1` 个包 / `36` 条变更）
+
+- **变更构成**：实质发版/删改 `1` 个包（新增 `36`、覆写 SHA256 `0`、删除 `0`）｜ 仅元数据属性更新 `0` 个包（`0` 条）
+- **同步表现**：索引延迟 `1h 19m ~ 1h 25m` ｜ S3 落盘延迟 `27m 4s ~ 28m 9s` ｜ 404 断链 `0` 次
+
+| 包名 | 变更摘要（含版本号） | 官方 T0 (UTC+8) | 检出 T1 (UTC+8) | 索引延迟 (T2-T0) | 首次可用 | S3 落盘 (T3-T2) | 落盘去向 | 404 |
+| :--- | :--- | :--- | :--- | ---: | ---: | ---: | :--- | ---: |
+| `torch` | 新增 `36` (`2.16.0`, `2.16.0+cpu`) | 2026-12-16 22:39:07 | 2026-12-16 23:20:58 | 1h 19m ~ 1h 25m | 3s ~ 35s | 27m 4s ~ 28m 9s | S3落盘(20) | 0 |
+
 
 ---
 
