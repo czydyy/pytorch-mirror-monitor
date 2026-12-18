@@ -1,6 +1,6 @@
 {
   "source_url": "https://download.pytorch.org/whl/cpu/",
-  "updated_at": "2026-12-18T19:24:58Z",
+  "updated_at": "2026-12-18T19:39:21Z",
   "root_etag": "\"6d3dfc51ea4683876ac516fa65d5a06c\"",
   "root_last_modified": "Fri, 18 Dec 2026 19:16:31 GMT",
   "package_count": 113,
@@ -10344,8 +10344,8 @@
     },
     "importlib-metadata": {
       "package": "importlib-metadata",
-      "etag": "\"da6962e7ecc4e475eb858314ee908164\"",
-      "last_modified": "Fri, 18 Dec 2026 18:12:11 GMT",
+      "etag": "\"3eb1025b73ccbe24dc0f874bbdb40505\"",
+      "last_modified": "Fri, 18 Dec 2026 19:16:32 GMT",
       "semantic_hash": "fa19329bbbb36f26bf2612fc720cabf68c108bcf1faa00d6f340a0ae62a9c88e",
       "total_links": 1,
       "unique_files": 1,
@@ -163532,8 +163532,8 @@
     },
     "torchtext": {
       "package": "torchtext",
-      "etag": "\"fe262d40239a754aee70337d48759780\"",
-      "last_modified": "Fri, 18 Dec 2026 18:12:12 GMT",
+      "etag": "\"5a83e28cbac6caea2637b35288fa555d\"",
+      "last_modified": "Fri, 18 Dec 2026 19:16:34 GMT",
       "semantic_hash": "feef2f84384c3491b15c8d75cfae5a2dbcb25e1e9764000b8b81ac9b820c1675",
       "total_links": 439,
       "unique_files": 427,
@@ -184840,8 +184840,8 @@
     },
     "urllib3": {
       "package": "urllib3",
-      "etag": "\"b50047a10a8e63c53a93ed155457337d\"",
-      "last_modified": "Fri, 18 Dec 2026 18:12:12 GMT",
+      "etag": "\"e9f4b9c43f3de66dcc66cf91f920deed\"",
+      "last_modified": "Fri, 18 Dec 2026 19:16:34 GMT",
       "semantic_hash": "c82ab552e3d3cab73322379bc3ae611f2b78e57313afdb29a8097432d3c97411",
       "total_links": 1,
       "unique_files": 1,
