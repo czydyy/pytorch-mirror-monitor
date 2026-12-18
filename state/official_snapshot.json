@@ -1,6 +1,6 @@
 {
   "source_url": "https://download.pytorch.org/whl/cpu/",
-  "updated_at": "2026-12-18T17:00:50Z",
+  "updated_at": "2026-12-18T17:15:16Z",
   "root_etag": "\"724305543bbf8695fa79620cdb9f5a99\"",
   "root_last_modified": "Fri, 18 Dec 2026 16:13:18 GMT",
   "package_count": 113,
@@ -10621,8 +10621,8 @@
     },
     "jinja2": {
       "package": "jinja2",
-      "etag": "\"4396a46b934dac12eb4ad3ac374ecb5c\"",
-      "last_modified": "Fri, 18 Dec 2026 16:13:19 GMT",
+      "etag": "\"e6100179684000050eddb7e782ae1175\"",
+      "last_modified": "Fri, 18 Dec 2026 17:13:36 GMT",
       "semantic_hash": "bccc029a039d08df91ec782f324ae7bc6221708be1d8788e0a267fe3006cdd8b",
       "total_links": 4,
       "unique_files": 4,
@@ -168348,8 +168348,8 @@
     },
     "torchvision": {
       "package": "torchvision",
-      "etag": "\"26278083fbfe2c976518c1c734b85ea3\"",
-      "last_modified": "Fri, 18 Dec 2026 16:13:20 GMT",
+      "etag": "\"a8bdc79616a85c99f9677e209257ddc0\"",
+      "last_modified": "Fri, 18 Dec 2026 17:13:37 GMT",
       "semantic_hash": "3750f14878d84b128a03f9ac786f75a4c076b224f28904d162820fc4a3171b5b",
       "total_links": 1049,
       "unique_files": 1045,
