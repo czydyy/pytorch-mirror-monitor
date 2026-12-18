@@ -2,19 +2,19 @@
 
 - **同步状态来源**：https://mirror.sjtu.edu.cn/lug/v1/manager/summary（每 1 分钟采样）
 - **可用率探活目标**：https://mirror.sjtu.edu.cn/pytorch-wheels/cpu/（每 5 分钟轻量探活）
-- **更新时间（UTC+8）**：`2026-12-18 17:49:24`
+- **更新时间（UTC+8）**：`2026-12-18 18:04:10`
 
 ## 一、全天候可用率（SLA）实测
 
-- **累计探活次数**：`768` 次 ｜ **可用率**：`100.00%`（成功 `768` / 异常 `0`）
-- **响应耗时（GitHub Runner 测点）**：P50 `1414.1 ms` ｜ P95 `2542.6 ms` ｜ 最大 `7299.8 ms`
+- **累计探活次数**：`771` 次 ｜ **可用率**：`100.00%`（成功 `771` / 异常 `0`）
+- **响应耗时（GitHub Runner 测点）**：P50 `1415.9 ms` ｜ P95 `2542.3 ms` ｜ 最大 `7299.8 ms`
 
 ## 二、同步周期汇总
 
 | Worker | 当前状态 | 最近同步完成 (UTC+8) | 最近结果 / 连续失败 | 观测同步次数 | 实测同步周期 (最小 / P50 / P95 / 最大) | 高发完成时段 (UTC+8) |
 | :--- | :---: | :--- | :---: | ---: | :---: | :--- |
-| `pypi-packages` | `idle` | 2026-12-18 15:53:12 | `success / 0` | 3 | 23h 57m / 24h 36m / 24h 37m / 24h 37m | 14:xx(2), 15:xx(2) |
-| `pytorch-wheels` | `idle` | 2026-12-18 16:57:42 | `success / 0` | 18 | 3h 48m / 3h 58m / 4h 30m / 4h 41m | 16:xx(4), 20:xx(3), 00:xx(3), 04:xx(3) |
+| `pypi-packages` | `idle` | 2026-12-18 18:03:46 | `success / 0` | 6 | 1m 29s / 13h 2m / 24h 37m / 24h 37m | 18:xx(3), 14:xx(2), 15:xx(2) |
+| `pytorch-wheels` | `idle` | 2026-12-18 18:03:46 | `success / 0` | 21 | 1m 29s / 3h 58m / 4h 28m / 4h 41m | 16:xx(4), 20:xx(3), 00:xx(3), 04:xx(3) |
 
 ---
 
@@ -22,6 +22,12 @@
 
 | 观测时间 (UTC+8) | Worker | 事件 | 本次完成时间 (UTC+8) | 距上次间隔 | 观测运行耗时 | 结果 | 连续失败 |
 | :--- | :--- | :--- | :--- | ---: | ---: | :---: | ---: |
+| 2026-12-18 18:03:46 | `pypi-packages` | `sync_finished` | 2026-12-18 18:03:46 | 1m 31s | — | `success` | 0 |
+| 2026-12-18 18:03:46 | `pytorch-wheels` | `sync_finished` | 2026-12-18 18:03:46 | 1m 31s | — | `success` | 0 |
+| 2026-12-18 18:02:16 | `pypi-packages` | `sync_finished` | 2026-12-18 18:02:15 | 1m 29s | — | `success` | 0 |
+| 2026-12-18 18:02:16 | `pytorch-wheels` | `sync_finished` | 2026-12-18 18:02:15 | 1m 29s | — | `success` | 0 |
+| 2026-12-18 18:00:46 | `pypi-packages` | `sync_finished` | 2026-12-18 18:00:46 | 2h 7m | — | `success` | 0 |
+| 2026-12-18 18:00:46 | `pytorch-wheels` | `sync_finished` | 2026-12-18 18:00:46 | 1h 3m | — | `success` | 0 |
 | 2026-12-18 16:58:36 | `pytorch-wheels` | `sync_finished` | 2026-12-18 16:57:42 | 4h 41m | 35m 48s | `success` | 0 |
 | 2026-12-18 16:05:19 | `pypi-packages` | `sync_finished` | 2026-12-18 15:53:12 | 24h 37m | 47m 48s | `success` | 0 |
 | 2026-12-18 12:16:32 | `pytorch-wheels` | `sync_finished` | 2026-12-18 12:16:19 | 4h 3m | 29m 57s | `success` | 0 |
