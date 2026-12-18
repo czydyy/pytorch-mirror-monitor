@@ -859,3 +859,6 @@
 {"probed_at": "2026-12-18T17:44:33Z", "status": 200, "ok": true, "elapsed_ms": 2118.8, "sjtu_pkg_count": 113, "error": ""}
 {"probed_at": "2026-12-18T17:50:03Z", "status": 200, "ok": true, "elapsed_ms": 3727.2, "sjtu_pkg_count": 113, "error": ""}
 {"probed_at": "2026-12-18T17:55:32Z", "status": 200, "ok": true, "elapsed_ms": 2398.6, "sjtu_pkg_count": 113, "error": ""}
+{"probed_at": "2026-12-18T17:58:56Z", "status": 200, "ok": true, "elapsed_ms": 2363.9, "sjtu_pkg_count": 113, "error": ""}
+{"probed_at": "2026-12-18T18:04:25Z", "status": 200, "ok": true, "elapsed_ms": 3217.6, "sjtu_pkg_count": 113, "error": ""}
+{"probed_at": "2026-12-18T18:11:03Z", "status": 0, "ok": false, "elapsed_ms": 2266.8, "sjtu_pkg_count": 0, "error": "ConnectError: All connection attempts failed"}
