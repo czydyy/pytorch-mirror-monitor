@@ -1,6 +1,6 @@
 {
   "source_url": "https://download.pytorch.org/whl/cpu/",
-  "updated_at": "2026-12-19T13:04:03Z",
+  "updated_at": "2026-12-19T13:19:02Z",
   "root_etag": "\"7f35d1902804d0e5d3b9dd9c62008cb9\"",
   "root_last_modified": "Sat, 19 Dec 2026 12:14:31 GMT",
   "package_count": 113,
@@ -10621,8 +10621,8 @@
     },
     "jinja2": {
       "package": "jinja2",
-      "etag": "\"6b17f1d7b5636193b2cd01dab0103090\"",
-      "last_modified": "Sat, 19 Dec 2026 12:14:32 GMT",
+      "etag": "\"93d9e48cebaea44f53bcf2dae618ba3f\"",
+      "last_modified": "Sat, 19 Dec 2026 13:18:05 GMT",
       "semantic_hash": "bccc029a039d08df91ec782f324ae7bc6221708be1d8788e0a267fe3006cdd8b",
       "total_links": 4,
       "unique_files": 4,
