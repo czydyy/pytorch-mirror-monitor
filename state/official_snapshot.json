@@ -1,6 +1,6 @@
 {
   "source_url": "https://download.pytorch.org/whl/cpu/",
-  "updated_at": "2026-12-20T15:21:22Z",
+  "updated_at": "2026-12-20T15:35:43Z",
   "root_etag": "\"aff953c5083cae73998c994bb37ca4de\"",
   "root_last_modified": "Sun, 20 Dec 2026 15:13:27 GMT",
   "package_count": 113,
@@ -49,8 +49,8 @@
     },
     "cmake": {
       "package": "cmake",
-      "etag": "\"c7be0187ff3e2da69b39291869e4b036\"",
-      "last_modified": "Sun, 20 Dec 2026 14:13:41 GMT",
+      "etag": "\"731a187baac6970d5de64a454ab3d18b\"",
+      "last_modified": "Sun, 20 Dec 2026 15:13:28 GMT",
       "semantic_hash": "491eac6b594de9034359ebe06fe506ee5d6b13a8683f9e62b53947ee254341cc",
       "total_links": 3,
       "unique_files": 3,
@@ -10717,8 +10717,8 @@
     },
     "markupsafe": {
       "package": "markupsafe",
-      "etag": "\"04485020d3f17d6ffbdff3b29133d6f1\"",
-      "last_modified": "Sun, 20 Dec 2026 14:13:41 GMT",
+      "etag": "\"ed154ba27b21be698ab88a1af615a50d\"",
+      "last_modified": "Sun, 20 Dec 2026 15:13:28 GMT",
       "semantic_hash": "6e168c6e9412a1d5eb3f1677b8899d1d3ed6a494fa53d500f928f669d0797730",
       "total_links": 141,
       "unique_files": 141,
@@ -14388,8 +14388,8 @@
     },
     "mypy-extensions": {
       "package": "mypy-extensions",
-      "etag": "\"b1e0b1763faaabe727fe2e9604d8768a\"",
-      "last_modified": "Sun, 20 Dec 2026 14:13:41 GMT",
+      "etag": "\"8eee53654ed2855ea3bbcfadb55e37cc\"",
+      "last_modified": "Sun, 20 Dec 2026 15:13:28 GMT",
       "semantic_hash": "cf0fb4621fd9d5ab16d7ab79bd7d5f6cf962a6a6cef689ce142ca7100608df10",
       "total_links": 1,
       "unique_files": 1,
@@ -128677,8 +128677,8 @@
     },
     "portalocker": {
       "package": "portalocker",
-      "etag": "\"0c172426acdc60923bb4305ff314cee5\"",
-      "last_modified": "Sun, 20 Dec 2026 14:13:41 GMT",
+      "etag": "\"f2a534322bc83aae032b40ac64b21369\"",
+      "last_modified": "Sun, 20 Dec 2026 15:13:29 GMT",
       "semantic_hash": "d423a6b4823a64d59065484be22c43b2de350724832efd1b730cc3969c779622",
       "total_links": 1,
       "unique_files": 1,
@@ -179853,8 +179853,8 @@
     },
     "tqdm": {
       "package": "tqdm",
-      "etag": "\"6fd0e5c20313963570bcc8faa4c7cc4e\"",
-      "last_modified": "Sun, 20 Dec 2026 14:13:42 GMT",
+      "etag": "\"5a936a297e6baacdd273b156d91bb3b5\"",
+      "last_modified": "Sun, 20 Dec 2026 15:13:29 GMT",
       "semantic_hash": "5240b04939927099fd05b438f154a8adaea1af631432eb68357b4151b478dff7",
       "total_links": 2,
       "unique_files": 2,
@@ -184677,8 +184677,8 @@
     },
     "typing-inspect": {
       "package": "typing-inspect",
-      "etag": "\"f84fb7e8822a9ec8dcda5bd6f6b79505\"",
-      "last_modified": "Sun, 20 Dec 2026 14:13:42 GMT",
+      "etag": "\"4149d6ffdddb5bad90be2bfc09aa2bcf\"",
+      "last_modified": "Sun, 20 Dec 2026 15:13:29 GMT",
       "semantic_hash": "c600b041193c03f3e882f3e305a23909874d9a2eb53ceec604652450073ea6bc",
       "total_links": 1,
       "unique_files": 1,
