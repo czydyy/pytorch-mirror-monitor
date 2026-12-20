@@ -1,6 +1,6 @@
 {
   "source_url": "https://download.pytorch.org/whl/cpu/",
-  "updated_at": "2026-12-20T03:19:08Z",
+  "updated_at": "2026-12-20T03:34:21Z",
   "root_etag": "\"85d1629691094f28a4c997c246794094\"",
   "root_last_modified": "Sun, 20 Dec 2026 03:14:59 GMT",
   "package_count": 113,
@@ -92,8 +92,8 @@
     },
     "colorama": {
       "package": "colorama",
-      "etag": "\"23f46742a7b3b116b2a15f2ba088a65f\"",
-      "last_modified": "Sun, 20 Dec 2026 02:13:37 GMT",
+      "etag": "\"cdbe697d352c67f5f45df31016da11d1\"",
+      "last_modified": "Sun, 20 Dec 2026 03:15:00 GMT",
       "semantic_hash": "703193af886cb776897f066f1cc6fee30f3178663a4835251faec2fa0c9976c8",
       "total_links": 1,
       "unique_files": 1,
@@ -131057,8 +131057,8 @@
     },
     "setuptools": {
       "package": "setuptools",
-      "etag": "\"650f111aeee2377ba29426ee75a130b0\"",
-      "last_modified": "Sun, 20 Dec 2026 02:13:38 GMT",
+      "etag": "\"af8056a10ed71b84a86a4ae2ccfb2775\"",
+      "last_modified": "Sun, 20 Dec 2026 03:15:01 GMT",
       "semantic_hash": "aa5d9e600a2792077c06780449d5a6dadee24efbfe81b78eac0733f4ba5fb05d",
       "total_links": 4,
       "unique_files": 4,
@@ -148713,8 +148713,8 @@
     },
     "torchaudio": {
       "package": "torchaudio",
-      "etag": "\"da45b77ca2e3af56b5fb1391e3c4f5d3\"",
-      "last_modified": "Sun, 20 Dec 2026 02:13:38 GMT",
+      "etag": "\"a7a65e25661bfd329f9a82c99ef5c094\"",
+      "last_modified": "Sun, 20 Dec 2026 03:15:01 GMT",
       "semantic_hash": "d9de52a48d3d1bad733feeb0fdb238218cfabceb477b1a339a72f221ac752bd8",
       "total_links": 834,
       "unique_files": 830,
@@ -168348,8 +168348,8 @@
     },
     "torchvision": {
       "package": "torchvision",
-      "etag": "\"6abda7f5d350f041a01e3ce5d9e249e6\"",
-      "last_modified": "Sun, 20 Dec 2026 02:13:38 GMT",
+      "etag": "\"61e60b3133712b58ab975b62a56a267c\"",
+      "last_modified": "Sun, 20 Dec 2026 03:15:01 GMT",
       "semantic_hash": "3750f14878d84b128a03f9ac786f75a4c076b224f28904d162820fc4a3171b5b",
       "total_links": 1049,
       "unique_files": 1045,
@@ -179853,8 +179853,8 @@
     },
     "tqdm": {
       "package": "tqdm",
-      "etag": "\"2f5c7ea632c628a04f779e9cde6c1b14\"",
-      "last_modified": "Sun, 20 Dec 2026 02:13:38 GMT",
+      "etag": "\"43292b34e4c73276a151e9c8d33dc039\"",
+      "last_modified": "Sun, 20 Dec 2026 03:15:01 GMT",
       "semantic_hash": "5240b04939927099fd05b438f154a8adaea1af631432eb68357b4151b478dff7",
       "total_links": 2,
       "unique_files": 2,
