@@ -1,8 +1,8 @@
 {
   "source_url": "https://download.pytorch.org/whl/cpu/",
-  "updated_at": "2026-12-20T06:01:39Z",
-  "root_etag": "\"72abd62ae93c1a0e20edb0e0b12580f2\"",
-  "root_last_modified": "Sun, 20 Dec 2026 05:15:07 GMT",
+  "updated_at": "2026-12-20T06:16:06Z",
+  "root_etag": "\"79d55302f764238e143880327d0893a4\"",
+  "root_last_modified": "Sun, 20 Dec 2026 06:12:43 GMT",
   "package_count": 113,
   "packages": {
     "certifi": {
@@ -10291,8 +10291,8 @@
     },
     "idna": {
       "package": "idna",
-      "etag": "\"984154fafb4006b8d69b0795f1720061\"",
-      "last_modified": "Sun, 20 Dec 2026 05:15:08 GMT",
+      "etag": "\"c2b72cebeb6919d8936d086341c9b9c1\"",
+      "last_modified": "Sun, 20 Dec 2026 06:12:44 GMT",
       "semantic_hash": "ee8396212388b21c7dc5cf644a046461c35e055d14d6a18c45007eb1f50bc46e",
       "total_links": 1,
       "unique_files": 1,
@@ -10600,8 +10600,8 @@
     },
     "iopath": {
       "package": "iopath",
-      "etag": "\"b71bc07a5118982a602fbabb5f4540b2\"",
-      "last_modified": "Sun, 20 Dec 2026 05:15:08 GMT",
+      "etag": "\"4949a8df848358cdd9ce94fc927a916e\"",
+      "last_modified": "Sun, 20 Dec 2026 06:12:44 GMT",
       "semantic_hash": "8d71e2e6dbf714c30fa8d398b966e5b63e923e4389bf9c572daa0b9c9fdf76aa",
       "total_links": 1,
       "unique_files": 1,
@@ -131057,8 +131057,8 @@
     },
     "setuptools": {
       "package": "setuptools",
-      "etag": "\"61b9cd72fd93572528661b6991879569\"",
-      "last_modified": "Sun, 20 Dec 2026 05:15:09 GMT",
+      "etag": "\"5ba03e4acf83445775cdab95ae526786\"",
+      "last_modified": "Sun, 20 Dec 2026 06:12:46 GMT",
       "semantic_hash": "aa5d9e600a2792077c06780449d5a6dadee24efbfe81b78eac0733f4ba5fb05d",
       "total_links": 4,
       "unique_files": 4,
@@ -184677,8 +184677,8 @@
     },
     "typing-inspect": {
       "package": "typing-inspect",
-      "etag": "\"f084468b12e07e432aeca0cca5a2ee30\"",
-      "last_modified": "Sun, 20 Dec 2026 05:15:10 GMT",
+      "etag": "\"92d83cc2e253d9a9c4f628fa472515ee\"",
+      "last_modified": "Sun, 20 Dec 2026 06:12:46 GMT",
       "semantic_hash": "c600b041193c03f3e882f3e305a23909874d9a2eb53ceec604652450073ea6bc",
       "total_links": 1,
       "unique_files": 1,
