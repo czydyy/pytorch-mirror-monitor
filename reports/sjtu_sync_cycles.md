@@ -2,19 +2,19 @@
 
 - **同步状态来源**：https://mirror.sjtu.edu.cn/lug/v1/manager/summary（每 1 分钟采样）
 - **可用率探活目标**：https://mirror.sjtu.edu.cn/pytorch-wheels/cpu/（每 5 分钟轻量探活）
-- **更新时间（UTC+8）**：`2026-12-20 19:17:06`
+- **更新时间（UTC+8）**：`2026-12-20 19:31:29`
 
 ## 一、全天候可用率（SLA）实测
 
-- **累计探活次数**：`1356` 次 ｜ **可用率**：`99.93%`（成功 `1355` / 异常 `1`）
-- **响应耗时（GitHub Runner 测点）**：P50 `2087.3 ms` ｜ P95 `4311.4 ms` ｜ 最大 `7299.8 ms`
+- **累计探活次数**：`1359` 次 ｜ **可用率**：`99.93%`（成功 `1358` / 异常 `1`）
+- **响应耗时（GitHub Runner 测点）**：P50 `2107.9 ms` ｜ P95 `4322.3 ms` ｜ 最大 `7299.8 ms`
 
 ## 二、同步周期汇总
 
 | Worker | 当前状态 | 最近同步完成 (UTC+8) | 最近结果 / 连续失败 | 观测同步次数 | 实测同步周期 (最小 / P50 / P95 / 最大) | 高发完成时段 (UTC+8) |
 | :--- | :---: | :--- | :---: | ---: | :---: | :--- |
-| `pypi-packages` | `idle` | 2026-12-20 19:16:38 | `success / 0` | 1956 | 39s / 1m 30s / 1m 31s / 24h 37m | 18:xx(101), 19:xx(92), 02:xx(84), 13:xx(84) |
-| `pytorch-wheels` | `idle` | 2026-12-20 19:16:38 | `success / 0` | 1971 | 39s / 1m 30s / 1m 31s / 4h 41m | 18:xx(101), 19:xx(92), 00:xx(86), 16:xx(85) |
+| `pypi-packages` | `idle` | 2026-12-20 19:31:01 | `success / 0` | 1966 | 39s / 1m 30s / 1m 31s / 24h 37m | 19:xx(102), 18:xx(101), 02:xx(84), 13:xx(84) |
+| `pytorch-wheels` | `idle` | 2026-12-20 19:31:01 | `success / 0` | 1981 | 39s / 1m 30s / 1m 31s / 4h 41m | 19:xx(102), 18:xx(101), 00:xx(86), 16:xx(85) |
 
 ---
 
@@ -22,6 +22,26 @@
 
 | 观测时间 (UTC+8) | Worker | 事件 | 本次完成时间 (UTC+8) | 距上次间隔 | 观测运行耗时 | 结果 | 连续失败 |
 | :--- | :--- | :--- | :--- | ---: | ---: | :---: | ---: |
+| 2026-12-20 19:31:01 | `pypi-packages` | `sync_finished` | 2026-12-20 19:31:01 | 1m 30s | — | `success` | 0 |
+| 2026-12-20 19:31:01 | `pytorch-wheels` | `sync_finished` | 2026-12-20 19:31:01 | 1m 30s | — | `success` | 0 |
+| 2026-12-20 19:29:31 | `pypi-packages` | `sync_finished` | 2026-12-20 19:29:31 | 1m 30s | — | `success` | 0 |
+| 2026-12-20 19:29:31 | `pytorch-wheels` | `sync_finished` | 2026-12-20 19:29:31 | 1m 30s | — | `success` | 0 |
+| 2026-12-20 19:28:01 | `pypi-packages` | `sync_finished` | 2026-12-20 19:28:01 | 1m 30s | — | `success` | 0 |
+| 2026-12-20 19:28:01 | `pytorch-wheels` | `sync_finished` | 2026-12-20 19:28:01 | 1m 30s | — | `success` | 0 |
+| 2026-12-20 19:26:31 | `pypi-packages` | `sync_finished` | 2026-12-20 19:26:31 | 1m 30s | — | `success` | 0 |
+| 2026-12-20 19:26:31 | `pytorch-wheels` | `sync_finished` | 2026-12-20 19:26:31 | 1m 30s | — | `success` | 0 |
+| 2026-12-20 19:25:01 | `pypi-packages` | `sync_finished` | 2026-12-20 19:25:01 | 1m 30s | — | `success` | 0 |
+| 2026-12-20 19:25:01 | `pytorch-wheels` | `sync_finished` | 2026-12-20 19:25:01 | 1m 30s | — | `success` | 0 |
+| 2026-12-20 19:23:31 | `pypi-packages` | `sync_finished` | 2026-12-20 19:23:30 | 1m 30s | — | `success` | 0 |
+| 2026-12-20 19:23:31 | `pytorch-wheels` | `sync_finished` | 2026-12-20 19:23:30 | 1m 30s | — | `success` | 0 |
+| 2026-12-20 19:22:00 | `pypi-packages` | `sync_finished` | 2026-12-20 19:22:00 | 1m 30s | — | `success` | 0 |
+| 2026-12-20 19:22:00 | `pytorch-wheels` | `sync_finished` | 2026-12-20 19:22:00 | 1m 30s | — | `success` | 0 |
+| 2026-12-20 19:20:30 | `pypi-packages` | `sync_finished` | 2026-12-20 19:20:30 | 1m 30s | — | `success` | 0 |
+| 2026-12-20 19:20:30 | `pytorch-wheels` | `sync_finished` | 2026-12-20 19:20:30 | 1m 30s | — | `success` | 0 |
+| 2026-12-20 19:19:00 | `pypi-packages` | `sync_finished` | 2026-12-20 19:19:00 | 1m 30s | — | `success` | 0 |
+| 2026-12-20 19:19:00 | `pytorch-wheels` | `sync_finished` | 2026-12-20 19:19:00 | 1m 30s | — | `success` | 0 |
+| 2026-12-20 19:17:30 | `pypi-packages` | `sync_finished` | 2026-12-20 19:17:30 | 52s | — | `success` | 0 |
+| 2026-12-20 19:17:30 | `pytorch-wheels` | `sync_finished` | 2026-12-20 19:17:30 | 52s | — | `success` | 0 |
 | 2026-12-20 19:16:39 | `pypi-packages` | `sync_finished` | 2026-12-20 19:16:38 | 1m 31s | — | `success` | 0 |
 | 2026-12-20 19:16:39 | `pytorch-wheels` | `sync_finished` | 2026-12-20 19:16:38 | 1m 31s | — | `success` | 0 |
 | 2026-12-20 19:15:08 | `pypi-packages` | `sync_finished` | 2026-12-20 19:15:07 | 1m 29s | — | `success` | 0 |
@@ -52,23 +72,3 @@
 | 2026-12-20 18:57:47 | `pytorch-wheels` | `sync_finished` | 2026-12-20 18:57:47 | 1m 30s | — | `success` | 0 |
 | 2026-12-20 18:56:17 | `pypi-packages` | `sync_finished` | 2026-12-20 18:56:17 | 1m 30s | — | `success` | 0 |
 | 2026-12-20 18:56:17 | `pytorch-wheels` | `sync_finished` | 2026-12-20 18:56:17 | 1m 30s | — | `success` | 0 |
-| 2026-12-20 18:54:47 | `pypi-packages` | `sync_finished` | 2026-12-20 18:54:47 | 1m 30s | — | `success` | 0 |
-| 2026-12-20 18:54:47 | `pytorch-wheels` | `sync_finished` | 2026-12-20 18:54:47 | 1m 30s | — | `success` | 0 |
-| 2026-12-20 18:53:17 | `pypi-packages` | `sync_finished` | 2026-12-20 18:53:16 | 1m 30s | — | `success` | 0 |
-| 2026-12-20 18:53:17 | `pytorch-wheels` | `sync_finished` | 2026-12-20 18:53:16 | 1m 30s | — | `success` | 0 |
-| 2026-12-20 18:51:47 | `pypi-packages` | `sync_finished` | 2026-12-20 18:51:46 | 1m 30s | — | `success` | 0 |
-| 2026-12-20 18:51:47 | `pytorch-wheels` | `sync_finished` | 2026-12-20 18:51:46 | 1m 30s | — | `success` | 0 |
-| 2026-12-20 18:50:16 | `pypi-packages` | `sync_finished` | 2026-12-20 18:50:16 | 1m 30s | — | `success` | 0 |
-| 2026-12-20 18:50:16 | `pytorch-wheels` | `sync_finished` | 2026-12-20 18:50:16 | 1m 30s | — | `success` | 0 |
-| 2026-12-20 18:48:46 | `pypi-packages` | `sync_finished` | 2026-12-20 18:48:46 | 52s | — | `success` | 0 |
-| 2026-12-20 18:48:46 | `pytorch-wheels` | `sync_finished` | 2026-12-20 18:48:46 | 52s | — | `success` | 0 |
-| 2026-12-20 18:47:54 | `pypi-packages` | `sync_finished` | 2026-12-20 18:47:54 | 1m 30s | — | `success` | 0 |
-| 2026-12-20 18:47:54 | `pytorch-wheels` | `sync_finished` | 2026-12-20 18:47:54 | 1m 30s | — | `success` | 0 |
-| 2026-12-20 18:46:24 | `pypi-packages` | `sync_finished` | 2026-12-20 18:46:24 | 1m 30s | — | `success` | 0 |
-| 2026-12-20 18:46:24 | `pytorch-wheels` | `sync_finished` | 2026-12-20 18:46:24 | 1m 30s | — | `success` | 0 |
-| 2026-12-20 18:44:54 | `pypi-packages` | `sync_finished` | 2026-12-20 18:44:54 | 1m 30s | — | `success` | 0 |
-| 2026-12-20 18:44:54 | `pytorch-wheels` | `sync_finished` | 2026-12-20 18:44:54 | 1m 30s | — | `success` | 0 |
-| 2026-12-20 18:43:24 | `pypi-packages` | `sync_finished` | 2026-12-20 18:43:24 | 1m 30s | — | `success` | 0 |
-| 2026-12-20 18:43:24 | `pytorch-wheels` | `sync_finished` | 2026-12-20 18:43:24 | 1m 30s | — | `success` | 0 |
-| 2026-12-20 18:41:54 | `pypi-packages` | `sync_finished` | 2026-12-20 18:41:54 | 1m 30s | — | `success` | 0 |
-| 2026-12-20 18:41:54 | `pytorch-wheels` | `sync_finished` | 2026-12-20 18:41:54 | 1m 30s | — | `success` | 0 |
