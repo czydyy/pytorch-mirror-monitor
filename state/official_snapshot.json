@@ -1,6 +1,6 @@
 {
   "source_url": "https://download.pytorch.org/whl/cpu/",
-  "updated_at": "2026-12-21T18:02:49Z",
+  "updated_at": "2026-12-21T18:17:09Z",
   "root_etag": "\"cc992906a5f2c2e87f0c218845184fdc\"",
   "root_last_modified": "Mon, 21 Dec 2026 17:17:24 GMT",
   "package_count": 113,
@@ -133890,8 +133890,8 @@
     },
     "torch": {
       "package": "torch",
-      "etag": "\"f72c322029395f0836ba799aeb0769c4\"",
-      "last_modified": "Mon, 21 Dec 2026 17:17:27 GMT",
+      "etag": "\"27bcc28e50ac23127c17a599014f1d0b\"",
+      "last_modified": "Mon, 21 Dec 2026 18:15:42 GMT",
       "semantic_hash": "125b45672f3cc0e89b3b6910e42db85dbd9dffe0a59c069a4b9cf5001b45a341",
       "total_links": 1291,
       "unique_files": 1287,
@@ -148713,8 +148713,8 @@
     },
     "torchaudio": {
       "package": "torchaudio",
-      "etag": "\"748059005cc88cfd20f3b9daa4fb0c09\"",
-      "last_modified": "Mon, 21 Dec 2026 17:17:28 GMT",
+      "etag": "\"80578927b9deb3a96442393e17018cb9\"",
+      "last_modified": "Mon, 21 Dec 2026 18:15:42 GMT",
       "semantic_hash": "d9de52a48d3d1bad733feeb0fdb238218cfabceb477b1a339a72f221ac752bd8",
       "total_links": 834,
       "unique_files": 830,
