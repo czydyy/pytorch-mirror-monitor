@@ -1753,3 +1753,6 @@
 {"probed_at": "2026-12-21T22:08:11Z", "status": 200, "ok": true, "elapsed_ms": 2372.7, "sjtu_pkg_count": 113, "error": ""}
 {"probed_at": "2026-12-21T22:13:41Z", "status": 200, "ok": true, "elapsed_ms": 4116.9, "sjtu_pkg_count": 113, "error": ""}
 {"probed_at": "2026-12-21T22:19:11Z", "status": 200, "ok": true, "elapsed_ms": 4112.3, "sjtu_pkg_count": 113, "error": ""}
+{"probed_at": "2026-12-21T22:22:33Z", "status": 200, "ok": true, "elapsed_ms": 2133.2, "sjtu_pkg_count": 113, "error": ""}
+{"probed_at": "2026-12-21T22:28:03Z", "status": 200, "ok": true, "elapsed_ms": 3834.0, "sjtu_pkg_count": 113, "error": ""}
+{"probed_at": "2026-12-21T22:33:34Z", "status": 200, "ok": true, "elapsed_ms": 3889.1, "sjtu_pkg_count": 113, "error": ""}
