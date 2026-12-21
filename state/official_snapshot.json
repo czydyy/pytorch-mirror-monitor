@@ -1,6 +1,6 @@
 {
   "source_url": "https://download.pytorch.org/whl/cpu/",
-  "updated_at": "2026-12-21T05:04:04Z",
+  "updated_at": "2026-12-21T05:19:14Z",
   "root_etag": "\"5d693b7c64ca57c7ba36ba03e359681a\"",
   "root_last_modified": "Mon, 21 Dec 2026 04:14:10 GMT",
   "package_count": 113,
@@ -92,8 +92,8 @@
     },
     "colorama": {
       "package": "colorama",
-      "etag": "\"bac81a5e4cc5839f83d65c17ef8fcbed\"",
-      "last_modified": "Mon, 21 Dec 2026 04:14:12 GMT",
+      "etag": "\"454f299c1aa28070cd99d61123c0d576\"",
+      "last_modified": "Mon, 21 Dec 2026 05:17:37 GMT",
       "semantic_hash": "703193af886cb776897f066f1cc6fee30f3178663a4835251faec2fa0c9976c8",
       "total_links": 1,
       "unique_files": 1,
@@ -10696,8 +10696,8 @@
     },
     "lit": {
       "package": "lit",
-      "etag": "\"dab3404cd94637d87bbcaecd041b3eba\"",
-      "last_modified": "Mon, 21 Dec 2026 04:14:12 GMT",
+      "etag": "\"a680f689eefea8bcc230cd92d193ed56\"",
+      "last_modified": "Mon, 21 Dec 2026 05:17:37 GMT",
       "semantic_hash": "8aab4be458aa02406a0ce2ad01030a74ce1cd6eb75e6a9e211ce60c80245adda",
       "total_links": 1,
       "unique_files": 1,
@@ -163532,8 +163532,8 @@
     },
     "torchtext": {
       "package": "torchtext",
-      "etag": "\"d504bb7cfe81f52e33555c04f77f9885\"",
-      "last_modified": "Mon, 21 Dec 2026 04:14:14 GMT",
+      "etag": "\"491147d7673a1b37c72c20d17182995f\"",
+      "last_modified": "Mon, 21 Dec 2026 05:17:39 GMT",
       "semantic_hash": "feef2f84384c3491b15c8d75cfae5a2dbcb25e1e9764000b8b81ac9b820c1675",
       "total_links": 439,
       "unique_files": 427,
@@ -185003,8 +185003,8 @@
     },
     "zipp": {
       "package": "zipp",
-      "etag": "\"c0a3139f626092d6d422a60b69141848\"",
-      "last_modified": "Mon, 21 Dec 2026 04:14:14 GMT",
+      "etag": "\"83084595851591bd80f81418d0f82a67\"",
+      "last_modified": "Mon, 21 Dec 2026 05:17:39 GMT",
       "semantic_hash": "b12263264009925f8511f6a4f45fce633e14794aa430397106580bef99951062",
       "total_links": 1,
       "unique_files": 1,
