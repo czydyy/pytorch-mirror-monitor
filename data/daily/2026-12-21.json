@@ -1,0 +1,3327 @@
+{
+  "run_at": "2026-12-21T02:17:22Z",
+  "trigger_reason": "daily_full_audit",
+  "elapsed_sec": 49.01,
+  "content_identical": true,
+  "official_pkg_count": 113,
+  "sjtu_pkg_count": 113,
+  "missing_pkgs_in_sjtu": [],
+  "extra_pkgs_in_sjtu": [],
+  "totals": {
+    "off_links": 16750,
+    "sjtu_links": 16750,
+    "off_unique": 16717,
+    "sjtu_unique": 16717,
+    "off_upload_time": 5324,
+    "sjtu_upload_time": 0,
+    "off_core_meta": 11854,
+    "sjtu_core_meta": 11854
+  },
+  "latency_ms": {
+    "official_p50": 34.0,
+    "official_p95": 77.1,
+    "sjtu_p50": 743.5,
+    "sjtu_p95": 1479.6
+  },
+  "routes": {
+    "official": {
+      "pytorch_whl": 1264,
+      "pytorch_r2": 4090,
+      "pypi_official": 9850,
+      "nvidia_com": 1546
+    },
+    "sjtu": {
+      "sjtu_pytorch": 5354,
+      "sjtu_pypi": 9850,
+      "nvidia_cn": 1546
+    }
+  },
+  "http_errors": [],
+  "file_diffs": [],
+  "sha_diffs": [],
+  "meta_diffs": [],
+  "reqpy_diffs": [],
+  "yanked_diffs": [],
+  "upload_time_diff_pkg_count": 59,
+  "packages_detail": [
+    {
+      "pkg": "certifi",
+      "in_official": true,
+      "in_sjtu": true,
+      "off_status": 200,
+      "sjtu_status": 200,
+      "off_links": 1,
+      "sjtu_links": 1,
+      "off_unique": 1,
+      "sjtu_unique": 1,
+      "off_upload_time": 1,
+      "sjtu_upload_time": 0,
+      "off_core_meta": 0,
+      "sjtu_core_meta": 0,
+      "missing_files_count": 0,
+      "extra_files_count": 0,
+      "sha_diff_count": 0,
+      "meta_diff_count": 0,
+      "reqpy_diff_count": 0,
+      "yanked_diff_count": 0,
+      "off_ms": 11.2,
+      "sjtu_ms": 1477.9,
+      "off_routes": {
+        "pytorch_whl": 1
+      },
+      "sjtu_routes": {
+        "sjtu_pytorch": 1
+      }
+    },
+    {
+      "pkg": "charset-normalizer",
+      "in_official": true,
+      "in_sjtu": true,
+      "off_status": 200,
+      "sjtu_status": 200,
+      "off_links": 1,
+      "sjtu_links": 1,
+      "off_unique": 1,
+      "sjtu_unique": 1,
+      "off_upload_time": 1,
+      "sjtu_upload_time": 0,
+      "off_core_meta": 0,
+      "sjtu_core_meta": 0,
+      "missing_files_count": 0,
+      "extra_files_count": 0,
+      "sha_diff_count": 0,
+      "meta_diff_count": 0,
+      "reqpy_diff_count": 0,
+      "yanked_diff_count": 0,
+      "off_ms": 11.9,
+      "sjtu_ms": 1670.3,
+      "off_routes": {
+        "pytorch_whl": 1
+      },
+      "sjtu_routes": {
+        "sjtu_pytorch": 1
+      }
+    },
+    {
+      "pkg": "cmake",
+      "in_official": true,
+      "in_sjtu": true,
+      "off_status": 200,
+      "sjtu_status": 200,
+      "off_links": 3,
+      "sjtu_links": 3,
+      "off_unique": 3,
+      "sjtu_unique": 3,
+      "off_upload_time": 3,
+      "sjtu_upload_time": 0,
+      "off_core_meta": 0,
+      "sjtu_core_meta": 0,
+      "missing_files_count": 0,
+      "extra_files_count": 0,
+      "sha_diff_count": 0,
+      "meta_diff_count": 0,
+      "reqpy_diff_count": 0,
+      "yanked_diff_count": 0,
+      "off_ms": 24.5,
+      "sjtu_ms": 1482.2,
+      "off_routes": {
+        "pytorch_whl": 3
+      },
+      "sjtu_routes": {
+        "sjtu_pytorch": 3
+      }
+    },
+    {
+      "pkg": "colorama",
+      "in_official": true,
+      "in_sjtu": true,
+      "off_status": 200,
+      "sjtu_status": 200,
+      "off_links": 1,
+      "sjtu_links": 1,
+      "off_unique": 1,
+      "sjtu_unique": 1,
+      "off_upload_time": 1,
+      "sjtu_upload_time": 0,
+      "off_core_meta": 0,
+      "sjtu_core_meta": 0,
+      "missing_files_count": 0,
+      "extra_files_count": 0,
+      "sha_diff_count": 0,
+      "meta_diff_count": 0,
+      "reqpy_diff_count": 0,
+      "yanked_diff_count": 0,
+      "off_ms": 46.1,
+      "sjtu_ms": 729.3,
+      "off_routes": {
+        "pytorch_whl": 1
+      },
+      "sjtu_routes": {
+        "sjtu_pytorch": 1
+      }
+    },
+    {
+      "pkg": "cuda-bindings",
+      "in_official": true,
+      "in_sjtu": true,
+      "off_status": 200,
+      "sjtu_status": 200,
+      "off_links": 29,
+      "sjtu_links": 29,
+      "off_unique": 29,
+      "sjtu_unique": 29,
+      "off_upload_time": 29,
+      "sjtu_upload_time": 0,
+      "off_core_meta": 29,
+      "sjtu_core_meta": 29,
+      "missing_files_count": 0,
+      "extra_files_count": 0,
+      "sha_diff_count": 0,
+      "meta_diff_count": 0,
+      "reqpy_diff_count": 0,
+      "yanked_diff_count": 0,
+      "off_ms": 27.0,
+      "sjtu_ms": 924.0,
+      "off_routes": {
+        "pytorch_whl": 29
+      },
+      "sjtu_routes": {
+        "sjtu_pytorch": 29
+      }
+    },
+    {
+      "pkg": "cuda-pathfinder",
+      "in_official": true,
+      "in_sjtu": true,
+      "off_status": 200,
+      "sjtu_status": 200,
+      "off_links": 1,
+      "sjtu_links": 1,
+      "off_unique": 1,
+      "sjtu_unique": 1,
+      "off_upload_time": 1,
+      "sjtu_upload_time": 0,
+      "off_core_meta": 1,
+      "sjtu_core_meta": 1,
+      "missing_files_count": 0,
+      "extra_files_count": 0,
+      "sha_diff_count": 0,
+      "meta_diff_count": 0,
+      "reqpy_diff_count": 0,
+      "yanked_diff_count": 0,
+      "off_ms": 24.7,
+      "sjtu_ms": 748.1,
+      "off_routes": {
+        "pytorch_whl": 1
+      },
+      "sjtu_routes": {
+        "sjtu_pytorch": 1
+      }
+    },
+    {
+      "pkg": "cuda-python",
+      "in_official": true,
+      "in_sjtu": true,
+      "off_status": 200,
+      "sjtu_status": 200,
+      "off_links": 1,
+      "sjtu_links": 1,
+      "off_unique": 1,
+      "sjtu_unique": 1,
+      "off_upload_time": 1,
+      "sjtu_upload_time": 0,
+      "off_core_meta": 1,
+      "sjtu_core_meta": 1,
+      "missing_files_count": 0,
+      "extra_files_count": 0,
+      "sha_diff_count": 0,
+      "meta_diff_count": 0,
+      "reqpy_diff_count": 0,
+      "yanked_diff_count": 0,
+      "off_ms": 25.1,
+      "sjtu_ms": 946.5,
+      "off_routes": {
+        "pytorch_whl": 1
+      },
+      "sjtu_routes": {
+        "sjtu_pytorch": 1
+      }
+    },
+    {
+      "pkg": "dpcpp-cpp-rt",
+      "in_official": true,
+      "in_sjtu": true,
+      "off_status": 200,
+      "sjtu_status": 200,
+      "off_links": 2,
+      "sjtu_links": 2,
+      "off_unique": 2,
+      "sjtu_unique": 2,
+      "off_upload_time": 2,
+      "sjtu_upload_time": 0,
+      "off_core_meta": 2,
+      "sjtu_core_meta": 2,
+      "missing_files_count": 0,
+      "extra_files_count": 0,
+      "sha_diff_count": 0,
+      "meta_diff_count": 0,
+      "reqpy_diff_count": 0,
+      "yanked_diff_count": 0,
+      "off_ms": 35.1,
+      "sjtu_ms": 715.6,
+      "off_routes": {
+        "pytorch_whl": 2
+      },
+      "sjtu_routes": {
+        "sjtu_pytorch": 2
+      }
+    },
+    {
+      "pkg": "executorch",
+      "in_official": true,
+      "in_sjtu": true,
+      "off_status": 200,
+      "sjtu_status": 200,
+      "off_links": 210,
+      "sjtu_links": 210,
+      "off_unique": 210,
+      "sjtu_unique": 210,
+      "off_upload_time": 210,
+      "sjtu_upload_time": 0,
+      "off_core_meta": 190,
+      "sjtu_core_meta": 190,
+      "missing_files_count": 0,
+      "extra_files_count": 0,
+      "sha_diff_count": 0,
+      "meta_diff_count": 0,
+      "reqpy_diff_count": 0,
+      "yanked_diff_count": 0,
+      "off_ms": 69.7,
+      "sjtu_ms": 1589.7,
+      "off_routes": {
+        "pytorch_r2": 210
+      },
+      "sjtu_routes": {
+        "sjtu_pytorch": 210
+      }
+    },
+    {
+      "pkg": "fbgemm-gpu",
+      "in_official": true,
+      "in_sjtu": true,
+      "off_status": 200,
+      "sjtu_status": 200,
+      "off_links": 204,
+      "sjtu_links": 204,
+      "off_unique": 199,
+      "sjtu_unique": 199,
+      "off_upload_time": 204,
+      "sjtu_upload_time": 0,
+      "off_core_meta": 154,
+      "sjtu_core_meta": 154,
+      "missing_files_count": 0,
+      "extra_files_count": 0,
+      "sha_diff_count": 0,
+      "meta_diff_count": 0,
+      "reqpy_diff_count": 0,
+      "yanked_diff_count": 0,
+      "off_ms": 30.0,
+      "sjtu_ms": 914.4,
+      "off_routes": {
+        "pytorch_r2": 204
+      },
+      "sjtu_routes": {
+        "sjtu_pytorch": 204
+      }
+    },
+    {
+      "pkg": "filelock",
+      "in_official": true,
+      "in_sjtu": true,
+      "off_status": 200,
+      "sjtu_status": 200,
+      "off_links": 295,
+      "sjtu_links": 295,
+      "off_unique": 295,
+      "sjtu_unique": 295,
+      "off_upload_time": 0,
+      "sjtu_upload_time": 0,
+      "off_core_meta": 136,
+      "sjtu_core_meta": 136,
+      "missing_files_count": 0,
+      "extra_files_count": 0,
+      "sha_diff_count": 0,
+      "meta_diff_count": 0,
+      "reqpy_diff_count": 0,
+      "yanked_diff_count": 0,
+      "off_ms": 27.2,
+      "sjtu_ms": 1100.7,
+      "off_routes": {
+        "pypi_official": 295
+      },
+      "sjtu_routes": {
+        "sjtu_pypi": 295
+      }
+    },
+    {
+      "pkg": "fsspec",
+      "in_official": true,
+      "in_sjtu": true,
+      "off_status": 200,
+      "sjtu_status": 200,
+      "off_links": 181,
+      "sjtu_links": 181,
+      "off_unique": 181,
+      "sjtu_unique": 181,
+      "off_upload_time": 0,
+      "sjtu_upload_time": 0,
+      "off_core_meta": 79,
+      "sjtu_core_meta": 79,
+      "missing_files_count": 0,
+      "extra_files_count": 0,
+      "sha_diff_count": 0,
+      "meta_diff_count": 0,
+      "reqpy_diff_count": 0,
+      "yanked_diff_count": 0,
+      "off_ms": 28.8,
+      "sjtu_ms": 913.4,
+      "off_routes": {
+        "pypi_official": 181
+      },
+      "sjtu_routes": {
+        "sjtu_pypi": 181
+      }
+    },
+    {
+      "pkg": "idna",
+      "in_official": true,
+      "in_sjtu": true,
+      "off_status": 200,
+      "sjtu_status": 200,
+      "off_links": 1,
+      "sjtu_links": 1,
+      "off_unique": 1,
+      "sjtu_unique": 1,
+      "off_upload_time": 1,
+      "sjtu_upload_time": 0,
+      "off_core_meta": 0,
+      "sjtu_core_meta": 0,
+      "missing_files_count": 0,
+      "extra_files_count": 0,
+      "sha_diff_count": 0,
+      "meta_diff_count": 0,
+      "reqpy_diff_count": 0,
+      "yanked_diff_count": 0,
+      "off_ms": 17.6,
+      "sjtu_ms": 871.2,
+      "off_routes": {
+        "pytorch_whl": 1
+      },
+      "sjtu_routes": {
+        "sjtu_pytorch": 1
+      }
+    },
+    {
+      "pkg": "impi-rt",
+      "in_official": true,
+      "in_sjtu": true,
+      "off_status": 200,
+      "sjtu_status": 200,
+      "off_links": 2,
+      "sjtu_links": 2,
+      "off_unique": 2,
+      "sjtu_unique": 2,
+      "off_upload_time": 2,
+      "sjtu_upload_time": 0,
+      "off_core_meta": 2,
+      "sjtu_core_meta": 2,
+      "missing_files_count": 0,
+      "extra_files_count": 0,
+      "sha_diff_count": 0,
+      "meta_diff_count": 0,
+      "reqpy_diff_count": 0,
+      "yanked_diff_count": 0,
+      "off_ms": 31.4,
+      "sjtu_ms": 723.2,
+      "off_routes": {
+        "pytorch_whl": 2
+      },
+      "sjtu_routes": {
+        "sjtu_pytorch": 2
+      }
+    },
+    {
+      "pkg": "importlib-metadata",
+      "in_official": true,
+      "in_sjtu": true,
+      "off_status": 200,
+      "sjtu_status": 200,
+      "off_links": 1,
+      "sjtu_links": 1,
+      "off_unique": 1,
+      "sjtu_unique": 1,
+      "off_upload_time": 1,
+      "sjtu_upload_time": 0,
+      "off_core_meta": 1,
+      "sjtu_core_meta": 1,
+      "missing_files_count": 0,
+      "extra_files_count": 0,
+      "sha_diff_count": 0,
+      "meta_diff_count": 0,
+      "reqpy_diff_count": 0,
+      "yanked_diff_count": 0,
+      "off_ms": 18.1,
+      "sjtu_ms": 717.3,
+      "off_routes": {
+        "pytorch_whl": 1
+      },
+      "sjtu_routes": {
+        "sjtu_pytorch": 1
+      }
+    },
+    {
+      "pkg": "intel-cmplr-lib-rt",
+      "in_official": true,
+      "in_sjtu": true,
+      "off_status": 200,
+      "sjtu_status": 200,
+      "off_links": 2,
+      "sjtu_links": 2,
+      "off_unique": 2,
+      "sjtu_unique": 2,
+      "off_upload_time": 2,
+      "sjtu_upload_time": 0,
+      "off_core_meta": 2,
+      "sjtu_core_meta": 2,
+      "missing_files_count": 0,
+      "extra_files_count": 0,
+      "sha_diff_count": 0,
+      "meta_diff_count": 0,
+      "reqpy_diff_count": 0,
+      "yanked_diff_count": 0,
+      "off_ms": 31.5,
+      "sjtu_ms": 703.1,
+      "off_routes": {
+        "pytorch_whl": 2
+      },
+      "sjtu_routes": {
+        "sjtu_pytorch": 2
+      }
+    },
+    {
+      "pkg": "intel-cmplr-lib-ur",
+      "in_official": true,
+      "in_sjtu": true,
+      "off_status": 200,
+      "sjtu_status": 200,
+      "off_links": 2,
+      "sjtu_links": 2,
+      "off_unique": 2,
+      "sjtu_unique": 2,
+      "off_upload_time": 2,
+      "sjtu_upload_time": 0,
+      "off_core_meta": 2,
+      "sjtu_core_meta": 2,
+      "missing_files_count": 0,
+      "extra_files_count": 0,
+      "sha_diff_count": 0,
+      "meta_diff_count": 0,
+      "reqpy_diff_count": 0,
+      "yanked_diff_count": 0,
+      "off_ms": 34.0,
+      "sjtu_ms": 715.6,
+      "off_routes": {
+        "pytorch_whl": 2
+      },
+      "sjtu_routes": {
+        "sjtu_pytorch": 2
+      }
+    },
+    {
+      "pkg": "intel-cmplr-lic-rt",
+      "in_official": true,
+      "in_sjtu": true,
+      "off_status": 200,
+      "sjtu_status": 200,
+      "off_links": 2,
+      "sjtu_links": 2,
+      "off_unique": 2,
+      "sjtu_unique": 2,
+      "off_upload_time": 2,
+      "sjtu_upload_time": 0,
+      "off_core_meta": 2,
+      "sjtu_core_meta": 2,
+      "missing_files_count": 0,
+      "extra_files_count": 0,
+      "sha_diff_count": 0,
+      "meta_diff_count": 0,
+      "reqpy_diff_count": 0,
+      "yanked_diff_count": 0,
+      "off_ms": 34.9,
+      "sjtu_ms": 883.1,
+      "off_routes": {
+        "pytorch_whl": 2
+      },
+      "sjtu_routes": {
+        "sjtu_pytorch": 2
+      }
+    },
+    {
+      "pkg": "intel-opencl-rt",
+      "in_official": true,
+      "in_sjtu": true,
+      "off_status": 200,
+      "sjtu_status": 200,
+      "off_links": 2,
+      "sjtu_links": 2,
+      "off_unique": 2,
+      "sjtu_unique": 2,
+      "off_upload_time": 2,
+      "sjtu_upload_time": 0,
+      "off_core_meta": 2,
+      "sjtu_core_meta": 2,
+      "missing_files_count": 0,
+      "extra_files_count": 0,
+      "sha_diff_count": 0,
+      "meta_diff_count": 0,
+      "reqpy_diff_count": 0,
+      "yanked_diff_count": 0,
+      "off_ms": 74.6,
+      "sjtu_ms": 730.1,
+      "off_routes": {
+        "pytorch_whl": 2
+      },
+      "sjtu_routes": {
+        "sjtu_pytorch": 2
+      }
+    },
+    {
+      "pkg": "intel-openmp",
+      "in_official": true,
+      "in_sjtu": true,
+      "off_status": 200,
+      "sjtu_status": 200,
+      "off_links": 3,
+      "sjtu_links": 3,
+      "off_unique": 3,
+      "sjtu_unique": 3,
+      "off_upload_time": 3,
+      "sjtu_upload_time": 0,
+      "off_core_meta": 2,
+      "sjtu_core_meta": 2,
+      "missing_files_count": 0,
+      "extra_files_count": 0,
+      "sha_diff_count": 0,
+      "meta_diff_count": 0,
+      "reqpy_diff_count": 0,
+      "yanked_diff_count": 0,
+      "off_ms": 33.5,
+      "sjtu_ms": 948.9,
+      "off_routes": {
+        "pytorch_whl": 3
+      },
+      "sjtu_routes": {
+        "sjtu_pytorch": 3
+      }
+    },
+    {
+      "pkg": "intel-pti",
+      "in_official": true,
+      "in_sjtu": true,
+      "off_status": 200,
+      "sjtu_status": 200,
+      "off_links": 2,
+      "sjtu_links": 2,
+      "off_unique": 2,
+      "sjtu_unique": 2,
+      "off_upload_time": 2,
+      "sjtu_upload_time": 0,
+      "off_core_meta": 2,
+      "sjtu_core_meta": 2,
+      "missing_files_count": 0,
+      "extra_files_count": 0,
+      "sha_diff_count": 0,
+      "meta_diff_count": 0,
+      "reqpy_diff_count": 0,
+      "yanked_diff_count": 0,
+      "off_ms": 44.5,
+      "sjtu_ms": 752.0,
+      "off_routes": {
+        "pytorch_whl": 2
+      },
+      "sjtu_routes": {
+        "sjtu_pytorch": 2
+      }
+    },
+    {
+      "pkg": "intel-sycl-rt",
+      "in_official": true,
+      "in_sjtu": true,
+      "off_status": 200,
+      "sjtu_status": 200,
+      "off_links": 2,
+      "sjtu_links": 2,
+      "off_unique": 2,
+      "sjtu_unique": 2,
+      "off_upload_time": 2,
+      "sjtu_upload_time": 0,
+      "off_core_meta": 2,
+      "sjtu_core_meta": 2,
+      "missing_files_count": 0,
+      "extra_files_count": 0,
+      "sha_diff_count": 0,
+      "meta_diff_count": 0,
+      "reqpy_diff_count": 0,
+      "yanked_diff_count": 0,
+      "off_ms": 29.7,
+      "sjtu_ms": 740.6,
+      "off_routes": {
+        "pytorch_whl": 2
+      },
+      "sjtu_routes": {
+        "sjtu_pytorch": 2
+      }
+    },
+    {
+      "pkg": "iopath",
+      "in_official": true,
+      "in_sjtu": true,
+      "off_status": 200,
+      "sjtu_status": 200,
+      "off_links": 1,
+      "sjtu_links": 1,
+      "off_unique": 1,
+      "sjtu_unique": 1,
+      "off_upload_time": 1,
+      "sjtu_upload_time": 0,
+      "off_core_meta": 0,
+      "sjtu_core_meta": 0,
+      "missing_files_count": 0,
+      "extra_files_count": 0,
+      "sha_diff_count": 0,
+      "meta_diff_count": 0,
+      "reqpy_diff_count": 0,
+      "yanked_diff_count": 0,
+      "off_ms": 12.3,
+      "sjtu_ms": 711.9,
+      "off_routes": {
+        "pytorch_whl": 1
+      },
+      "sjtu_routes": {
+        "sjtu_pytorch": 1
+      }
+    },
+    {
+      "pkg": "jinja2",
+      "in_official": true,
+      "in_sjtu": true,
+      "off_status": 200,
+      "sjtu_status": 200,
+      "off_links": 4,
+      "sjtu_links": 4,
+      "off_unique": 4,
+      "sjtu_unique": 4,
+      "off_upload_time": 4,
+      "sjtu_upload_time": 0,
+      "off_core_meta": 2,
+      "sjtu_core_meta": 2,
+      "missing_files_count": 0,
+      "extra_files_count": 0,
+      "sha_diff_count": 0,
+      "meta_diff_count": 0,
+      "reqpy_diff_count": 0,
+      "yanked_diff_count": 0,
+      "off_ms": 9.2,
+      "sjtu_ms": 716.2,
+      "off_routes": {
+        "pytorch_whl": 4
+      },
+      "sjtu_routes": {
+        "sjtu_pytorch": 4
+      }
+    },
+    {
+      "pkg": "lightning-utilities",
+      "in_official": true,
+      "in_sjtu": true,
+      "off_status": 200,
+      "sjtu_status": 200,
+      "off_links": 1,
+      "sjtu_links": 1,
+      "off_unique": 1,
+      "sjtu_unique": 1,
+      "off_upload_time": 1,
+      "sjtu_upload_time": 0,
+      "off_core_meta": 0,
+      "sjtu_core_meta": 0,
+      "missing_files_count": 0,
+      "extra_files_count": 0,
+      "sha_diff_count": 0,
+      "meta_diff_count": 0,
+      "reqpy_diff_count": 0,
+      "yanked_diff_count": 0,
+      "off_ms": 9.5,
+      "sjtu_ms": 709.9,
+      "off_routes": {
+        "pytorch_whl": 1
+      },
+      "sjtu_routes": {
+        "sjtu_pytorch": 1
+      }
+    },
+    {
+      "pkg": "lit",
+      "in_official": true,
+      "in_sjtu": true,
+      "off_status": 200,
+      "sjtu_status": 200,
+      "off_links": 1,
+      "sjtu_links": 1,
+      "off_unique": 1,
+      "sjtu_unique": 1,
+      "off_upload_time": 1,
+      "sjtu_upload_time": 0,
+      "off_core_meta": 0,
+      "sjtu_core_meta": 0,
+      "missing_files_count": 0,
+      "extra_files_count": 0,
+      "sha_diff_count": 0,
+      "meta_diff_count": 0,
+      "reqpy_diff_count": 0,
+      "yanked_diff_count": 0,
+      "off_ms": 63.2,
+      "sjtu_ms": 710.2,
+      "off_routes": {
+        "pytorch_whl": 1
+      },
+      "sjtu_routes": {
+        "sjtu_pytorch": 1
+      }
+    },
+    {
+      "pkg": "markupsafe",
+      "in_official": true,
+      "in_sjtu": true,
+      "off_status": 200,
+      "sjtu_status": 200,
+      "off_links": 141,
+      "sjtu_links": 141,
+      "off_unique": 141,
+      "sjtu_unique": 141,
+      "off_upload_time": 141,
+      "sjtu_upload_time": 0,
+      "off_core_meta": 64,
+      "sjtu_core_meta": 64,
+      "missing_files_count": 0,
+      "extra_files_count": 0,
+      "sha_diff_count": 0,
+      "meta_diff_count": 0,
+      "reqpy_diff_count": 0,
+      "yanked_diff_count": 0,
+      "off_ms": 16.2,
+      "sjtu_ms": 723.2,
+      "off_routes": {
+        "pytorch_whl": 141
+      },
+      "sjtu_routes": {
+        "sjtu_pytorch": 141
+      }
+    },
+    {
+      "pkg": "mkl",
+      "in_official": true,
+      "in_sjtu": true,
+      "off_status": 200,
+      "sjtu_status": 200,
+      "off_links": 102,
+      "sjtu_links": 102,
+      "off_unique": 102,
+      "sjtu_unique": 102,
+      "off_upload_time": 0,
+      "sjtu_upload_time": 0,
+      "off_core_meta": 102,
+      "sjtu_core_meta": 102,
+      "missing_files_count": 0,
+      "extra_files_count": 0,
+      "sha_diff_count": 0,
+      "meta_diff_count": 0,
+      "reqpy_diff_count": 0,
+      "yanked_diff_count": 0,
+      "off_ms": 73.2,
+      "sjtu_ms": 914.5,
+      "off_routes": {
+        "pypi_official": 102
+      },
+      "sjtu_routes": {
+        "sjtu_pypi": 102
+      }
+    },
+    {
+      "pkg": "mpmath",
+      "in_official": true,
+      "in_sjtu": true,
+      "off_status": 200,
+      "sjtu_status": 200,
+      "off_links": 88,
+      "sjtu_links": 88,
+      "off_unique": 88,
+      "sjtu_unique": 88,
+      "off_upload_time": 0,
+      "sjtu_upload_time": 0,
+      "off_core_meta": 18,
+      "sjtu_core_meta": 18,
+      "missing_files_count": 0,
+      "extra_files_count": 0,
+      "sha_diff_count": 0,
+      "meta_diff_count": 0,
+      "reqpy_diff_count": 0,
+      "yanked_diff_count": 0,
+      "off_ms": 14.3,
+      "sjtu_ms": 761.6,
+      "off_routes": {
+        "pypi_official": 88
+      },
+      "sjtu_routes": {
+        "sjtu_pypi": 88
+      }
+    },
+    {
+      "pkg": "mypy-extensions",
+      "in_official": true,
+      "in_sjtu": true,
+      "off_status": 200,
+      "sjtu_status": 200,
+      "off_links": 1,
+      "sjtu_links": 1,
+      "off_unique": 1,
+      "sjtu_unique": 1,
+      "off_upload_time": 1,
+      "sjtu_upload_time": 0,
+      "off_core_meta": 0,
+      "sjtu_core_meta": 0,
+      "missing_files_count": 0,
+      "extra_files_count": 0,
+      "sha_diff_count": 0,
+      "meta_diff_count": 0,
+      "reqpy_diff_count": 0,
+      "yanked_diff_count": 0,
+      "off_ms": 13.1,
+      "sjtu_ms": 919.7,
+      "off_routes": {
+        "pytorch_whl": 1
+      },
+      "sjtu_routes": {
+        "sjtu_pytorch": 1
+      }
+    },
+    {
+      "pkg": "networkx",
+      "in_official": true,
+      "in_sjtu": true,
+      "off_status": 200,
+      "sjtu_status": 200,
+      "off_links": 256,
+      "sjtu_links": 256,
+      "off_unique": 256,
+      "sjtu_unique": 256,
+      "off_upload_time": 0,
+      "sjtu_upload_time": 0,
+      "off_core_meta": 52,
+      "sjtu_core_meta": 52,
+      "missing_files_count": 0,
+      "extra_files_count": 0,
+      "sha_diff_count": 0,
+      "meta_diff_count": 0,
+      "reqpy_diff_count": 0,
+      "yanked_diff_count": 0,
+      "off_ms": 25.0,
+      "sjtu_ms": 794.4,
+      "off_routes": {
+        "pypi_official": 256
+      },
+      "sjtu_routes": {
+        "sjtu_pypi": 256
+      }
+    },
+    {
+      "pkg": "numpy",
+      "in_official": true,
+      "in_sjtu": true,
+      "off_status": 200,
+      "sjtu_status": 200,
+      "off_links": 4438,
+      "sjtu_links": 4438,
+      "off_unique": 4438,
+      "sjtu_unique": 4438,
+      "off_upload_time": 0,
+      "sjtu_upload_time": 0,
+      "off_core_meta": 4246,
+      "sjtu_core_meta": 4246,
+      "missing_files_count": 0,
+      "extra_files_count": 0,
+      "sha_diff_count": 0,
+      "meta_diff_count": 0,
+      "reqpy_diff_count": 0,
+      "yanked_diff_count": 0,
+      "off_ms": 77.5,
+      "sjtu_ms": 1590.0,
+      "off_routes": {
+        "pypi_official": 4438
+      },
+      "sjtu_routes": {
+        "sjtu_pypi": 4438
+      }
+    },
+    {
+      "pkg": "nvidia-cublas",
+      "in_official": true,
+      "in_sjtu": true,
+      "off_status": 200,
+      "sjtu_status": 200,
+      "off_links": 76,
+      "sjtu_links": 76,
+      "off_unique": 76,
+      "sjtu_unique": 76,
+      "off_upload_time": 0,
+      "sjtu_upload_time": 0,
+      "off_core_meta": 76,
+      "sjtu_core_meta": 76,
+      "missing_files_count": 0,
+      "extra_files_count": 0,
+      "sha_diff_count": 0,
+      "meta_diff_count": 0,
+      "reqpy_diff_count": 0,
+      "yanked_diff_count": 0,
+      "off_ms": 51.7,
+      "sjtu_ms": 1394.5,
+      "off_routes": {
+        "nvidia_com": 76
+      },
+      "sjtu_routes": {
+        "nvidia_cn": 76
+      }
+    },
+    {
+      "pkg": "nvidia-cublas-cu12",
+      "in_official": true,
+      "in_sjtu": true,
+      "off_status": 200,
+      "sjtu_status": 200,
+      "off_links": 64,
+      "sjtu_links": 64,
+      "off_unique": 64,
+      "sjtu_unique": 64,
+      "off_upload_time": 0,
+      "sjtu_upload_time": 0,
+      "off_core_meta": 63,
+      "sjtu_core_meta": 63,
+      "missing_files_count": 0,
+      "extra_files_count": 0,
+      "sha_diff_count": 0,
+      "meta_diff_count": 0,
+      "reqpy_diff_count": 0,
+      "yanked_diff_count": 0,
+      "off_ms": 52.6,
+      "sjtu_ms": 1205.5,
+      "off_routes": {
+        "nvidia_com": 64
+      },
+      "sjtu_routes": {
+        "nvidia_cn": 64
+      }
+    },
+    {
+      "pkg": "nvidia-cuda-cccl",
+      "in_official": true,
+      "in_sjtu": true,
+      "off_status": 200,
+      "sjtu_status": 200,
+      "off_links": 43,
+      "sjtu_links": 43,
+      "off_unique": 43,
+      "sjtu_unique": 43,
+      "off_upload_time": 0,
+      "sjtu_upload_time": 0,
+      "off_core_meta": 43,
+      "sjtu_core_meta": 43,
+      "missing_files_count": 0,
+      "extra_files_count": 0,
+      "sha_diff_count": 0,
+      "meta_diff_count": 0,
+      "reqpy_diff_count": 0,
+      "yanked_diff_count": 0,
+      "off_ms": 46.9,
+      "sjtu_ms": 909.6,
+      "off_routes": {
+        "nvidia_com": 43
+      },
+      "sjtu_routes": {
+        "nvidia_cn": 43
+      }
+    },
+    {
+      "pkg": "nvidia-cuda-cccl-cu12",
+      "in_official": true,
+      "in_sjtu": true,
+      "off_status": 200,
+      "sjtu_status": 200,
+      "off_links": 54,
+      "sjtu_links": 54,
+      "off_unique": 54,
+      "sjtu_unique": 54,
+      "off_upload_time": 0,
+      "sjtu_upload_time": 0,
+      "off_core_meta": 53,
+      "sjtu_core_meta": 53,
+      "missing_files_count": 0,
+      "extra_files_count": 0,
+      "sha_diff_count": 0,
+      "meta_diff_count": 0,
+      "reqpy_diff_count": 0,
+      "yanked_diff_count": 0,
+      "off_ms": 84.9,
+      "sjtu_ms": 765.7,
+      "off_routes": {
+        "nvidia_com": 54
+      },
+      "sjtu_routes": {
+        "nvidia_cn": 54
+      }
+    },
+    {
+      "pkg": "nvidia-cuda-cupti",
+      "in_official": true,
+      "in_sjtu": true,
+      "off_status": 200,
+      "sjtu_status": 200,
+      "off_links": 47,
+      "sjtu_links": 47,
+      "off_unique": 47,
+      "sjtu_unique": 47,
+      "off_upload_time": 0,
+      "sjtu_upload_time": 0,
+      "off_core_meta": 47,
+      "sjtu_core_meta": 47,
+      "missing_files_count": 0,
+      "extra_files_count": 0,
+      "sha_diff_count": 0,
+      "meta_diff_count": 0,
+      "reqpy_diff_count": 0,
+      "yanked_diff_count": 0,
+      "off_ms": 42.3,
+      "sjtu_ms": 741.8,
+      "off_routes": {
+        "nvidia_com": 47
+      },
+      "sjtu_routes": {
+        "nvidia_cn": 47
+      }
+    },
+    {
+      "pkg": "nvidia-cuda-cupti-cu12",
+      "in_official": true,
+      "in_sjtu": true,
+      "off_status": 200,
+      "sjtu_status": 200,
+      "off_links": 55,
+      "sjtu_links": 55,
+      "off_unique": 55,
+      "sjtu_unique": 55,
+      "off_upload_time": 0,
+      "sjtu_upload_time": 0,
+      "off_core_meta": 54,
+      "sjtu_core_meta": 54,
+      "missing_files_count": 0,
+      "extra_files_count": 0,
+      "sha_diff_count": 0,
+      "meta_diff_count": 0,
+      "reqpy_diff_count": 0,
+      "yanked_diff_count": 0,
+      "off_ms": 47.8,
+      "sjtu_ms": 877.1,
+      "off_routes": {
+        "nvidia_com": 55
+      },
+      "sjtu_routes": {
+        "nvidia_cn": 55
+      }
+    },
+    {
+      "pkg": "nvidia-cuda-nvrtc",
+      "in_official": true,
+      "in_sjtu": true,
+      "off_status": 200,
+      "sjtu_status": 200,
+      "off_links": 53,
+      "sjtu_links": 53,
+      "off_unique": 53,
+      "sjtu_unique": 53,
+      "off_upload_time": 0,
+      "sjtu_upload_time": 0,
+      "off_core_meta": 53,
+      "sjtu_core_meta": 53,
+      "missing_files_count": 0,
+      "extra_files_count": 0,
+      "sha_diff_count": 0,
+      "meta_diff_count": 0,
+      "reqpy_diff_count": 0,
+      "yanked_diff_count": 0,
+      "off_ms": 39.0,
+      "sjtu_ms": 729.4,
+      "off_routes": {
+        "nvidia_com": 53
+      },
+      "sjtu_routes": {
+        "nvidia_cn": 53
+      }
+    },
+    {
+      "pkg": "nvidia-cuda-nvrtc-cu12",
+      "in_official": true,
+      "in_sjtu": true,
+      "off_status": 200,
+      "sjtu_status": 200,
+      "off_links": 58,
+      "sjtu_links": 58,
+      "off_unique": 58,
+      "sjtu_unique": 58,
+      "off_upload_time": 0,
+      "sjtu_upload_time": 0,
+      "off_core_meta": 57,
+      "sjtu_core_meta": 57,
+      "missing_files_count": 0,
+      "extra_files_count": 0,
+      "sha_diff_count": 0,
+      "meta_diff_count": 0,
+      "reqpy_diff_count": 0,
+      "yanked_diff_count": 0,
+      "off_ms": 45.1,
+      "sjtu_ms": 723.8,
+      "off_routes": {
+        "nvidia_com": 58
+      },
+      "sjtu_routes": {
+        "nvidia_cn": 58
+      }
+    },
+    {
+      "pkg": "nvidia-cuda-runtime",
+      "in_official": true,
+      "in_sjtu": true,
+      "off_status": 200,
+      "sjtu_status": 200,
+      "off_links": 52,
+      "sjtu_links": 52,
+      "off_unique": 52,
+      "sjtu_unique": 52,
+      "off_upload_time": 0,
+      "sjtu_upload_time": 0,
+      "off_core_meta": 52,
+      "sjtu_core_meta": 52,
+      "missing_files_count": 0,
+      "extra_files_count": 0,
+      "sha_diff_count": 0,
+      "meta_diff_count": 0,
+      "reqpy_diff_count": 0,
+      "yanked_diff_count": 0,
+      "off_ms": 14.1,
+      "sjtu_ms": 877.7,
+      "off_routes": {
+        "nvidia_com": 52
+      },
+      "sjtu_routes": {
+        "nvidia_cn": 52
+      }
+    },
+    {
+      "pkg": "nvidia-cuda-runtime-cu12",
+      "in_official": true,
+      "in_sjtu": true,
+      "off_status": 200,
+      "sjtu_status": 200,
+      "off_links": 55,
+      "sjtu_links": 55,
+      "off_unique": 55,
+      "sjtu_unique": 55,
+      "off_upload_time": 0,
+      "sjtu_upload_time": 0,
+      "off_core_meta": 54,
+      "sjtu_core_meta": 54,
+      "missing_files_count": 0,
+      "extra_files_count": 0,
+      "sha_diff_count": 0,
+      "meta_diff_count": 0,
+      "reqpy_diff_count": 0,
+      "yanked_diff_count": 0,
+      "off_ms": 45.6,
+      "sjtu_ms": 694.3,
+      "off_routes": {
+        "nvidia_com": 55
+      },
+      "sjtu_routes": {
+        "nvidia_cn": 55
+      }
+    },
+    {
+      "pkg": "nvidia-cudnn-cu11",
+      "in_official": true,
+      "in_sjtu": true,
+      "off_status": 200,
+      "sjtu_status": 200,
+      "off_links": 2,
+      "sjtu_links": 2,
+      "off_unique": 2,
+      "sjtu_unique": 2,
+      "off_upload_time": 0,
+      "sjtu_upload_time": 0,
+      "off_core_meta": 2,
+      "sjtu_core_meta": 2,
+      "missing_files_count": 0,
+      "extra_files_count": 0,
+      "sha_diff_count": 0,
+      "meta_diff_count": 0,
+      "reqpy_diff_count": 0,
+      "yanked_diff_count": 0,
+      "off_ms": 44.7,
+      "sjtu_ms": 728.3,
+      "off_routes": {
+        "pytorch_whl": 2
+      },
+      "sjtu_routes": {
+        "sjtu_pytorch": 2
+      }
+    },
+    {
+      "pkg": "nvidia-cudnn-cu12",
+      "in_official": true,
+      "in_sjtu": true,
+      "off_status": 200,
+      "sjtu_status": 200,
+      "off_links": 195,
+      "sjtu_links": 195,
+      "off_unique": 195,
+      "sjtu_unique": 195,
+      "off_upload_time": 0,
+      "sjtu_upload_time": 0,
+      "off_core_meta": 194,
+      "sjtu_core_meta": 194,
+      "missing_files_count": 0,
+      "extra_files_count": 0,
+      "sha_diff_count": 0,
+      "meta_diff_count": 0,
+      "reqpy_diff_count": 0,
+      "yanked_diff_count": 0,
+      "off_ms": 47.2,
+      "sjtu_ms": 755.1,
+      "off_routes": {
+        "nvidia_com": 194,
+        "pytorch_whl": 1
+      },
+      "sjtu_routes": {
+        "nvidia_cn": 194,
+        "sjtu_pytorch": 1
+      }
+    },
+    {
+      "pkg": "nvidia-cudnn-cu13",
+      "in_official": true,
+      "in_sjtu": true,
+      "off_status": 200,
+      "sjtu_status": 200,
+      "off_links": 117,
+      "sjtu_links": 117,
+      "off_unique": 117,
+      "sjtu_unique": 117,
+      "off_upload_time": 0,
+      "sjtu_upload_time": 0,
+      "off_core_meta": 100,
+      "sjtu_core_meta": 100,
+      "missing_files_count": 0,
+      "extra_files_count": 0,
+      "sha_diff_count": 0,
+      "meta_diff_count": 0,
+      "reqpy_diff_count": 0,
+      "yanked_diff_count": 0,
+      "off_ms": 15.1,
+      "sjtu_ms": 743.5,
+      "off_routes": {
+        "pypi_official": 117
+      },
+      "sjtu_routes": {
+        "sjtu_pypi": 117
+      }
+    },
+    {
+      "pkg": "nvidia-cufft",
+      "in_official": true,
+      "in_sjtu": true,
+      "off_status": 200,
+      "sjtu_status": 200,
+      "off_links": 53,
+      "sjtu_links": 53,
+      "off_unique": 53,
+      "sjtu_unique": 53,
+      "off_upload_time": 0,
+      "sjtu_upload_time": 0,
+      "off_core_meta": 53,
+      "sjtu_core_meta": 53,
+      "missing_files_count": 0,
+      "extra_files_count": 0,
+      "sha_diff_count": 0,
+      "meta_diff_count": 0,
+      "reqpy_diff_count": 0,
+      "yanked_diff_count": 0,
+      "off_ms": 11.7,
+      "sjtu_ms": 721.7,
+      "off_routes": {
+        "nvidia_com": 53
+      },
+      "sjtu_routes": {
+        "nvidia_cn": 53
+      }
+    },
+    {
+      "pkg": "nvidia-cufft-cu12",
+      "in_official": true,
+      "in_sjtu": true,
+      "off_status": 200,
+      "sjtu_status": 200,
+      "off_links": 55,
+      "sjtu_links": 55,
+      "off_unique": 55,
+      "sjtu_unique": 55,
+      "off_upload_time": 0,
+      "sjtu_upload_time": 0,
+      "off_core_meta": 54,
+      "sjtu_core_meta": 54,
+      "missing_files_count": 0,
+      "extra_files_count": 0,
+      "sha_diff_count": 0,
+      "meta_diff_count": 0,
+      "reqpy_diff_count": 0,
+      "yanked_diff_count": 0,
+      "off_ms": 74.1,
+      "sjtu_ms": 714.0,
+      "off_routes": {
+        "nvidia_com": 55
+      },
+      "sjtu_routes": {
+        "nvidia_cn": 55
+      }
+    },
+    {
+      "pkg": "nvidia-cufile",
+      "in_official": true,
+      "in_sjtu": true,
+      "off_status": 200,
+      "sjtu_status": 200,
+      "off_links": 26,
+      "sjtu_links": 26,
+      "off_unique": 26,
+      "sjtu_unique": 26,
+      "off_upload_time": 0,
+      "sjtu_upload_time": 0,
+      "off_core_meta": 26,
+      "sjtu_core_meta": 26,
+      "missing_files_count": 0,
+      "extra_files_count": 0,
+      "sha_diff_count": 0,
+      "meta_diff_count": 0,
+      "reqpy_diff_count": 0,
+      "yanked_diff_count": 0,
+      "off_ms": 12.9,
+      "sjtu_ms": 731.2,
+      "off_routes": {
+        "nvidia_com": 26
+      },
+      "sjtu_routes": {
+        "nvidia_cn": 26
+      }
+    },
+    {
+      "pkg": "nvidia-cufile-cu12",
+      "in_official": true,
+      "in_sjtu": true,
+      "off_status": 200,
+      "sjtu_status": 200,
+      "off_links": 10,
+      "sjtu_links": 10,
+      "off_unique": 10,
+      "sjtu_unique": 10,
+      "off_upload_time": 0,
+      "sjtu_upload_time": 0,
+      "off_core_meta": 10,
+      "sjtu_core_meta": 10,
+      "missing_files_count": 0,
+      "extra_files_count": 0,
+      "sha_diff_count": 0,
+      "meta_diff_count": 0,
+      "reqpy_diff_count": 0,
+      "yanked_diff_count": 0,
+      "off_ms": 38.8,
+      "sjtu_ms": 739.6,
+      "off_routes": {
+        "nvidia_com": 10
+      },
+      "sjtu_routes": {
+        "nvidia_cn": 10
+      }
+    },
+    {
+      "pkg": "nvidia-curand",
+      "in_official": true,
+      "in_sjtu": true,
+      "off_status": 200,
+      "sjtu_status": 200,
+      "off_links": 50,
+      "sjtu_links": 50,
+      "off_unique": 50,
+      "sjtu_unique": 50,
+      "off_upload_time": 0,
+      "sjtu_upload_time": 0,
+      "off_core_meta": 50,
+      "sjtu_core_meta": 50,
+      "missing_files_count": 0,
+      "extra_files_count": 0,
+      "sha_diff_count": 0,
+      "meta_diff_count": 0,
+      "reqpy_diff_count": 0,
+      "yanked_diff_count": 0,
+      "off_ms": 42.7,
+      "sjtu_ms": 899.8,
+      "off_routes": {
+        "nvidia_com": 50
+      },
+      "sjtu_routes": {
+        "nvidia_cn": 50
+      }
+    },
+    {
+      "pkg": "nvidia-curand-cu12",
+      "in_official": true,
+      "in_sjtu": true,
+      "off_status": 200,
+      "sjtu_status": 200,
+      "off_links": 54,
+      "sjtu_links": 54,
+      "off_unique": 54,
+      "sjtu_unique": 54,
+      "off_upload_time": 0,
+      "sjtu_upload_time": 0,
+      "off_core_meta": 53,
+      "sjtu_core_meta": 53,
+      "missing_files_count": 0,
+      "extra_files_count": 0,
+      "sha_diff_count": 0,
+      "meta_diff_count": 0,
+      "reqpy_diff_count": 0,
+      "yanked_diff_count": 0,
+      "off_ms": 32.8,
+      "sjtu_ms": 727.0,
+      "off_routes": {
+        "nvidia_com": 54
+      },
+      "sjtu_routes": {
+        "nvidia_cn": 54
+      }
+    },
+    {
+      "pkg": "nvidia-cusolver",
+      "in_official": true,
+      "in_sjtu": true,
+      "off_status": 200,
+      "sjtu_status": 200,
+      "off_links": 60,
+      "sjtu_links": 60,
+      "off_unique": 60,
+      "sjtu_unique": 60,
+      "off_upload_time": 0,
+      "sjtu_upload_time": 0,
+      "off_core_meta": 60,
+      "sjtu_core_meta": 60,
+      "missing_files_count": 0,
+      "extra_files_count": 0,
+      "sha_diff_count": 0,
+      "meta_diff_count": 0,
+      "reqpy_diff_count": 0,
+      "yanked_diff_count": 0,
+      "off_ms": 19.7,
+      "sjtu_ms": 721.8,
+      "off_routes": {
+        "nvidia_com": 60
+      },
+      "sjtu_routes": {
+        "nvidia_cn": 60
+      }
+    },
+    {
+      "pkg": "nvidia-cusolver-cu12",
+      "in_official": true,
+      "in_sjtu": true,
+      "off_status": 200,
+      "sjtu_status": 200,
+      "off_links": 55,
+      "sjtu_links": 55,
+      "off_unique": 55,
+      "sjtu_unique": 55,
+      "off_upload_time": 0,
+      "sjtu_upload_time": 0,
+      "off_core_meta": 54,
+      "sjtu_core_meta": 54,
+      "missing_files_count": 0,
+      "extra_files_count": 0,
+      "sha_diff_count": 0,
+      "meta_diff_count": 0,
+      "reqpy_diff_count": 0,
+      "yanked_diff_count": 0,
+      "off_ms": 59.9,
+      "sjtu_ms": 900.6,
+      "off_routes": {
+        "nvidia_com": 55
+      },
+      "sjtu_routes": {
+        "nvidia_cn": 55
+      }
+    },
+    {
+      "pkg": "nvidia-cusparse",
+      "in_official": true,
+      "in_sjtu": true,
+      "off_status": 200,
+      "sjtu_status": 200,
+      "off_links": 57,
+      "sjtu_links": 57,
+      "off_unique": 57,
+      "sjtu_unique": 57,
+      "off_upload_time": 0,
+      "sjtu_upload_time": 0,
+      "off_core_meta": 57,
+      "sjtu_core_meta": 57,
+      "missing_files_count": 0,
+      "extra_files_count": 0,
+      "sha_diff_count": 0,
+      "meta_diff_count": 0,
+      "reqpy_diff_count": 0,
+      "yanked_diff_count": 0,
+      "off_ms": 18.5,
+      "sjtu_ms": 743.8,
+      "off_routes": {
+        "nvidia_com": 57
+      },
+      "sjtu_routes": {
+        "nvidia_cn": 57
+      }
+    },
+    {
+      "pkg": "nvidia-cusparse-cu12",
+      "in_official": true,
+      "in_sjtu": true,
+      "off_status": 200,
+      "sjtu_status": 200,
+      "off_links": 55,
+      "sjtu_links": 55,
+      "off_unique": 55,
+      "sjtu_unique": 55,
+      "off_upload_time": 0,
+      "sjtu_upload_time": 0,
+      "off_core_meta": 54,
+      "sjtu_core_meta": 54,
+      "missing_files_count": 0,
+      "extra_files_count": 0,
+      "sha_diff_count": 0,
+      "meta_diff_count": 0,
+      "reqpy_diff_count": 0,
+      "yanked_diff_count": 0,
+      "off_ms": 103.0,
+      "sjtu_ms": 755.5,
+      "off_routes": {
+        "nvidia_com": 55
+      },
+      "sjtu_routes": {
+        "nvidia_cn": 55
+      }
+    },
+    {
+      "pkg": "nvidia-cusparselt-cu12",
+      "in_official": true,
+      "in_sjtu": true,
+      "off_status": 200,
+      "sjtu_status": 200,
+      "off_links": 18,
+      "sjtu_links": 18,
+      "off_unique": 18,
+      "sjtu_unique": 18,
+      "off_upload_time": 0,
+      "sjtu_upload_time": 0,
+      "off_core_meta": 18,
+      "sjtu_core_meta": 18,
+      "missing_files_count": 0,
+      "extra_files_count": 0,
+      "sha_diff_count": 0,
+      "meta_diff_count": 0,
+      "reqpy_diff_count": 0,
+      "yanked_diff_count": 0,
+      "off_ms": 63.1,
+      "sjtu_ms": 925.2,
+      "off_routes": {
+        "nvidia_com": 18
+      },
+      "sjtu_routes": {
+        "nvidia_cn": 18
+      }
+    },
+    {
+      "pkg": "nvidia-cusparselt-cu13",
+      "in_official": true,
+      "in_sjtu": true,
+      "off_status": 200,
+      "sjtu_status": 200,
+      "off_links": 18,
+      "sjtu_links": 18,
+      "off_unique": 18,
+      "sjtu_unique": 18,
+      "off_upload_time": 0,
+      "sjtu_upload_time": 0,
+      "off_core_meta": 18,
+      "sjtu_core_meta": 18,
+      "missing_files_count": 0,
+      "extra_files_count": 0,
+      "sha_diff_count": 0,
+      "meta_diff_count": 0,
+      "reqpy_diff_count": 0,
+      "yanked_diff_count": 0,
+      "off_ms": 16.2,
+      "sjtu_ms": 709.3,
+      "off_routes": {
+        "nvidia_com": 18
+      },
+      "sjtu_routes": {
+        "nvidia_cn": 18
+      }
+    },
+    {
+      "pkg": "nvidia-nccl-cu12",
+      "in_official": true,
+      "in_sjtu": true,
+      "off_status": 200,
+      "sjtu_status": 200,
+      "off_links": 55,
+      "sjtu_links": 55,
+      "off_unique": 55,
+      "sjtu_unique": 55,
+      "off_upload_time": 0,
+      "sjtu_upload_time": 0,
+      "off_core_meta": 55,
+      "sjtu_core_meta": 55,
+      "missing_files_count": 0,
+      "extra_files_count": 0,
+      "sha_diff_count": 0,
+      "meta_diff_count": 0,
+      "reqpy_diff_count": 0,
+      "yanked_diff_count": 0,
+      "off_ms": 16.2,
+      "sjtu_ms": 693.3,
+      "off_routes": {
+        "nvidia_com": 55
+      },
+      "sjtu_routes": {
+        "nvidia_cn": 55
+      }
+    },
+    {
+      "pkg": "nvidia-nccl-cu13",
+      "in_official": true,
+      "in_sjtu": true,
+      "off_status": 200,
+      "sjtu_status": 200,
+      "off_links": 30,
+      "sjtu_links": 30,
+      "off_unique": 30,
+      "sjtu_unique": 30,
+      "off_upload_time": 0,
+      "sjtu_upload_time": 0,
+      "off_core_meta": 29,
+      "sjtu_core_meta": 29,
+      "missing_files_count": 0,
+      "extra_files_count": 0,
+      "sha_diff_count": 0,
+      "meta_diff_count": 0,
+      "reqpy_diff_count": 0,
+      "yanked_diff_count": 0,
+      "off_ms": 9.4,
+      "sjtu_ms": 882.5,
+      "off_routes": {
+        "pypi_official": 30
+      },
+      "sjtu_routes": {
+        "sjtu_pypi": 30
+      }
+    },
+    {
+      "pkg": "nvidia-nvjitlink",
+      "in_official": true,
+      "in_sjtu": true,
+      "off_status": 200,
+      "sjtu_status": 200,
+      "off_links": 44,
+      "sjtu_links": 44,
+      "off_unique": 44,
+      "sjtu_unique": 44,
+      "off_upload_time": 0,
+      "sjtu_upload_time": 0,
+      "off_core_meta": 44,
+      "sjtu_core_meta": 44,
+      "missing_files_count": 0,
+      "extra_files_count": 0,
+      "sha_diff_count": 0,
+      "meta_diff_count": 0,
+      "reqpy_diff_count": 0,
+      "yanked_diff_count": 0,
+      "off_ms": 13.1,
+      "sjtu_ms": 730.4,
+      "off_routes": {
+        "nvidia_com": 44
+      },
+      "sjtu_routes": {
+        "nvidia_cn": 44
+      }
+    },
+    {
+      "pkg": "nvidia-nvjitlink-cu12",
+      "in_official": true,
+      "in_sjtu": true,
+      "off_status": 200,
+      "sjtu_status": 200,
+      "off_links": 56,
+      "sjtu_links": 56,
+      "off_unique": 56,
+      "sjtu_unique": 56,
+      "off_upload_time": 0,
+      "sjtu_upload_time": 0,
+      "off_core_meta": 55,
+      "sjtu_core_meta": 55,
+      "missing_files_count": 0,
+      "extra_files_count": 0,
+      "sha_diff_count": 0,
+      "meta_diff_count": 0,
+      "reqpy_diff_count": 0,
+      "yanked_diff_count": 0,
+      "off_ms": 38.1,
+      "sjtu_ms": 733.1,
+      "off_routes": {
+        "nvidia_com": 56
+      },
+      "sjtu_routes": {
+        "nvidia_cn": 56
+      }
+    },
+    {
+      "pkg": "nvidia-nvshmem-cu12",
+      "in_official": true,
+      "in_sjtu": true,
+      "off_status": 200,
+      "sjtu_status": 200,
+      "off_links": 26,
+      "sjtu_links": 26,
+      "off_unique": 26,
+      "sjtu_unique": 26,
+      "off_upload_time": 0,
+      "sjtu_upload_time": 0,
+      "off_core_meta": 26,
+      "sjtu_core_meta": 26,
+      "missing_files_count": 0,
+      "extra_files_count": 0,
+      "sha_diff_count": 0,
+      "meta_diff_count": 0,
+      "reqpy_diff_count": 0,
+      "yanked_diff_count": 0,
+      "off_ms": 57.4,
+      "sjtu_ms": 1928.3,
+      "off_routes": {
+        "nvidia_com": 26
+      },
+      "sjtu_routes": {
+        "nvidia_cn": 26
+      }
+    },
+    {
+      "pkg": "nvidia-nvshmem-cu13",
+      "in_official": true,
+      "in_sjtu": true,
+      "off_status": 200,
+      "sjtu_status": 200,
+      "off_links": 24,
+      "sjtu_links": 24,
+      "off_unique": 24,
+      "sjtu_unique": 24,
+      "off_upload_time": 0,
+      "sjtu_upload_time": 0,
+      "off_core_meta": 23,
+      "sjtu_core_meta": 23,
+      "missing_files_count": 0,
+      "extra_files_count": 0,
+      "sha_diff_count": 0,
+      "meta_diff_count": 0,
+      "reqpy_diff_count": 0,
+      "yanked_diff_count": 0,
+      "off_ms": 11.3,
+      "sjtu_ms": 913.1,
+      "off_routes": {
+        "pypi_official": 24
+      },
+      "sjtu_routes": {
+        "sjtu_pypi": 24
+      }
+    },
+    {
+      "pkg": "nvidia-nvtx",
+      "in_official": true,
+      "in_sjtu": true,
+      "off_status": 200,
+      "sjtu_status": 200,
+      "off_links": 48,
+      "sjtu_links": 48,
+      "off_unique": 48,
+      "sjtu_unique": 48,
+      "off_upload_time": 0,
+      "sjtu_upload_time": 0,
+      "off_core_meta": 48,
+      "sjtu_core_meta": 48,
+      "missing_files_count": 0,
+      "extra_files_count": 0,
+      "sha_diff_count": 0,
+      "meta_diff_count": 0,
+      "reqpy_diff_count": 0,
+      "yanked_diff_count": 0,
+      "off_ms": 9.3,
+      "sjtu_ms": 742.0,
+      "off_routes": {
+        "nvidia_com": 48
+      },
+      "sjtu_routes": {
+        "nvidia_cn": 48
+      }
+    },
+    {
+      "pkg": "nvidia-nvtx-cu12",
+      "in_official": true,
+      "in_sjtu": true,
+      "off_status": 200,
+      "sjtu_status": 200,
+      "off_links": 55,
+      "sjtu_links": 55,
+      "off_unique": 55,
+      "sjtu_unique": 55,
+      "off_upload_time": 0,
+      "sjtu_upload_time": 0,
+      "off_core_meta": 54,
+      "sjtu_core_meta": 54,
+      "missing_files_count": 0,
+      "extra_files_count": 0,
+      "sha_diff_count": 0,
+      "meta_diff_count": 0,
+      "reqpy_diff_count": 0,
+      "yanked_diff_count": 0,
+      "off_ms": 27.1,
+      "sjtu_ms": 888.3,
+      "off_routes": {
+        "nvidia_com": 55
+      },
+      "sjtu_routes": {
+        "nvidia_cn": 55
+      }
+    },
+    {
+      "pkg": "oneccl",
+      "in_official": true,
+      "in_sjtu": true,
+      "off_status": 200,
+      "sjtu_status": 200,
+      "off_links": 11,
+      "sjtu_links": 11,
+      "off_unique": 11,
+      "sjtu_unique": 11,
+      "off_upload_time": 0,
+      "sjtu_upload_time": 0,
+      "off_core_meta": 11,
+      "sjtu_core_meta": 11,
+      "missing_files_count": 0,
+      "extra_files_count": 0,
+      "sha_diff_count": 0,
+      "meta_diff_count": 0,
+      "reqpy_diff_count": 0,
+      "yanked_diff_count": 0,
+      "off_ms": 69.9,
+      "sjtu_ms": 738.3,
+      "off_routes": {
+        "pypi_official": 11
+      },
+      "sjtu_routes": {
+        "sjtu_pypi": 11
+      }
+    },
+    {
+      "pkg": "oneccl-devel",
+      "in_official": true,
+      "in_sjtu": true,
+      "off_status": 200,
+      "sjtu_status": 200,
+      "off_links": 1,
+      "sjtu_links": 1,
+      "off_unique": 1,
+      "sjtu_unique": 1,
+      "off_upload_time": 1,
+      "sjtu_upload_time": 0,
+      "off_core_meta": 1,
+      "sjtu_core_meta": 1,
+      "missing_files_count": 0,
+      "extra_files_count": 0,
+      "sha_diff_count": 0,
+      "meta_diff_count": 0,
+      "reqpy_diff_count": 0,
+      "yanked_diff_count": 0,
+      "off_ms": 66.2,
+      "sjtu_ms": 731.7,
+      "off_routes": {
+        "pytorch_whl": 1
+      },
+      "sjtu_routes": {
+        "sjtu_pytorch": 1
+      }
+    },
+    {
+      "pkg": "onemkl-sycl-blas",
+      "in_official": true,
+      "in_sjtu": true,
+      "off_status": 200,
+      "sjtu_status": 200,
+      "off_links": 2,
+      "sjtu_links": 2,
+      "off_unique": 2,
+      "sjtu_unique": 2,
+      "off_upload_time": 2,
+      "sjtu_upload_time": 0,
+      "off_core_meta": 2,
+      "sjtu_core_meta": 2,
+      "missing_files_count": 0,
+      "extra_files_count": 0,
+      "sha_diff_count": 0,
+      "meta_diff_count": 0,
+      "reqpy_diff_count": 0,
+      "yanked_diff_count": 0,
+      "off_ms": 35.2,
+      "sjtu_ms": 727.8,
+      "off_routes": {
+        "pytorch_whl": 2
+      },
+      "sjtu_routes": {
+        "sjtu_pytorch": 2
+      }
+    },
+    {
+      "pkg": "onemkl-sycl-dft",
+      "in_official": true,
+      "in_sjtu": true,
+      "off_status": 200,
+      "sjtu_status": 200,
+      "off_links": 2,
+      "sjtu_links": 2,
+      "off_unique": 2,
+      "sjtu_unique": 2,
+      "off_upload_time": 2,
+      "sjtu_upload_time": 0,
+      "off_core_meta": 2,
+      "sjtu_core_meta": 2,
+      "missing_files_count": 0,
+      "extra_files_count": 0,
+      "sha_diff_count": 0,
+      "meta_diff_count": 0,
+      "reqpy_diff_count": 0,
+      "yanked_diff_count": 0,
+      "off_ms": 41.6,
+      "sjtu_ms": 760.6,
+      "off_routes": {
+        "pytorch_whl": 2
+      },
+      "sjtu_routes": {
+        "sjtu_pytorch": 2
+      }
+    },
+    {
+      "pkg": "onemkl-sycl-lapack",
+      "in_official": true,
+      "in_sjtu": true,
+      "off_status": 200,
+      "sjtu_status": 200,
+      "off_links": 2,
+      "sjtu_links": 2,
+      "off_unique": 2,
+      "sjtu_unique": 2,
+      "off_upload_time": 2,
+      "sjtu_upload_time": 0,
+      "off_core_meta": 2,
+      "sjtu_core_meta": 2,
+      "missing_files_count": 0,
+      "extra_files_count": 0,
+      "sha_diff_count": 0,
+      "meta_diff_count": 0,
+      "reqpy_diff_count": 0,
+      "yanked_diff_count": 0,
+      "off_ms": 34.0,
+      "sjtu_ms": 740.5,
+      "off_routes": {
+        "pytorch_whl": 2
+      },
+      "sjtu_routes": {
+        "sjtu_pytorch": 2
+      }
+    },
+    {
+      "pkg": "onemkl-sycl-rng",
+      "in_official": true,
+      "in_sjtu": true,
+      "off_status": 200,
+      "sjtu_status": 200,
+      "off_links": 2,
+      "sjtu_links": 2,
+      "off_unique": 2,
+      "sjtu_unique": 2,
+      "off_upload_time": 2,
+      "sjtu_upload_time": 0,
+      "off_core_meta": 2,
+      "sjtu_core_meta": 2,
+      "missing_files_count": 0,
+      "extra_files_count": 0,
+      "sha_diff_count": 0,
+      "meta_diff_count": 0,
+      "reqpy_diff_count": 0,
+      "yanked_diff_count": 0,
+      "off_ms": 50.1,
+      "sjtu_ms": 736.4,
+      "off_routes": {
+        "pytorch_whl": 2
+      },
+      "sjtu_routes": {
+        "sjtu_pytorch": 2
+      }
+    },
+    {
+      "pkg": "onemkl-sycl-sparse",
+      "in_official": true,
+      "in_sjtu": true,
+      "off_status": 200,
+      "sjtu_status": 200,
+      "off_links": 2,
+      "sjtu_links": 2,
+      "off_unique": 2,
+      "sjtu_unique": 2,
+      "off_upload_time": 2,
+      "sjtu_upload_time": 0,
+      "off_core_meta": 2,
+      "sjtu_core_meta": 2,
+      "missing_files_count": 0,
+      "extra_files_count": 0,
+      "sha_diff_count": 0,
+      "meta_diff_count": 0,
+      "reqpy_diff_count": 0,
+      "yanked_diff_count": 0,
+      "off_ms": 48.5,
+      "sjtu_ms": 740.5,
+      "off_routes": {
+        "pytorch_whl": 2
+      },
+      "sjtu_routes": {
+        "sjtu_pytorch": 2
+      }
+    },
+    {
+      "pkg": "packaging",
+      "in_official": true,
+      "in_sjtu": true,
+      "off_status": 200,
+      "sjtu_status": 200,
+      "off_links": 2,
+      "sjtu_links": 2,
+      "off_unique": 2,
+      "sjtu_unique": 2,
+      "off_upload_time": 2,
+      "sjtu_upload_time": 0,
+      "off_core_meta": 0,
+      "sjtu_core_meta": 0,
+      "missing_files_count": 0,
+      "extra_files_count": 0,
+      "sha_diff_count": 0,
+      "meta_diff_count": 0,
+      "reqpy_diff_count": 0,
+      "yanked_diff_count": 0,
+      "off_ms": 7.1,
+      "sjtu_ms": 1568.0,
+      "off_routes": {
+        "pytorch_whl": 2
+      },
+      "sjtu_routes": {
+        "sjtu_pytorch": 2
+      }
+    },
+    {
+      "pkg": "pillow",
+      "in_official": true,
+      "in_sjtu": true,
+      "off_status": 200,
+      "sjtu_status": 200,
+      "off_links": 3910,
+      "sjtu_links": 3910,
+      "off_unique": 3910,
+      "sjtu_unique": 3910,
+      "off_upload_time": 0,
+      "sjtu_upload_time": 0,
+      "off_core_meta": 2941,
+      "sjtu_core_meta": 2941,
+      "missing_files_count": 0,
+      "extra_files_count": 0,
+      "sha_diff_count": 0,
+      "meta_diff_count": 0,
+      "reqpy_diff_count": 0,
+      "yanked_diff_count": 0,
+      "off_ms": 76.9,
+      "sjtu_ms": 994.9,
+      "off_routes": {
+        "pypi_official": 3910
+      },
+      "sjtu_routes": {
+        "sjtu_pypi": 3910
+      }
+    },
+    {
+      "pkg": "portalocker",
+      "in_official": true,
+      "in_sjtu": true,
+      "off_status": 200,
+      "sjtu_status": 200,
+      "off_links": 1,
+      "sjtu_links": 1,
+      "off_unique": 1,
+      "sjtu_unique": 1,
+      "off_upload_time": 1,
+      "sjtu_upload_time": 0,
+      "off_core_meta": 0,
+      "sjtu_core_meta": 0,
+      "missing_files_count": 0,
+      "extra_files_count": 0,
+      "sha_diff_count": 0,
+      "meta_diff_count": 0,
+      "reqpy_diff_count": 0,
+      "yanked_diff_count": 0,
+      "off_ms": 36.4,
+      "sjtu_ms": 812.0,
+      "off_routes": {
+        "pytorch_whl": 1
+      },
+      "sjtu_routes": {
+        "sjtu_pytorch": 1
+      }
+    },
+    {
+      "pkg": "pyelftools",
+      "in_official": true,
+      "in_sjtu": true,
+      "off_status": 200,
+      "sjtu_status": 200,
+      "off_links": 21,
+      "sjtu_links": 21,
+      "off_unique": 21,
+      "sjtu_unique": 21,
+      "off_upload_time": 0,
+      "sjtu_upload_time": 0,
+      "off_core_meta": 8,
+      "sjtu_core_meta": 8,
+      "missing_files_count": 0,
+      "extra_files_count": 0,
+      "sha_diff_count": 0,
+      "meta_diff_count": 0,
+      "reqpy_diff_count": 0,
+      "yanked_diff_count": 0,
+      "off_ms": 37.1,
+      "sjtu_ms": 748.9,
+      "off_routes": {
+        "pypi_official": 21
+      },
+      "sjtu_routes": {
+        "sjtu_pypi": 21
+      }
+    },
+    {
+      "pkg": "pyre-extensions",
+      "in_official": true,
+      "in_sjtu": true,
+      "off_status": 200,
+      "sjtu_status": 200,
+      "off_links": 1,
+      "sjtu_links": 1,
+      "off_unique": 1,
+      "sjtu_unique": 1,
+      "off_upload_time": 1,
+      "sjtu_upload_time": 0,
+      "off_core_meta": 0,
+      "sjtu_core_meta": 0,
+      "missing_files_count": 0,
+      "extra_files_count": 0,
+      "sha_diff_count": 0,
+      "meta_diff_count": 0,
+      "reqpy_diff_count": 0,
+      "yanked_diff_count": 0,
+      "off_ms": 31.7,
+      "sjtu_ms": 748.7,
+      "off_routes": {
+        "pytorch_whl": 1
+      },
+      "sjtu_routes": {
+        "sjtu_pytorch": 1
+      }
+    },
+    {
+      "pkg": "pytorch-triton",
+      "in_official": true,
+      "in_sjtu": true,
+      "off_status": 200,
+      "sjtu_status": 200,
+      "off_links": 50,
+      "sjtu_links": 50,
+      "off_unique": 50,
+      "sjtu_unique": 50,
+      "off_upload_time": 50,
+      "sjtu_upload_time": 0,
+      "off_core_meta": 40,
+      "sjtu_core_meta": 40,
+      "missing_files_count": 0,
+      "extra_files_count": 0,
+      "sha_diff_count": 0,
+      "meta_diff_count": 0,
+      "reqpy_diff_count": 0,
+      "yanked_diff_count": 0,
+      "off_ms": 38.5,
+      "sjtu_ms": 1008.1,
+      "off_routes": {
+        "pytorch_r2": 50
+      },
+      "sjtu_routes": {
+        "sjtu_pytorch": 50
+      }
+    },
+    {
+      "pkg": "pytorch-triton-rocm",
+      "in_official": true,
+      "in_sjtu": true,
+      "off_status": 200,
+      "sjtu_status": 200,
+      "off_links": 78,
+      "sjtu_links": 78,
+      "off_unique": 78,
+      "sjtu_unique": 78,
+      "off_upload_time": 78,
+      "sjtu_upload_time": 0,
+      "off_core_meta": 40,
+      "sjtu_core_meta": 40,
+      "missing_files_count": 0,
+      "extra_files_count": 0,
+      "sha_diff_count": 0,
+      "meta_diff_count": 0,
+      "reqpy_diff_count": 0,
+      "yanked_diff_count": 0,
+      "off_ms": 95.8,
+      "sjtu_ms": 844.3,
+      "off_routes": {
+        "pytorch_r2": 78
+      },
+      "sjtu_routes": {
+        "sjtu_pytorch": 78
+      }
+    },
+    {
+      "pkg": "pytorch-triton-xpu",
+      "in_official": true,
+      "in_sjtu": true,
+      "off_status": 200,
+      "sjtu_status": 200,
+      "off_links": 58,
+      "sjtu_links": 58,
+      "off_unique": 58,
+      "sjtu_unique": 58,
+      "off_upload_time": 58,
+      "sjtu_upload_time": 0,
+      "off_core_meta": 58,
+      "sjtu_core_meta": 58,
+      "missing_files_count": 0,
+      "extra_files_count": 0,
+      "sha_diff_count": 0,
+      "meta_diff_count": 0,
+      "reqpy_diff_count": 0,
+      "yanked_diff_count": 0,
+      "off_ms": 48.0,
+      "sjtu_ms": 719.1,
+      "off_routes": {
+        "pytorch_r2": 58
+      },
+      "sjtu_routes": {
+        "sjtu_pytorch": 58
+      }
+    },
+    {
+      "pkg": "requests",
+      "in_official": true,
+      "in_sjtu": true,
+      "off_status": 200,
+      "sjtu_status": 200,
+      "off_links": 1,
+      "sjtu_links": 1,
+      "off_unique": 1,
+      "sjtu_unique": 1,
+      "off_upload_time": 1,
+      "sjtu_upload_time": 0,
+      "off_core_meta": 0,
+      "sjtu_core_meta": 0,
+      "missing_files_count": 0,
+      "extra_files_count": 0,
+      "sha_diff_count": 0,
+      "meta_diff_count": 0,
+      "reqpy_diff_count": 0,
+      "yanked_diff_count": 0,
+      "off_ms": 8.8,
+      "sjtu_ms": 730.3,
+      "off_routes": {
+        "pytorch_whl": 1
+      },
+      "sjtu_routes": {
+        "sjtu_pytorch": 1
+      }
+    },
+    {
+      "pkg": "setuptools",
+      "in_official": true,
+      "in_sjtu": true,
+      "off_status": 200,
+      "sjtu_status": 200,
+      "off_links": 4,
+      "sjtu_links": 4,
+      "off_unique": 4,
+      "sjtu_unique": 4,
+      "off_upload_time": 4,
+      "sjtu_upload_time": 0,
+      "off_core_meta": 2,
+      "sjtu_core_meta": 2,
+      "missing_files_count": 0,
+      "extra_files_count": 0,
+      "sha_diff_count": 0,
+      "meta_diff_count": 0,
+      "reqpy_diff_count": 0,
+      "yanked_diff_count": 0,
+      "off_ms": 12.1,
+      "sjtu_ms": 709.7,
+      "off_routes": {
+        "pytorch_whl": 4
+      },
+      "sjtu_routes": {
+        "sjtu_pytorch": 4
+      }
+    },
+    {
+      "pkg": "spmd-types",
+      "in_official": true,
+      "in_sjtu": true,
+      "off_status": 200,
+      "sjtu_status": 200,
+      "off_links": 21,
+      "sjtu_links": 21,
+      "off_unique": 21,
+      "sjtu_unique": 21,
+      "off_upload_time": 0,
+      "sjtu_upload_time": 0,
+      "off_core_meta": 11,
+      "sjtu_core_meta": 11,
+      "missing_files_count": 0,
+      "extra_files_count": 0,
+      "sha_diff_count": 0,
+      "meta_diff_count": 0,
+      "reqpy_diff_count": 0,
+      "yanked_diff_count": 0,
+      "off_ms": 69.4,
+      "sjtu_ms": 858.0,
+      "off_routes": {
+        "pypi_official": 21
+      },
+      "sjtu_routes": {
+        "sjtu_pypi": 21
+      }
+    },
+    {
+      "pkg": "sympy",
+      "in_official": true,
+      "in_sjtu": true,
+      "off_status": 200,
+      "sjtu_status": 200,
+      "off_links": 126,
+      "sjtu_links": 126,
+      "off_unique": 126,
+      "sjtu_unique": 126,
+      "off_upload_time": 0,
+      "sjtu_upload_time": 0,
+      "off_core_meta": 46,
+      "sjtu_core_meta": 46,
+      "missing_files_count": 0,
+      "extra_files_count": 0,
+      "sha_diff_count": 0,
+      "meta_diff_count": 0,
+      "reqpy_diff_count": 0,
+      "yanked_diff_count": 0,
+      "off_ms": 12.3,
+      "sjtu_ms": 699.0,
+      "off_routes": {
+        "pypi_official": 126
+      },
+      "sjtu_routes": {
+        "sjtu_pypi": 126
+      }
+    },
+    {
+      "pkg": "tbb",
+      "in_official": true,
+      "in_sjtu": true,
+      "off_status": 200,
+      "sjtu_status": 200,
+      "off_links": 94,
+      "sjtu_links": 94,
+      "off_unique": 94,
+      "sjtu_unique": 94,
+      "off_upload_time": 0,
+      "sjtu_upload_time": 0,
+      "off_core_meta": 94,
+      "sjtu_core_meta": 94,
+      "missing_files_count": 0,
+      "extra_files_count": 0,
+      "sha_diff_count": 0,
+      "meta_diff_count": 0,
+      "reqpy_diff_count": 0,
+      "yanked_diff_count": 0,
+      "off_ms": 82.1,
+      "sjtu_ms": 711.1,
+      "off_routes": {
+        "pypi_official": 94
+      },
+      "sjtu_routes": {
+        "sjtu_pypi": 94
+      }
+    },
+    {
+      "pkg": "tcmlib",
+      "in_official": true,
+      "in_sjtu": true,
+      "off_status": 200,
+      "sjtu_status": 200,
+      "off_links": 8,
+      "sjtu_links": 8,
+      "off_unique": 8,
+      "sjtu_unique": 8,
+      "off_upload_time": 0,
+      "sjtu_upload_time": 0,
+      "off_core_meta": 8,
+      "sjtu_core_meta": 8,
+      "missing_files_count": 0,
+      "extra_files_count": 0,
+      "sha_diff_count": 0,
+      "meta_diff_count": 0,
+      "reqpy_diff_count": 0,
+      "yanked_diff_count": 0,
+      "off_ms": 135.3,
+      "sjtu_ms": 711.7,
+      "off_routes": {
+        "pypi_official": 8
+      },
+      "sjtu_routes": {
+        "sjtu_pypi": 8
+      }
+    },
+    {
+      "pkg": "torch",
+      "in_official": true,
+      "in_sjtu": true,
+      "off_status": 200,
+      "sjtu_status": 200,
+      "off_links": 1291,
+      "sjtu_links": 1291,
+      "off_unique": 1287,
+      "sjtu_unique": 1287,
+      "off_upload_time": 1291,
+      "sjtu_upload_time": 0,
+      "off_core_meta": 514,
+      "sjtu_core_meta": 514,
+      "missing_files_count": 0,
+      "extra_files_count": 0,
+      "sha_diff_count": 0,
+      "meta_diff_count": 0,
+      "reqpy_diff_count": 0,
+      "yanked_diff_count": 0,
+      "off_ms": 27.2,
+      "sjtu_ms": 737.9,
+      "off_routes": {
+        "pytorch_r2": 1291
+      },
+      "sjtu_routes": {
+        "sjtu_pytorch": 1291
+      }
+    },
+    {
+      "pkg": "torch-cuda80",
+      "in_official": true,
+      "in_sjtu": true,
+      "off_status": 200,
+      "sjtu_status": 200,
+      "off_links": 4,
+      "sjtu_links": 4,
+      "off_unique": 4,
+      "sjtu_unique": 4,
+      "off_upload_time": 0,
+      "sjtu_upload_time": 0,
+      "off_core_meta": 0,
+      "sjtu_core_meta": 0,
+      "missing_files_count": 0,
+      "extra_files_count": 0,
+      "sha_diff_count": 0,
+      "meta_diff_count": 0,
+      "reqpy_diff_count": 0,
+      "yanked_diff_count": 0,
+      "off_ms": 41.1,
+      "sjtu_ms": 713.9,
+      "off_routes": {
+        "pytorch_whl": 4
+      },
+      "sjtu_routes": {
+        "sjtu_pytorch": 4
+      }
+    },
+    {
+      "pkg": "torch-model-archiver",
+      "in_official": true,
+      "in_sjtu": true,
+      "off_status": 200,
+      "sjtu_status": 200,
+      "off_links": 2,
+      "sjtu_links": 2,
+      "off_unique": 2,
+      "sjtu_unique": 2,
+      "off_upload_time": 0,
+      "sjtu_upload_time": 0,
+      "off_core_meta": 0,
+      "sjtu_core_meta": 0,
+      "missing_files_count": 0,
+      "extra_files_count": 0,
+      "sha_diff_count": 0,
+      "meta_diff_count": 0,
+      "reqpy_diff_count": 0,
+      "yanked_diff_count": 0,
+      "off_ms": 36.5,
+      "sjtu_ms": 722.3,
+      "off_routes": {
+        "pytorch_whl": 2
+      },
+      "sjtu_routes": {
+        "sjtu_pytorch": 2
+      }
+    },
+    {
+      "pkg": "torch-tb-profiler",
+      "in_official": true,
+      "in_sjtu": true,
+      "off_status": 200,
+      "sjtu_status": 200,
+      "off_links": 1,
+      "sjtu_links": 1,
+      "off_unique": 1,
+      "sjtu_unique": 1,
+      "off_upload_time": 0,
+      "sjtu_upload_time": 0,
+      "off_core_meta": 0,
+      "sjtu_core_meta": 0,
+      "missing_files_count": 0,
+      "extra_files_count": 0,
+      "sha_diff_count": 0,
+      "meta_diff_count": 0,
+      "reqpy_diff_count": 0,
+      "yanked_diff_count": 0,
+      "off_ms": 35.2,
+      "sjtu_ms": 861.4,
+      "off_routes": {
+        "pytorch_whl": 1
+      },
+      "sjtu_routes": {
+        "sjtu_pytorch": 1
+      }
+    },
+    {
+      "pkg": "torchao",
+      "in_official": true,
+      "in_sjtu": true,
+      "off_status": 200,
+      "sjtu_status": 200,
+      "off_links": 49,
+      "sjtu_links": 49,
+      "off_unique": 49,
+      "sjtu_unique": 49,
+      "off_upload_time": 49,
+      "sjtu_upload_time": 0,
+      "off_core_meta": 17,
+      "sjtu_core_meta": 17,
+      "missing_files_count": 0,
+      "extra_files_count": 0,
+      "sha_diff_count": 0,
+      "meta_diff_count": 0,
+      "reqpy_diff_count": 0,
+      "yanked_diff_count": 0,
+      "off_ms": 12.9,
+      "sjtu_ms": 984.0,
+      "off_routes": {
+        "pytorch_whl": 49
+      },
+      "sjtu_routes": {
+        "sjtu_pytorch": 49
+      }
+    },
+    {
+      "pkg": "torchaudio",
+      "in_official": true,
+      "in_sjtu": true,
+      "off_status": 200,
+      "sjtu_status": 200,
+      "off_links": 834,
+      "sjtu_links": 834,
+      "off_unique": 830,
+      "sjtu_unique": 830,
+      "off_upload_time": 834,
+      "sjtu_upload_time": 0,
+      "off_core_meta": 215,
+      "sjtu_core_meta": 215,
+      "missing_files_count": 0,
+      "extra_files_count": 0,
+      "sha_diff_count": 0,
+      "meta_diff_count": 0,
+      "reqpy_diff_count": 0,
+      "yanked_diff_count": 0,
+      "off_ms": 15.9,
+      "sjtu_ms": 888.0,
+      "off_routes": {
+        "pytorch_r2": 834
+      },
+      "sjtu_routes": {
+        "sjtu_pytorch": 834
+      }
+    },
+    {
+      "pkg": "torchcodec",
+      "in_official": true,
+      "in_sjtu": true,
+      "off_status": 200,
+      "sjtu_status": 200,
+      "off_links": 309,
+      "sjtu_links": 309,
+      "off_unique": 309,
+      "sjtu_unique": 309,
+      "off_upload_time": 309,
+      "sjtu_upload_time": 0,
+      "off_core_meta": 309,
+      "sjtu_core_meta": 309,
+      "missing_files_count": 0,
+      "extra_files_count": 0,
+      "sha_diff_count": 0,
+      "meta_diff_count": 0,
+      "reqpy_diff_count": 0,
+      "yanked_diff_count": 0,
+      "off_ms": 22.6,
+      "sjtu_ms": 721.8,
+      "off_routes": {
+        "pytorch_whl": 309
+      },
+      "sjtu_routes": {
+        "sjtu_pytorch": 309
+      }
+    },
+    {
+      "pkg": "torchcsprng",
+      "in_official": true,
+      "in_sjtu": true,
+      "off_status": 200,
+      "sjtu_status": 200,
+      "off_links": 69,
+      "sjtu_links": 69,
+      "off_unique": 69,
+      "sjtu_unique": 69,
+      "off_upload_time": 69,
+      "sjtu_upload_time": 0,
+      "off_core_meta": 0,
+      "sjtu_core_meta": 0,
+      "missing_files_count": 0,
+      "extra_files_count": 0,
+      "sha_diff_count": 0,
+      "meta_diff_count": 0,
+      "reqpy_diff_count": 0,
+      "yanked_diff_count": 0,
+      "off_ms": 39.2,
+      "sjtu_ms": 914.2,
+      "off_routes": {
+        "pytorch_whl": 69
+      },
+      "sjtu_routes": {
+        "sjtu_pytorch": 69
+      }
+    },
+    {
+      "pkg": "torchdata",
+      "in_official": true,
+      "in_sjtu": true,
+      "off_status": 200,
+      "sjtu_status": 200,
+      "off_links": 100,
+      "sjtu_links": 100,
+      "off_unique": 96,
+      "sjtu_unique": 96,
+      "off_upload_time": 100,
+      "sjtu_upload_time": 0,
+      "off_core_meta": 1,
+      "sjtu_core_meta": 1,
+      "missing_files_count": 0,
+      "extra_files_count": 0,
+      "sha_diff_count": 0,
+      "meta_diff_count": 0,
+      "reqpy_diff_count": 0,
+      "yanked_diff_count": 0,
+      "off_ms": 14.2,
+      "sjtu_ms": 748.7,
+      "off_routes": {
+        "pytorch_whl": 100
+      },
+      "sjtu_routes": {
+        "sjtu_pytorch": 100
+      }
+    },
+    {
+      "pkg": "torchdistx",
+      "in_official": true,
+      "in_sjtu": true,
+      "off_status": 200,
+      "sjtu_status": 200,
+      "off_links": 7,
+      "sjtu_links": 7,
+      "off_unique": 7,
+      "sjtu_unique": 7,
+      "off_upload_time": 7,
+      "sjtu_upload_time": 0,
+      "off_core_meta": 0,
+      "sjtu_core_meta": 0,
+      "missing_files_count": 0,
+      "extra_files_count": 0,
+      "sha_diff_count": 0,
+      "meta_diff_count": 0,
+      "reqpy_diff_count": 0,
+      "yanked_diff_count": 0,
+      "off_ms": 42.6,
+      "sjtu_ms": 695.2,
+      "off_routes": {
+        "pytorch_whl": 7
+      },
+      "sjtu_routes": {
+        "sjtu_pytorch": 7
+      }
+    },
+    {
+      "pkg": "torchmetrics",
+      "in_official": true,
+      "in_sjtu": true,
+      "off_status": 200,
+      "sjtu_status": 200,
+      "off_links": 1,
+      "sjtu_links": 1,
+      "off_unique": 1,
+      "sjtu_unique": 1,
+      "off_upload_time": 1,
+      "sjtu_upload_time": 0,
+      "off_core_meta": 0,
+      "sjtu_core_meta": 0,
+      "missing_files_count": 0,
+      "extra_files_count": 0,
+      "sha_diff_count": 0,
+      "meta_diff_count": 0,
+      "reqpy_diff_count": 0,
+      "yanked_diff_count": 0,
+      "off_ms": 10.6,
+      "sjtu_ms": 707.1,
+      "off_routes": {
+        "pytorch_whl": 1
+      },
+      "sjtu_routes": {
+        "sjtu_pytorch": 1
+      }
+    },
+    {
+      "pkg": "torchrec",
+      "in_official": true,
+      "in_sjtu": true,
+      "off_status": 200,
+      "sjtu_status": 200,
+      "off_links": 19,
+      "sjtu_links": 19,
+      "off_unique": 19,
+      "sjtu_unique": 19,
+      "off_upload_time": 19,
+      "sjtu_upload_time": 0,
+      "off_core_meta": 10,
+      "sjtu_core_meta": 10,
+      "missing_files_count": 0,
+      "extra_files_count": 0,
+      "sha_diff_count": 0,
+      "meta_diff_count": 0,
+      "reqpy_diff_count": 0,
+      "yanked_diff_count": 0,
+      "off_ms": 15.6,
+      "sjtu_ms": 730.3,
+      "off_routes": {
+        "pytorch_whl": 19
+      },
+      "sjtu_routes": {
+        "sjtu_pytorch": 19
+      }
+    },
+    {
+      "pkg": "torchrec-cpu",
+      "in_official": true,
+      "in_sjtu": true,
+      "off_status": 200,
+      "sjtu_status": 200,
+      "off_links": 6,
+      "sjtu_links": 6,
+      "off_unique": 6,
+      "sjtu_unique": 6,
+      "off_upload_time": 0,
+      "sjtu_upload_time": 0,
+      "off_core_meta": 0,
+      "sjtu_core_meta": 0,
+      "missing_files_count": 0,
+      "extra_files_count": 0,
+      "sha_diff_count": 0,
+      "meta_diff_count": 0,
+      "reqpy_diff_count": 0,
+      "yanked_diff_count": 0,
+      "off_ms": 33.8,
+      "sjtu_ms": 759.6,
+      "off_routes": {
+        "pytorch_whl": 6
+      },
+      "sjtu_routes": {
+        "sjtu_pytorch": 6
+      }
+    },
+    {
+      "pkg": "torchserve",
+      "in_official": true,
+      "in_sjtu": true,
+      "off_status": 200,
+      "sjtu_status": 200,
+      "off_links": 2,
+      "sjtu_links": 2,
+      "off_unique": 2,
+      "sjtu_unique": 2,
+      "off_upload_time": 0,
+      "sjtu_upload_time": 0,
+      "off_core_meta": 0,
+      "sjtu_core_meta": 0,
+      "missing_files_count": 0,
+      "extra_files_count": 0,
+      "sha_diff_count": 0,
+      "meta_diff_count": 0,
+      "reqpy_diff_count": 0,
+      "yanked_diff_count": 0,
+      "off_ms": 40.4,
+      "sjtu_ms": 1126.2,
+      "off_routes": {
+        "pytorch_whl": 2
+      },
+      "sjtu_routes": {
+        "sjtu_pytorch": 2
+      }
+    },
+    {
+      "pkg": "torchtext",
+      "in_official": true,
+      "in_sjtu": true,
+      "off_status": 200,
+      "sjtu_status": 200,
+      "off_links": 439,
+      "sjtu_links": 439,
+      "off_unique": 427,
+      "sjtu_unique": 427,
+      "off_upload_time": 439,
+      "sjtu_upload_time": 0,
+      "off_core_meta": 0,
+      "sjtu_core_meta": 0,
+      "missing_files_count": 0,
+      "extra_files_count": 0,
+      "sha_diff_count": 0,
+      "meta_diff_count": 0,
+      "reqpy_diff_count": 0,
+      "yanked_diff_count": 0,
+      "off_ms": 31.1,
+      "sjtu_ms": 807.7,
+      "off_routes": {
+        "pytorch_whl": 439
+      },
+      "sjtu_routes": {
+        "sjtu_pytorch": 439
+      }
+    },
+    {
+      "pkg": "torchtune",
+      "in_official": true,
+      "in_sjtu": true,
+      "off_status": 200,
+      "sjtu_status": 200,
+      "off_links": 9,
+      "sjtu_links": 9,
+      "off_unique": 9,
+      "sjtu_unique": 9,
+      "off_upload_time": 9,
+      "sjtu_upload_time": 0,
+      "off_core_meta": 3,
+      "sjtu_core_meta": 3,
+      "missing_files_count": 0,
+      "extra_files_count": 0,
+      "sha_diff_count": 0,
+      "meta_diff_count": 0,
+      "reqpy_diff_count": 0,
+      "yanked_diff_count": 0,
+      "off_ms": 39.9,
+      "sjtu_ms": 792.4,
+      "off_routes": {
+        "pytorch_whl": 9
+      },
+      "sjtu_routes": {
+        "sjtu_pytorch": 9
+      }
+    },
+    {
+      "pkg": "torchvision",
+      "in_official": true,
+      "in_sjtu": true,
+      "off_status": 200,
+      "sjtu_status": 200,
+      "off_links": 1049,
+      "sjtu_links": 1049,
+      "off_unique": 1045,
+      "sjtu_unique": 1045,
+      "off_upload_time": 1049,
+      "sjtu_upload_time": 0,
+      "off_core_meta": 384,
+      "sjtu_core_meta": 384,
+      "missing_files_count": 0,
+      "extra_files_count": 0,
+      "sha_diff_count": 0,
+      "meta_diff_count": 0,
+      "reqpy_diff_count": 0,
+      "yanked_diff_count": 0,
+      "off_ms": 40.4,
+      "sjtu_ms": 732.3,
+      "off_routes": {
+        "pytorch_r2": 1049
+      },
+      "sjtu_routes": {
+        "sjtu_pytorch": 1049
+      }
+    },
+    {
+      "pkg": "tqdm",
+      "in_official": true,
+      "in_sjtu": true,
+      "off_status": 200,
+      "sjtu_status": 200,
+      "off_links": 2,
+      "sjtu_links": 2,
+      "off_unique": 2,
+      "sjtu_unique": 2,
+      "off_upload_time": 2,
+      "sjtu_upload_time": 0,
+      "off_core_meta": 0,
+      "sjtu_core_meta": 0,
+      "missing_files_count": 0,
+      "extra_files_count": 0,
+      "sha_diff_count": 0,
+      "meta_diff_count": 0,
+      "reqpy_diff_count": 0,
+      "yanked_diff_count": 0,
+      "off_ms": 14.5,
+      "sjtu_ms": 998.0,
+      "off_routes": {
+        "pytorch_whl": 2
+      },
+      "sjtu_routes": {
+        "sjtu_pytorch": 2
+      }
+    },
+    {
+      "pkg": "triton",
+      "in_official": true,
+      "in_sjtu": true,
+      "off_status": 200,
+      "sjtu_status": 200,
+      "off_links": 188,
+      "sjtu_links": 188,
+      "off_unique": 188,
+      "sjtu_unique": 188,
+      "off_upload_time": 188,
+      "sjtu_upload_time": 0,
+      "off_core_meta": 144,
+      "sjtu_core_meta": 144,
+      "missing_files_count": 0,
+      "extra_files_count": 0,
+      "sha_diff_count": 0,
+      "meta_diff_count": 0,
+      "reqpy_diff_count": 0,
+      "yanked_diff_count": 0,
+      "off_ms": 15.0,
+      "sjtu_ms": 819.6,
+      "off_routes": {
+        "pytorch_r2": 188
+      },
+      "sjtu_routes": {
+        "sjtu_pytorch": 188
+      }
+    },
+    {
+      "pkg": "triton-rocm",
+      "in_official": true,
+      "in_sjtu": true,
+      "off_status": 200,
+      "sjtu_status": 200,
+      "off_links": 34,
+      "sjtu_links": 34,
+      "off_unique": 34,
+      "sjtu_unique": 34,
+      "off_upload_time": 34,
+      "sjtu_upload_time": 0,
+      "off_core_meta": 34,
+      "sjtu_core_meta": 34,
+      "missing_files_count": 0,
+      "extra_files_count": 0,
+      "sha_diff_count": 0,
+      "meta_diff_count": 0,
+      "reqpy_diff_count": 0,
+      "yanked_diff_count": 0,
+      "off_ms": 34.9,
+      "sjtu_ms": 692.9,
+      "off_routes": {
+        "pytorch_r2": 34
+      },
+      "sjtu_routes": {
+        "sjtu_pytorch": 34
+      }
+    },
+    {
+      "pkg": "triton-xpu",
+      "in_official": true,
+      "in_sjtu": true,
+      "off_status": 200,
+      "sjtu_status": 200,
+      "off_links": 94,
+      "sjtu_links": 94,
+      "off_unique": 94,
+      "sjtu_unique": 94,
+      "off_upload_time": 94,
+      "sjtu_upload_time": 0,
+      "off_core_meta": 94,
+      "sjtu_core_meta": 94,
+      "missing_files_count": 0,
+      "extra_files_count": 0,
+      "sha_diff_count": 0,
+      "meta_diff_count": 0,
+      "reqpy_diff_count": 0,
+      "yanked_diff_count": 0,
+      "off_ms": 35.1,
+      "sjtu_ms": 721.2,
+      "off_routes": {
+        "pytorch_r2": 94
+      },
+      "sjtu_routes": {
+        "sjtu_pytorch": 94
+      }
+    },
+    {
+      "pkg": "typing-extensions",
+      "in_official": true,
+      "in_sjtu": true,
+      "off_status": 200,
+      "sjtu_status": 200,
+      "off_links": 116,
+      "sjtu_links": 116,
+      "off_unique": 116,
+      "sjtu_unique": 116,
+      "off_upload_time": 0,
+      "sjtu_upload_time": 0,
+      "off_core_meta": 64,
+      "sjtu_core_meta": 64,
+      "missing_files_count": 0,
+      "extra_files_count": 0,
+      "sha_diff_count": 0,
+      "meta_diff_count": 0,
+      "reqpy_diff_count": 0,
+      "yanked_diff_count": 0,
+      "off_ms": 14.5,
+      "sjtu_ms": 743.4,
+      "off_routes": {
+        "pypi_official": 116
+      },
+      "sjtu_routes": {
+        "sjtu_pypi": 116
+      }
+    },
+    {
+      "pkg": "typing-inspect",
+      "in_official": true,
+      "in_sjtu": true,
+      "off_status": 200,
+      "sjtu_status": 200,
+      "off_links": 1,
+      "sjtu_links": 1,
+      "off_unique": 1,
+      "sjtu_unique": 1,
+      "off_upload_time": 1,
+      "sjtu_upload_time": 0,
+      "off_core_meta": 0,
+      "sjtu_core_meta": 0,
+      "missing_files_count": 0,
+      "extra_files_count": 0,
+      "sha_diff_count": 0,
+      "meta_diff_count": 0,
+      "reqpy_diff_count": 0,
+      "yanked_diff_count": 0,
+      "off_ms": 12.1,
+      "sjtu_ms": 712.0,
+      "off_routes": {
+        "pytorch_whl": 1
+      },
+      "sjtu_routes": {
+        "sjtu_pytorch": 1
+      }
+    },
+    {
+      "pkg": "umf",
+      "in_official": true,
+      "in_sjtu": true,
+      "off_status": 200,
+      "sjtu_status": 200,
+      "off_links": 12,
+      "sjtu_links": 12,
+      "off_unique": 12,
+      "sjtu_unique": 12,
+      "off_upload_time": 0,
+      "sjtu_upload_time": 0,
+      "off_core_meta": 12,
+      "sjtu_core_meta": 12,
+      "missing_files_count": 0,
+      "extra_files_count": 0,
+      "sha_diff_count": 0,
+      "meta_diff_count": 0,
+      "reqpy_diff_count": 0,
+      "yanked_diff_count": 0,
+      "off_ms": 48.4,
+      "sjtu_ms": 697.7,
+      "off_routes": {
+        "pypi_official": 12
+      },
+      "sjtu_routes": {
+        "sjtu_pypi": 12
+      }
+    },
+    {
+      "pkg": "urllib3",
+      "in_official": true,
+      "in_sjtu": true,
+      "off_status": 200,
+      "sjtu_status": 200,
+      "off_links": 1,
+      "sjtu_links": 1,
+      "off_unique": 1,
+      "sjtu_unique": 1,
+      "off_upload_time": 1,
+      "sjtu_upload_time": 0,
+      "off_core_meta": 0,
+      "sjtu_core_meta": 0,
+      "missing_files_count": 0,
+      "extra_files_count": 0,
+      "sha_diff_count": 0,
+      "meta_diff_count": 0,
+      "reqpy_diff_count": 0,
+      "yanked_diff_count": 0,
+      "off_ms": 9.3,
+      "sjtu_ms": 700.5,
+      "off_routes": {
+        "pytorch_whl": 1
+      },
+      "sjtu_routes": {
+        "sjtu_pytorch": 1
+      }
+    },
+    {
+      "pkg": "xformers",
+      "in_official": true,
+      "in_sjtu": true,
+      "off_status": 200,
+      "sjtu_status": 200,
+      "off_links": 12,
+      "sjtu_links": 12,
+      "off_unique": 12,
+      "sjtu_unique": 12,
+      "off_upload_time": 0,
+      "sjtu_upload_time": 0,
+      "off_core_meta": 0,
+      "sjtu_core_meta": 0,
+      "missing_files_count": 0,
+      "extra_files_count": 0,
+      "sha_diff_count": 0,
+      "meta_diff_count": 0,
+      "reqpy_diff_count": 0,
+      "yanked_diff_count": 0,
+      "off_ms": 44.3,
+      "sjtu_ms": 1107.7,
+      "off_routes": {
+        "pytorch_whl": 12
+      },
+      "sjtu_routes": {
+        "sjtu_pytorch": 12
+      }
+    },
+    {
+      "pkg": "zipp",
+      "in_official": true,
+      "in_sjtu": true,
+      "off_status": 200,
+      "sjtu_status": 200,
+      "off_links": 1,
+      "sjtu_links": 1,
+      "off_unique": 1,
+      "sjtu_unique": 1,
+      "off_upload_time": 1,
+      "sjtu_upload_time": 0,
+      "off_core_meta": 1,
+      "sjtu_core_meta": 1,
+      "missing_files_count": 0,
+      "extra_files_count": 0,
+      "sha_diff_count": 0,
+      "meta_diff_count": 0,
+      "reqpy_diff_count": 0,
+      "yanked_diff_count": 0,
+      "off_ms": 14.1,
+      "sjtu_ms": 720.5,
+      "off_routes": {
+        "pytorch_whl": 1
+      },
+      "sjtu_routes": {
+        "sjtu_pytorch": 1
+      }
+    }
+  ]
+}
