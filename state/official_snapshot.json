@@ -1,8 +1,8 @@
 {
   "source_url": "https://download.pytorch.org/whl/cpu/",
-  "updated_at": "2026-12-21T15:19:04Z",
-  "root_etag": "\"f972f25cf78b621698c9932ae692a676\"",
-  "root_last_modified": "Mon, 21 Dec 2026 14:16:28 GMT",
+  "updated_at": "2026-12-21T15:33:59Z",
+  "root_etag": "\"bdc780b1fe0e09344fe71f4d9632e68a\"",
+  "root_last_modified": "Mon, 21 Dec 2026 15:13:13 GMT",
   "package_count": 113,
   "packages": {
     "certifi": {
@@ -92,8 +92,8 @@
     },
     "colorama": {
       "package": "colorama",
-      "etag": "\"85d226109498706140e4e1f76cba1c1d\"",
-      "last_modified": "Mon, 21 Dec 2026 14:16:29 GMT",
+      "etag": "\"a0f80aaf64849ee3eb80d837f508ca24\"",
+      "last_modified": "Mon, 21 Dec 2026 15:13:14 GMT",
       "semantic_hash": "703193af886cb776897f066f1cc6fee30f3178663a4835251faec2fa0c9976c8",
       "total_links": 1,
       "unique_files": 1,
@@ -10291,8 +10291,8 @@
     },
     "idna": {
       "package": "idna",
-      "etag": "\"d760c42edfad5ffc8b0d328937b22344\"",
-      "last_modified": "Mon, 21 Dec 2026 14:16:29 GMT",
+      "etag": "\"d5d770701138d52f97325bb38a8a0840\"",
+      "last_modified": "Mon, 21 Dec 2026 15:13:14 GMT",
       "semantic_hash": "ee8396212388b21c7dc5cf644a046461c35e055d14d6a18c45007eb1f50bc46e",
       "total_links": 1,
       "unique_files": 1,
@@ -10344,8 +10344,8 @@
     },
     "importlib-metadata": {
       "package": "importlib-metadata",
-      "etag": "\"80bedf7e1575483b1e485e8a753813be\"",
-      "last_modified": "Mon, 21 Dec 2026 14:16:29 GMT",
+      "etag": "\"56efb96f81fb4a9579aec1ce8a968826\"",
+      "last_modified": "Mon, 21 Dec 2026 15:13:14 GMT",
       "semantic_hash": "fa19329bbbb36f26bf2612fc720cabf68c108bcf1faa00d6f340a0ae62a9c88e",
       "total_links": 1,
       "unique_files": 1,
@@ -10600,8 +10600,8 @@
     },
     "iopath": {
       "package": "iopath",
-      "etag": "\"139bea536ff86e74103ccbbee5deb846\"",
-      "last_modified": "Mon, 21 Dec 2026 14:16:29 GMT",
+      "etag": "\"1e823c7ff57f656887b9612706e52c9e\"",
+      "last_modified": "Mon, 21 Dec 2026 15:13:14 GMT",
       "semantic_hash": "8d71e2e6dbf714c30fa8d398b966e5b63e923e4389bf9c572daa0b9c9fdf76aa",
       "total_links": 1,
       "unique_files": 1,
@@ -10717,8 +10717,8 @@
     },
     "markupsafe": {
       "package": "markupsafe",
-      "etag": "\"1df023020920d598d85d225021b33e6a\"",
-      "last_modified": "Mon, 21 Dec 2026 14:16:29 GMT",
+      "etag": "\"369092e6c39798d9a022d139fa9a9888\"",
+      "last_modified": "Mon, 21 Dec 2026 15:13:14 GMT",
       "semantic_hash": "6e168c6e9412a1d5eb3f1677b8899d1d3ed6a494fa53d500f928f669d0797730",
       "total_links": 141,
       "unique_files": 141,
@@ -14388,8 +14388,8 @@
     },
     "mypy-extensions": {
       "package": "mypy-extensions",
-      "etag": "\"6907da6c35d987d8703aa22a070ccbb0\"",
-      "last_modified": "Mon, 21 Dec 2026 14:16:29 GMT",
+      "etag": "\"e0f8a9e26391cbe794326f72af16978b\"",
+      "last_modified": "Mon, 21 Dec 2026 15:13:14 GMT",
       "semantic_hash": "cf0fb4621fd9d5ab16d7ab79bd7d5f6cf962a6a6cef689ce142ca7100608df10",
       "total_links": 1,
       "unique_files": 1,
@@ -85625,8 +85625,8 @@
     },
     "packaging": {
       "package": "packaging",
-      "etag": "\"c3ec741d419d85022290b916c5dbe3a6\"",
-      "last_modified": "Mon, 21 Dec 2026 14:16:30 GMT",
+      "etag": "\"ef5028f0067f6c554033eb489790020b\"",
+      "last_modified": "Mon, 21 Dec 2026 15:13:15 GMT",
       "semantic_hash": "ff95e4522cbf34d7d370ccb1e68912668e58335de1358c1bcc7991cbe130a8c9",
       "total_links": 2,
       "unique_files": 2,
@@ -128939,8 +128939,8 @@
     },
     "pyre-extensions": {
       "package": "pyre-extensions",
-      "etag": "\"2b9e10f2fab25fc2c51aad7d819599eb\"",
-      "last_modified": "Mon, 21 Dec 2026 14:16:30 GMT",
+      "etag": "\"869c535ec1212e2d910e44ec4e61c8d1\"",
+      "last_modified": "Mon, 21 Dec 2026 15:13:15 GMT",
       "semantic_hash": "ea03e1dc3fd1aa13278aa72163dc114864896f95a233eee609724bf6fef3ca5d",
       "total_links": 1,
       "unique_files": 1,
@@ -131036,8 +131036,8 @@
     },
     "requests": {
       "package": "requests",
-      "etag": "\"bba569aebaecfde7705df79523f67b79\"",
-      "last_modified": "Mon, 21 Dec 2026 14:16:31 GMT",
+      "etag": "\"70b4bd079b6dbdf8d7f88be90c8e0eba\"",
+      "last_modified": "Mon, 21 Dec 2026 15:13:15 GMT",
       "semantic_hash": "45f175f47132e0eae8bab652b96494222e9d27f4b535f7b89645bd8ce59b5273",
       "total_links": 1,
       "unique_files": 1,
@@ -185003,8 +185003,8 @@
     },
     "zipp": {
       "package": "zipp",
-      "etag": "\"2b534d589867c9aed89b7ec584b2907a\"",
-      "last_modified": "Mon, 21 Dec 2026 14:16:31 GMT",
+      "etag": "\"f6dd1505a6fa8eb0ec575d78be5c6ce1\"",
+      "last_modified": "Mon, 21 Dec 2026 15:13:15 GMT",
       "semantic_hash": "b12263264009925f8511f6a4f45fce633e14794aa430397106580bef99951062",
       "total_links": 1,
       "unique_files": 1,
