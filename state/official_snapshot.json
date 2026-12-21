@@ -1,6 +1,6 @@
 {
   "source_url": "https://download.pytorch.org/whl/cpu/",
-  "updated_at": "2026-12-21T01:04:00Z",
+  "updated_at": "2026-12-21T01:19:00Z",
   "root_etag": "\"2d46a048d40f49daee948c55541bdb22\"",
   "root_last_modified": "Mon, 21 Dec 2026 00:19:59 GMT",
   "package_count": 113,
@@ -10291,8 +10291,8 @@
     },
     "idna": {
       "package": "idna",
-      "etag": "\"1de8b459f99e0d3245f55d0bec5600d4\"",
-      "last_modified": "Mon, 21 Dec 2026 00:20:00 GMT",
+      "etag": "\"ca19f414dc7d3c2cf6d5e546e41aa074\"",
+      "last_modified": "Mon, 21 Dec 2026 01:17:19 GMT",
       "semantic_hash": "ee8396212388b21c7dc5cf644a046461c35e055d14d6a18c45007eb1f50bc46e",
       "total_links": 1,
       "unique_files": 1,
@@ -10621,8 +10621,8 @@
     },
     "jinja2": {
       "package": "jinja2",
-      "etag": "\"fe9af65cdb649d2bb028b92b809a97df\"",
-      "last_modified": "Mon, 21 Dec 2026 00:20:01 GMT",
+      "etag": "\"1b42ab9207c904b2c20ff4b998118e51\"",
+      "last_modified": "Mon, 21 Dec 2026 01:17:19 GMT",
       "semantic_hash": "bccc029a039d08df91ec782f324ae7bc6221708be1d8788e0a267fe3006cdd8b",
       "total_links": 4,
       "unique_files": 4,
@@ -85625,8 +85625,8 @@
     },
     "packaging": {
       "package": "packaging",
-      "etag": "\"57f0b04935df9cf70e3b6fe68feb50fa\"",
-      "last_modified": "Mon, 21 Dec 2026 00:20:02 GMT",
+      "etag": "\"3d2fbe7d57c9bbb0e2269e58d1eb3784\"",
+      "last_modified": "Mon, 21 Dec 2026 01:17:19 GMT",
       "semantic_hash": "ff95e4522cbf34d7d370ccb1e68912668e58335de1358c1bcc7991cbe130a8c9",
       "total_links": 2,
       "unique_files": 2,
@@ -157853,8 +157853,8 @@
     },
     "torchcodec": {
       "package": "torchcodec",
-      "etag": "\"cecddaff6872a23a952db53fdd463337\"",
-      "last_modified": "Mon, 21 Dec 2026 00:20:02 GMT",
+      "etag": "\"4900513ef134ad667b6b5b549039eecc\"",
+      "last_modified": "Mon, 21 Dec 2026 01:17:20 GMT",
       "semantic_hash": "53e791106a7a3d66a6ca7b32b1cfde6b80d306a449b54c605d2df23d7b071dc6",
       "total_links": 309,
       "unique_files": 309,
@@ -168348,8 +168348,8 @@
     },
     "torchvision": {
       "package": "torchvision",
-      "etag": "\"ea5f216ef19923926aba4196630d39fd\"",
-      "last_modified": "Mon, 21 Dec 2026 00:20:03 GMT",
+      "etag": "\"ad2f0a7aa42b2e63031aec2ecdcdc8bd\"",
+      "last_modified": "Mon, 21 Dec 2026 01:17:20 GMT",
       "semantic_hash": "3750f14878d84b128a03f9ac786f75a4c076b224f28904d162820fc4a3171b5b",
       "total_links": 1049,
       "unique_files": 1045,
