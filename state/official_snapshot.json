@@ -1,6 +1,6 @@
 {
   "source_url": "https://download.pytorch.org/whl/cpu/",
-  "updated_at": "2026-12-22T12:04:07Z",
+  "updated_at": "2026-12-22T12:18:30Z",
   "root_etag": "\"12a2a1b4e688a227354579df917c6649\"",
   "root_last_modified": "Tue, 22 Dec 2026 11:14:43 GMT",
   "package_count": 113,
@@ -10621,8 +10621,8 @@
     },
     "jinja2": {
       "package": "jinja2",
-      "etag": "\"77f6fd57fcb072331c86cd23eccaa5fe\"",
-      "last_modified": "Tue, 22 Dec 2026 11:14:44 GMT",
+      "etag": "\"34943e48991f52d3a7ecd8551edaef8f\"",
+      "last_modified": "Tue, 22 Dec 2026 12:18:00 GMT",
       "semantic_hash": "bccc029a039d08df91ec782f324ae7bc6221708be1d8788e0a267fe3006cdd8b",
       "total_links": 4,
       "unique_files": 4,
@@ -131057,8 +131057,8 @@
     },
     "setuptools": {
       "package": "setuptools",
-      "etag": "\"ca71a7f7e43ee0ee9e3c9878305d0646\"",
-      "last_modified": "Tue, 22 Dec 2026 11:14:48 GMT",
+      "etag": "\"37e1ae870c0f67d2556885e553114928\"",
+      "last_modified": "Tue, 22 Dec 2026 12:18:02 GMT",
       "semantic_hash": "aa5d9e600a2792077c06780449d5a6dadee24efbfe81b78eac0733f4ba5fb05d",
       "total_links": 4,
       "unique_files": 4,
