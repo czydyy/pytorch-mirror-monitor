@@ -1,6 +1,6 @@
 {
   "source_url": "https://download.pytorch.org/whl/cpu/",
-  "updated_at": "2026-12-23T21:26:09Z",
+  "updated_at": "2026-12-23T21:40:31Z",
   "root_etag": "\"1094d7eb8b8ddfb3ad7e470c708769b1\"",
   "root_last_modified": "Wed, 23 Dec 2026 21:16:20 GMT",
   "package_count": 113,
@@ -28,8 +28,8 @@
     },
     "charset-normalizer": {
       "package": "charset-normalizer",
-      "etag": "\"dfff21a185c07f33694792c6c4fa8738\"",
-      "last_modified": "Wed, 23 Dec 2026 20:17:02 GMT",
+      "etag": "\"1ed9f49b4a659bda6a329adfc40b1250\"",
+      "last_modified": "Wed, 23 Dec 2026 21:16:21 GMT",
       "semantic_hash": "dacaa7c4a2497c64512ab9f30c38a16e737be2a7abd91a00935bc26e7c7fa780",
       "total_links": 1,
       "unique_files": 1,
@@ -148164,8 +148164,8 @@
     },
     "torchao": {
       "package": "torchao",
-      "etag": "\"e12b07933921c03b455e4750556f518f\"",
-      "last_modified": "Wed, 23 Dec 2026 20:17:04 GMT",
+      "etag": "\"b0586182799820f4d460e9efb3cd2aa0\"",
+      "last_modified": "Wed, 23 Dec 2026 21:16:23 GMT",
       "semantic_hash": "a0649b28350d0faf70fe8a3f7e97de9800659d3c31d04b95316b92c99ee3c421",
       "total_links": 49,
       "unique_files": 49,
