@@ -1,12 +1,54 @@
 # 官方源变更与交大同步完整台账（按同步批次 & 包归类）
 
-- **更新时间（UTC+8）**：`2026-12-24 17:00:08`
-- **累计已闭环同步批次**：`2` 批 ｜ **累计事件**：`1954` 条 ｜ **正在追踪**：`0` 条
+- **更新时间（UTC+8）**：`2026-12-25 02:34:54`
+- **累计已闭环同步批次**：`3` 批 ｜ **累计事件**：`1974` 条 ｜ **正在追踪**：`0` 条
 - **返回总览**：[reports/summary.md](summary.md)
 
 ---
 
-## 批次 #1：交大同步于 `2026-12-17 04:03:08`（共 `38` 个包 / `1918` 条变更）
+## 批次 #1：交大同步于 `2026-12-25 02:32:51`（共 `1` 个包 / `20` 条变更）
+
+- **变更概况**：新增文件 `20` ｜ 覆写 SHA256 `0` ｜ 删除文件 `0` ｜ 仅属性/元数据更新 `0`
+- **时间线**：官方最早 `T0 = 2026-12-25 00:59:04` → 本程序检出 `T1 = 2026-12-25 01:28:43` → 交大索引生效 `T2 = 2026-12-25 02:32:51` → 全部落盘 `T3 = 2026-12-25 02:34:08`
+- **同步延迟与风险**：索引同步延迟 `1h 33m ~ 1h 33m` ｜ S3 落盘延迟 `1m 4s ~ 1m 17s` ｜ 404 断链次数 `0`
+
+| 包名 | 变更摘要（含版本号） | 官方 T0 (UTC+8) | 检出 T1 (UTC+8) | 索引延迟 (T2-T0) | 首次可用 | S3 落盘 (T3-T2) | 落盘去向 | 404 |
+| :--- | :--- | :--- | :--- | ---: | ---: | ---: | :--- | ---: |
+| `executorch` | 新增 `20` (`1.7.0`, `1.7.0+cpu`) | 2026-12-25 00:59:04 | 2026-12-25 01:28:43 | 1h 33m ~ 1h 33m | 2s ~ 33s | 1m 4s ~ 1m 17s | S3落盘(20) | 0 |
+
+<details>
+<summary>展开本批次 1 个实质发版/删改包的具体文件名明细</summary>
+
+#### `executorch`（20 条实质文件变更）
+
+| 类型 | 文件名 | 官方 T0 | 交大索引 T2 | 首次可用 | S3 落盘 | 状态 / 去向 |
+| :--- | :--- | :--- | :--- | ---: | ---: | :--- |
+| `file_added` | `executorch-1.7.0+cpu-cp311-cp311-manylinux_2_28_aarch64.whl` | 2026-12-25 00:59:22 | 2026-12-25 02:32:51 | 2s | 1m 4s | `cached_sjtu_s3 / meta:fallback_upstream` |
+| `file_added` | `executorch-1.7.0+cpu-cp311-cp311-manylinux_2_28_x86_64.whl` | 2026-12-25 00:59:23 | 2026-12-25 02:32:51 | 5s | 1m 6s | `cached_sjtu_s3 / meta:fallback_upstream` |
+| `file_added` | `executorch-1.7.0+cpu-cp311-cp311-win_amd64.whl` | 2026-12-25 00:59:24 | 2026-12-25 02:32:51 | 7s | 1m 7s | `cached_sjtu_s3 / meta:fallback_upstream` |
+| `file_added` | `executorch-1.7.0+cpu-cp312-cp312-manylinux_2_28_aarch64.whl` | 2026-12-25 00:59:24 | 2026-12-25 02:32:51 | 9s | 1m 8s | `cached_sjtu_s3 / meta:fallback_upstream` |
+| `file_added` | `executorch-1.7.0+cpu-cp312-cp312-manylinux_2_28_x86_64.whl` | 2026-12-25 00:59:25 | 2026-12-25 02:32:51 | 10s | 1m 8s | `cached_sjtu_s3 / meta:fallback_upstream` |
+| `file_added` | `executorch-1.7.0+cpu-cp312-cp312-win_amd64.whl` | 2026-12-25 00:59:26 | 2026-12-25 02:32:51 | 12s | 1m 9s | `cached_sjtu_s3 / meta:fallback_upstream` |
+| `file_added` | `executorch-1.7.0+cpu-cp313-cp313-manylinux_2_28_aarch64.whl` | 2026-12-25 00:59:26 | 2026-12-25 02:32:51 | 14s | 1m 9s | `cached_sjtu_s3 / meta:fallback_upstream` |
+| `file_added` | `executorch-1.7.0+cpu-cp313-cp313-manylinux_2_28_x86_64.whl` | 2026-12-25 00:59:27 | 2026-12-25 02:32:51 | 15s | 1m 10s | `cached_sjtu_s3 / meta:fallback_upstream` |
+| `file_added` | `executorch-1.7.0+cpu-cp313-cp313-win_amd64.whl` | 2026-12-25 00:59:28 | 2026-12-25 02:32:51 | 17s | 1m 10s | `cached_sjtu_s3 / meta:fallback_upstream` |
+| `file_added` | `executorch-1.7.0+cpu-cp314-cp314-manylinux_2_28_aarch64.whl` | 2026-12-25 00:59:28 | 2026-12-25 02:32:51 | 19s | 1m 11s | `cached_sjtu_s3 / meta:fallback_upstream` |
+| `file_added` | `executorch-1.7.0+cpu-cp314-cp314-manylinux_2_28_x86_64.whl` | 2026-12-25 00:59:29 | 2026-12-25 02:32:51 | 20s | 1m 12s | `cached_sjtu_s3 / meta:fallback_upstream` |
+| `file_added` | `executorch-1.7.0+cpu-cp314-cp314-win_amd64.whl` | 2026-12-25 00:59:30 | 2026-12-25 02:32:51 | 21s | 1m 12s | `cached_sjtu_s3 / meta:fallback_upstream` |
+| `file_added` | `executorch-1.7.0+cpu-cp315-cp315-manylinux_2_28_aarch64.whl` | 2026-12-25 00:59:31 | 2026-12-25 02:32:51 | 23s | 1m 13s | `cached_sjtu_s3 / meta:fallback_upstream` |
+| `file_added` | `executorch-1.7.0+cpu-cp315-cp315-manylinux_2_28_x86_64.whl` | 2026-12-25 00:59:31 | 2026-12-25 02:32:51 | 24s | 1m 13s | `cached_sjtu_s3 / meta:fallback_upstream` |
+| `file_added` | `executorch-1.7.0+cpu-cp315-cp315-win_amd64.whl` | 2026-12-25 00:59:32 | 2026-12-25 02:32:51 | 25s | 1m 14s | `cached_sjtu_s3 / meta:fallback_upstream` |
+| `file_added` | `executorch-1.7.0-cp311-cp311-macosx_14_0_arm64.whl` | 2026-12-25 00:59:04 | 2026-12-25 02:32:51 | 27s | 1m 15s | `cached_sjtu_s3 / meta:fallback_upstream` |
+| `file_added` | `executorch-1.7.0-cp312-cp312-macosx_14_0_arm64.whl` | 2026-12-25 00:59:04 | 2026-12-25 02:32:51 | 28s | 1m 15s | `cached_sjtu_s3 / meta:fallback_upstream` |
+| `file_added` | `executorch-1.7.0-cp313-cp313-macosx_14_0_arm64.whl` | 2026-12-25 00:59:05 | 2026-12-25 02:32:51 | 30s | 1m 16s | `cached_sjtu_s3 / meta:fallback_upstream` |
+| `file_added` | `executorch-1.7.0-cp314-cp314-macosx_14_0_arm64.whl` | 2026-12-25 00:59:06 | 2026-12-25 02:32:51 | 32s | 1m 17s | `cached_sjtu_s3 / meta:fallback_upstream` |
+| `file_added` | `executorch-1.7.0-cp315-cp315-macosx_14_0_arm64.whl` | 2026-12-25 00:59:07 | 2026-12-25 02:32:51 | 33s | 1m 17s | `cached_sjtu_s3 / meta:fallback_upstream` |
+
+</details>
+
+---
+
+## 批次 #2：交大同步于 `2026-12-17 04:03:08`（共 `38` 个包 / `1918` 条变更）
 
 - **变更概况**：新增文件 `370` ｜ 覆写 SHA256 `8` ｜ 删除文件 `30` ｜ 仅属性/元数据更新 `1510`
 - **时间线**：官方最早 `T0 = 2026-12-16 23:55:13` → 本程序检出 `T1 = 2026-12-16 23:56:53` → 交大索引生效 `T2 = 2026-12-17 04:03:08` → 全部落盘 `T3 = 2026-12-17 04:07:54`
@@ -467,7 +509,7 @@
 
 ---
 
-## 批次 #2：交大同步于 `2026-12-17 00:04:41`（共 `1` 个包 / `36` 条变更）
+## 批次 #3：交大同步于 `2026-12-17 00:04:41`（共 `1` 个包 / `36` 条变更）
 
 - **变更概况**：新增文件 `36` ｜ 覆写 SHA256 `0` ｜ 删除文件 `0` ｜ 仅属性/元数据更新 `0`
 - **时间线**：官方最早 `T0 = 2026-12-16 22:39:07` → 本程序检出 `T1 = 2026-12-16 23:20:58` → 交大索引生效 `T2 = 2026-12-17 00:04:41` → 全部落盘 `T3 = 2026-12-17 00:32:50`
