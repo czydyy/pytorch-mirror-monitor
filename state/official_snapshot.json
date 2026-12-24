@@ -1,6 +1,6 @@
 {
   "source_url": "https://download.pytorch.org/whl/cpu/",
-  "updated_at": "2026-12-24T23:00:15Z",
+  "updated_at": "2026-12-24T23:14:43Z",
   "root_etag": "\"d0d684b7b38b6875b167cc34cb5f4c2c\"",
   "root_last_modified": "Thu, 24 Dec 2026 22:12:34 GMT",
   "package_count": 113,
@@ -49,8 +49,8 @@
     },
     "cmake": {
       "package": "cmake",
-      "etag": "\"e3bbc3266a1930b0f6ad7f36ca69d432\"",
-      "last_modified": "Thu, 24 Dec 2026 22:12:35 GMT",
+      "etag": "\"9341e78b16313a42695f46c50d32ad3c\"",
+      "last_modified": "Thu, 24 Dec 2026 23:14:31 GMT",
       "semantic_hash": "491eac6b594de9034359ebe06fe506ee5d6b13a8683f9e62b53947ee254341cc",
       "total_links": 3,
       "unique_files": 3,
@@ -92,8 +92,8 @@
     },
     "colorama": {
       "package": "colorama",
-      "etag": "\"e0bcf1bffdcd52185225378b5ea862bc\"",
-      "last_modified": "Thu, 24 Dec 2026 22:12:35 GMT",
+      "etag": "\"024a6e0b45789d670d867b75d0aea833\"",
+      "last_modified": "Thu, 24 Dec 2026 23:14:31 GMT",
       "semantic_hash": "703193af886cb776897f066f1cc6fee30f3178663a4835251faec2fa0c9976c8",
       "total_links": 1,
       "unique_files": 1,
