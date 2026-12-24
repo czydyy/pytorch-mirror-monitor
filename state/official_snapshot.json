@@ -1,6 +1,6 @@
 {
   "source_url": "https://download.pytorch.org/whl/cpu/",
-  "updated_at": "2026-12-24T02:04:11Z",
+  "updated_at": "2026-12-24T02:19:08Z",
   "root_etag": "\"f4a688ed7332424093a962208ee133e7\"",
   "root_last_modified": "Thu, 24 Dec 2026 01:13:31 GMT",
   "package_count": 113,
@@ -516,8 +516,8 @@
     },
     "executorch": {
       "package": "executorch",
-      "etag": "\"63d5b52c81c9c1551d3300a5e909e69e\"",
-      "last_modified": "Thu, 24 Dec 2026 01:13:32 GMT",
+      "etag": "\"a78d3f6ed16f1c7d0387accb8f025106\"",
+      "last_modified": "Thu, 24 Dec 2026 02:19:08 GMT",
       "semantic_hash": "9043fe738d968f0d7e5fc0a3aa31bf12e03cfdc63774a267e4744a6e1a8a99c2",
       "total_links": 210,
       "unique_files": 210,
@@ -2836,8 +2836,8 @@
     },
     "fbgemm-gpu": {
       "package": "fbgemm-gpu",
-      "etag": "\"b23230174d4c3fbdcad0547ef834e59c\"",
-      "last_modified": "Thu, 24 Dec 2026 01:13:32 GMT",
+      "etag": "\"5cab4bf2ee14732abfc52504a97c823c\"",
+      "last_modified": "Thu, 24 Dec 2026 02:19:08 GMT",
       "semantic_hash": "5739191c5795ae0e54e9ad3942e46ac6869c89725d4159eba343c35c37d11956",
       "total_links": 204,
       "unique_files": 199,
