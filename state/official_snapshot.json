@@ -1,6 +1,6 @@
 {
   "source_url": "https://download.pytorch.org/whl/cpu/",
-  "updated_at": "2026-12-24T19:24:03Z",
+  "updated_at": "2026-12-24T19:38:26Z",
   "root_etag": "\"64e980437ec865f61a53a4a644cbdee3\"",
   "root_last_modified": "Thu, 24 Dec 2026 19:14:44 GMT",
   "package_count": 113,
@@ -49,8 +49,8 @@
     },
     "cmake": {
       "package": "cmake",
-      "etag": "\"639f59874ababba789ab764c7aa55445\"",
-      "last_modified": "Thu, 24 Dec 2026 18:16:57 GMT",
+      "etag": "\"ec45740fda72cbaf2577518988d99ae0\"",
+      "last_modified": "Thu, 24 Dec 2026 19:14:45 GMT",
       "semantic_hash": "491eac6b594de9034359ebe06fe506ee5d6b13a8683f9e62b53947ee254341cc",
       "total_links": 3,
       "unique_files": 3,
@@ -92,8 +92,8 @@
     },
     "colorama": {
       "package": "colorama",
-      "etag": "\"36c79b65e217e9cf8e73ef6cc80735e1\"",
-      "last_modified": "Thu, 24 Dec 2026 18:16:57 GMT",
+      "etag": "\"62da5af666b1cc972cd328d729ecedca\"",
+      "last_modified": "Thu, 24 Dec 2026 19:14:45 GMT",
       "semantic_hash": "703193af886cb776897f066f1cc6fee30f3178663a4835251faec2fa0c9976c8",
       "total_links": 1,
       "unique_files": 1,
@@ -10564,8 +10564,8 @@
     },
     "importlib-metadata": {
       "package": "importlib-metadata",
-      "etag": "\"961acaa90b9259187402ebaec5ec5b19\"",
-      "last_modified": "Thu, 24 Dec 2026 18:16:57 GMT",
+      "etag": "\"ccf7450573eed28a1ea3dcd9d4799e02\"",
+      "last_modified": "Thu, 24 Dec 2026 19:14:45 GMT",
       "semantic_hash": "fa19329bbbb36f26bf2612fc720cabf68c108bcf1faa00d6f340a0ae62a9c88e",
       "total_links": 1,
       "unique_files": 1,
@@ -134110,8 +134110,8 @@
     },
     "torch": {
       "package": "torch",
-      "etag": "\"54dbe2291a600f40090d8e8c69299ff0\"",
-      "last_modified": "Thu, 24 Dec 2026 18:16:59 GMT",
+      "etag": "\"ddea380cec2b11539e132a06faa65825\"",
+      "last_modified": "Thu, 24 Dec 2026 19:14:46 GMT",
       "semantic_hash": "125b45672f3cc0e89b3b6910e42db85dbd9dffe0a59c069a4b9cf5001b45a341",
       "total_links": 1291,
       "unique_files": 1287,
