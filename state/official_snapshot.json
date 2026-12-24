@@ -1,8 +1,8 @@
 {
   "source_url": "https://download.pytorch.org/whl/cpu/",
-  "updated_at": "2026-12-24T04:59:15Z",
-  "root_etag": "\"5bdb3adb89a84b621d46157b5ca88411\"",
-  "root_last_modified": "Thu, 24 Dec 2026 04:16:25 GMT",
+  "updated_at": "2026-12-24T05:13:41Z",
+  "root_etag": "\"4d3a5593a10fc0e72d317b6e8d51eee9\"",
+  "root_last_modified": "Thu, 24 Dec 2026 05:13:01 GMT",
   "package_count": 113,
   "packages": {
     "certifi": {
@@ -10291,8 +10291,8 @@
     },
     "idna": {
       "package": "idna",
-      "etag": "\"f24304d54a4cb86bda1f16be19a43252\"",
-      "last_modified": "Thu, 24 Dec 2026 04:16:26 GMT",
+      "etag": "\"8fcf17f2fc0f8f8aeef43254a56a5f92\"",
+      "last_modified": "Thu, 24 Dec 2026 05:13:01 GMT",
       "semantic_hash": "ee8396212388b21c7dc5cf644a046461c35e055d14d6a18c45007eb1f50bc46e",
       "total_links": 1,
       "unique_files": 1,
