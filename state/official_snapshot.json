@@ -1,6 +1,6 @@
 {
   "source_url": "https://download.pytorch.org/whl/cpu/",
-  "updated_at": "2026-12-24T21:04:32Z",
+  "updated_at": "2026-12-24T21:19:03Z",
   "root_etag": "\"b2ffe51f29b4b45fa99343ae3000463c\"",
   "root_last_modified": "Thu, 24 Dec 2026 20:17:22 GMT",
   "package_count": 113,
@@ -28,8 +28,8 @@
     },
     "charset-normalizer": {
       "package": "charset-normalizer",
-      "etag": "\"f7a2324d9de8d460d90bccc901129ffb\"",
-      "last_modified": "Thu, 24 Dec 2026 20:17:23 GMT",
+      "etag": "\"52bcb8d66ab4b852015e5791f7b595ec\"",
+      "last_modified": "Thu, 24 Dec 2026 21:16:49 GMT",
       "semantic_hash": "dacaa7c4a2497c64512ab9f30c38a16e737be2a7abd91a00935bc26e7c7fa780",
       "total_links": 1,
       "unique_files": 1,
@@ -10937,8 +10937,8 @@
     },
     "markupsafe": {
       "package": "markupsafe",
-      "etag": "\"914cc84a33587c33b6a80eb004e8b0c9\"",
-      "last_modified": "Thu, 24 Dec 2026 20:17:24 GMT",
+      "etag": "\"024aa723ef7100d00c921eae042f20da\"",
+      "last_modified": "Thu, 24 Dec 2026 21:16:50 GMT",
       "semantic_hash": "6e168c6e9412a1d5eb3f1677b8899d1d3ed6a494fa53d500f928f669d0797730",
       "total_links": 141,
       "unique_files": 141,
@@ -14608,8 +14608,8 @@
     },
     "mypy-extensions": {
       "package": "mypy-extensions",
-      "etag": "\"60b1c2a0057fa1aa06eab9cbce6f44e1\"",
-      "last_modified": "Thu, 24 Dec 2026 20:17:24 GMT",
+      "etag": "\"5db7515a02f26e519e00889d147b34aa\"",
+      "last_modified": "Thu, 24 Dec 2026 21:16:50 GMT",
       "semantic_hash": "cf0fb4621fd9d5ab16d7ab79bd7d5f6cf962a6a6cef689ce142ca7100608df10",
       "total_links": 1,
       "unique_files": 1,
@@ -85845,8 +85845,8 @@
     },
     "packaging": {
       "package": "packaging",
-      "etag": "\"90f35b262a283a19456039d750774490\"",
-      "last_modified": "Thu, 24 Dec 2026 20:17:25 GMT",
+      "etag": "\"186dec1146af09b5cc584c5ad9841cc3\"",
+      "last_modified": "Thu, 24 Dec 2026 21:16:51 GMT",
       "semantic_hash": "ff95e4522cbf34d7d370ccb1e68912668e58335de1358c1bcc7991cbe130a8c9",
       "total_links": 2,
       "unique_files": 2,
@@ -128897,8 +128897,8 @@
     },
     "portalocker": {
       "package": "portalocker",
-      "etag": "\"7c7a246e373edbd7ff345d4dbb41cdff\"",
-      "last_modified": "Thu, 24 Dec 2026 20:17:25 GMT",
+      "etag": "\"08762ba9ecb61f3935afe6ad1c93cada\"",
+      "last_modified": "Thu, 24 Dec 2026 21:16:51 GMT",
       "semantic_hash": "d423a6b4823a64d59065484be22c43b2de350724832efd1b730cc3969c779622",
       "total_links": 1,
       "unique_files": 1,
