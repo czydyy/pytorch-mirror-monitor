@@ -1,6 +1,6 @@
 {
   "source_url": "https://download.pytorch.org/whl/cpu/",
-  "updated_at": "2026-12-25T14:19:47Z",
+  "updated_at": "2026-12-25T14:34:09Z",
   "root_etag": "\"2f4e6c487f445e1ce736bd1f4a25e3bd\"",
   "root_last_modified": "Fri, 25 Dec 2026 14:11:21 GMT",
   "package_count": 113,
@@ -49,8 +49,8 @@
     },
     "cmake": {
       "package": "cmake",
-      "etag": "\"184a3249fc31b0526d3a883f04f6346c\"",
-      "last_modified": "Fri, 25 Dec 2026 13:15:54 GMT",
+      "etag": "\"62d1a1da399c08b91475897c699f4f50\"",
+      "last_modified": "Fri, 25 Dec 2026 14:11:22 GMT",
       "semantic_hash": "491eac6b594de9034359ebe06fe506ee5d6b13a8683f9e62b53947ee254341cc",
       "total_links": 3,
       "unique_files": 3,
@@ -10841,8 +10841,8 @@
     },
     "jinja2": {
       "package": "jinja2",
-      "etag": "\"f1737dcefc6d638f64e73db165beeb2a\"",
-      "last_modified": "Fri, 25 Dec 2026 13:15:54 GMT",
+      "etag": "\"ed0df7584ad52ad3d3c3a9c1fe734063\"",
+      "last_modified": "Fri, 25 Dec 2026 14:11:22 GMT",
       "semantic_hash": "bccc029a039d08df91ec782f324ae7bc6221708be1d8788e0a267fe3006cdd8b",
       "total_links": 4,
       "unique_files": 4,
