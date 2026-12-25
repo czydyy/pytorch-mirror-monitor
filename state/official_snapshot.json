@@ -1,8 +1,8 @@
 {
   "source_url": "https://download.pytorch.org/whl/cpu/",
-  "updated_at": "2026-12-25T22:18:58Z",
-  "root_etag": "\"a7f9896ba7bc99f1b500778936216b13\"",
-  "root_last_modified": "Fri, 25 Dec 2026 21:13:20 GMT",
+  "updated_at": "2026-12-25T22:33:57Z",
+  "root_etag": "\"495ab9b64594908dfd136293f2d97a5a\"",
+  "root_last_modified": "Fri, 25 Dec 2026 22:12:10 GMT",
   "package_count": 113,
   "packages": {
     "certifi": {
@@ -49,8 +49,8 @@
     },
     "cmake": {
       "package": "cmake",
-      "etag": "\"b04111599546d2020e81c2464e026c88\"",
-      "last_modified": "Fri, 25 Dec 2026 21:13:20 GMT",
+      "etag": "\"36acc55ab504a6d0bb487822e496b8c1\"",
+      "last_modified": "Fri, 25 Dec 2026 22:12:11 GMT",
       "semantic_hash": "491eac6b594de9034359ebe06fe506ee5d6b13a8683f9e62b53947ee254341cc",
       "total_links": 3,
       "unique_files": 3,
@@ -10511,8 +10511,8 @@
     },
     "idna": {
       "package": "idna",
-      "etag": "\"54a8eedd403183a3f17c64915d7d7cdd\"",
-      "last_modified": "Fri, 25 Dec 2026 21:13:20 GMT",
+      "etag": "\"41ee3579e8db9c222ecffa35d8ed4dcd\"",
+      "last_modified": "Fri, 25 Dec 2026 22:12:11 GMT",
       "semantic_hash": "ee8396212388b21c7dc5cf644a046461c35e055d14d6a18c45007eb1f50bc46e",
       "total_links": 1,
       "unique_files": 1,
@@ -10820,8 +10820,8 @@
     },
     "iopath": {
       "package": "iopath",
-      "etag": "\"548b770562d4ae88ef197a72f5e7c471\"",
-      "last_modified": "Fri, 25 Dec 2026 21:13:21 GMT",
+      "etag": "\"90c41db33c14c89ed8be4ac38ec26d0e\"",
+      "last_modified": "Fri, 25 Dec 2026 22:12:11 GMT",
       "semantic_hash": "8d71e2e6dbf714c30fa8d398b966e5b63e923e4389bf9c572daa0b9c9fdf76aa",
       "total_links": 1,
       "unique_files": 1,
@@ -131256,8 +131256,8 @@
     },
     "requests": {
       "package": "requests",
-      "etag": "\"2233ceb077d5ea0bc478a4aa599a1c46\"",
-      "last_modified": "Fri, 25 Dec 2026 21:13:21 GMT",
+      "etag": "\"f488f00266a4c197c7d0280d7d5d5002\"",
+      "last_modified": "Fri, 25 Dec 2026 22:12:12 GMT",
       "semantic_hash": "45f175f47132e0eae8bab652b96494222e9d27f4b535f7b89645bd8ce59b5273",
       "total_links": 1,
       "unique_files": 1,
@@ -148933,8 +148933,8 @@
     },
     "torchaudio": {
       "package": "torchaudio",
-      "etag": "\"89f966b7280b72406fb54739ac8ea8d8\"",
-      "last_modified": "Fri, 25 Dec 2026 21:13:22 GMT",
+      "etag": "\"482f4510215736cf3f8e398b13eaa463\"",
+      "last_modified": "Fri, 25 Dec 2026 22:12:12 GMT",
       "semantic_hash": "d9de52a48d3d1bad733feeb0fdb238218cfabceb477b1a339a72f221ac752bd8",
       "total_links": 834,
       "unique_files": 830,
@@ -162251,8 +162251,8 @@
     },
     "torchdata": {
       "package": "torchdata",
-      "etag": "\"0eee628bd4cfd43efeb9b725c3cb2d75\"",
-      "last_modified": "Fri, 25 Dec 2026 21:13:22 GMT",
+      "etag": "\"5d85e150bc046bf46c2124f1e9435790\"",
+      "last_modified": "Fri, 25 Dec 2026 22:12:12 GMT",
       "semantic_hash": "0c3601381105274a3230714c0395a158da5fe69692030257e0371abd3f482b24",
       "total_links": 100,
       "unique_files": 96,
@@ -168459,8 +168459,8 @@
     },
     "torchtune": {
       "package": "torchtune",
-      "etag": "\"10ba75383503509e812f51d7ae6dc612\"",
-      "last_modified": "Fri, 25 Dec 2026 21:13:22 GMT",
+      "etag": "\"850ebcb92a9f75bf881912d271836be5\"",
+      "last_modified": "Fri, 25 Dec 2026 22:12:12 GMT",
       "semantic_hash": "22422678b5b7cc87dd78d2c84c8ff1e5692641864cb423a8eb8465840546a9af",
       "total_links": 9,
       "unique_files": 9,
@@ -180073,8 +180073,8 @@
     },
     "tqdm": {
       "package": "tqdm",
-      "etag": "\"dd64d7a51c71c954a021d45ca92674ad\"",
-      "last_modified": "Fri, 25 Dec 2026 21:13:22 GMT",
+      "etag": "\"3f699b99075dd11c96885699b6c80d7c\"",
+      "last_modified": "Fri, 25 Dec 2026 22:12:12 GMT",
       "semantic_hash": "5240b04939927099fd05b438f154a8adaea1af631432eb68357b4151b478dff7",
       "total_links": 2,
       "unique_files": 2,
@@ -180105,8 +180105,8 @@
     },
     "triton": {
       "package": "triton",
-      "etag": "\"ca6bcd60ef56c5fbb6d6c44cb173b0fb\"",
-      "last_modified": "Fri, 25 Dec 2026 21:13:22 GMT",
+      "etag": "\"f32d25dd7eb390aaf9b17f75050f2d11\"",
+      "last_modified": "Fri, 25 Dec 2026 22:12:12 GMT",
       "semantic_hash": "d454036b5dd69f9dd835d1bc1b60de7b2b05bdc8a1a3b83b6900b5d9486369a8",
       "total_links": 188,
       "unique_files": 188,
