@@ -1,6 +1,6 @@
 {
   "source_url": "https://download.pytorch.org/whl/cpu/",
-  "updated_at": "2026-12-25T04:04:04Z",
+  "updated_at": "2026-12-25T04:19:01Z",
   "root_etag": "\"dee89799e52b05ba11b18057c87c5a5d\"",
   "root_last_modified": "Fri, 25 Dec 2026 03:13:03 GMT",
   "package_count": 113,
@@ -28,8 +28,8 @@
     },
     "charset-normalizer": {
       "package": "charset-normalizer",
-      "etag": "\"0a0f08b42691c6aec10c062b24da95c6\"",
-      "last_modified": "Fri, 25 Dec 2026 03:13:04 GMT",
+      "etag": "\"98d3bdfa80ca7d7fdf49dca8368ab2c9\"",
+      "last_modified": "Fri, 25 Dec 2026 04:16:37 GMT",
       "semantic_hash": "dacaa7c4a2497c64512ab9f30c38a16e737be2a7abd91a00935bc26e7c7fa780",
       "total_links": 1,
       "unique_files": 1,
@@ -10937,8 +10937,8 @@
     },
     "markupsafe": {
       "package": "markupsafe",
-      "etag": "\"efe836ccc223046c9bde98a497edc835\"",
-      "last_modified": "Fri, 25 Dec 2026 03:13:04 GMT",
+      "etag": "\"8e4afa5db5ed9ee824770660debad90d\"",
+      "last_modified": "Fri, 25 Dec 2026 04:16:41 GMT",
       "semantic_hash": "6e168c6e9412a1d5eb3f1677b8899d1d3ed6a494fa53d500f928f669d0797730",
       "total_links": 141,
       "unique_files": 141,
@@ -148384,8 +148384,8 @@
     },
     "torchao": {
       "package": "torchao",
-      "etag": "\"bd7c16b6629ecfea4f916b091481e055\"",
-      "last_modified": "Fri, 25 Dec 2026 03:13:05 GMT",
+      "etag": "\"c2279d060ba5b3a3ea8bf5b9eb41343e\"",
+      "last_modified": "Fri, 25 Dec 2026 04:16:39 GMT",
       "semantic_hash": "a0649b28350d0faf70fe8a3f7e97de9800659d3c31d04b95316b92c99ee3c421",
       "total_links": 49,
       "unique_files": 49,
@@ -184897,8 +184897,8 @@
     },
     "typing-inspect": {
       "package": "typing-inspect",
-      "etag": "\"21a13c68f12bce712b12f849bb7bc84b\"",
-      "last_modified": "Fri, 25 Dec 2026 03:13:05 GMT",
+      "etag": "\"fb541c38d6df283a75e27a7ec633d376\"",
+      "last_modified": "Fri, 25 Dec 2026 04:16:39 GMT",
       "semantic_hash": "c600b041193c03f3e882f3e305a23909874d9a2eb53ceec604652450073ea6bc",
       "total_links": 1,
       "unique_files": 1,
