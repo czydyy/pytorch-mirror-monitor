@@ -1,6 +1,6 @@
 {
   "source_url": "https://download.pytorch.org/whl/cpu/",
-  "updated_at": "2026-12-25T02:22:41Z",
+  "updated_at": "2026-12-25T02:37:06Z",
   "root_etag": "\"52f4d65293499d0bf9088ae1e087a553\"",
   "root_last_modified": "Fri, 25 Dec 2026 02:13:06 GMT",
   "package_count": 113,
@@ -14608,8 +14608,8 @@
     },
     "mypy-extensions": {
       "package": "mypy-extensions",
-      "etag": "\"8894ed7fc229601aafdf964d1f999002\"",
-      "last_modified": "Fri, 25 Dec 2026 01:13:38 GMT",
+      "etag": "\"9039216e4a03d95b2df1ca18867f00f8\"",
+      "last_modified": "Fri, 25 Dec 2026 02:13:07 GMT",
       "semantic_hash": "cf0fb4621fd9d5ab16d7ab79bd7d5f6cf962a6a6cef689ce142ca7100608df10",
       "total_links": 1,
       "unique_files": 1,
