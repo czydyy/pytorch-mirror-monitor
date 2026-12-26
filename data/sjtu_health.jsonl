@@ -3113,3 +3113,6 @@
 {"probed_at": "2026-12-26T12:35:23Z", "status": 200, "ok": true, "elapsed_ms": 2180.2, "sjtu_pkg_count": 113, "error": ""}
 {"probed_at": "2026-12-26T12:40:53Z", "status": 200, "ok": true, "elapsed_ms": 3445.6, "sjtu_pkg_count": 113, "error": ""}
 {"probed_at": "2026-12-26T12:46:22Z", "status": 200, "ok": true, "elapsed_ms": 2763.2, "sjtu_pkg_count": 113, "error": ""}
+{"probed_at": "2026-12-26T12:50:15Z", "status": 200, "ok": true, "elapsed_ms": 1687.7, "sjtu_pkg_count": 113, "error": ""}
+{"probed_at": "2026-12-26T12:55:46Z", "status": 200, "ok": true, "elapsed_ms": 3533.2, "sjtu_pkg_count": 113, "error": ""}
+{"probed_at": "2026-12-26T13:01:15Z", "status": 200, "ok": true, "elapsed_ms": 2396.9, "sjtu_pkg_count": 113, "error": ""}
