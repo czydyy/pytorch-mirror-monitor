@@ -1,6 +1,6 @@
 {
   "source_url": "https://download.pytorch.org/whl/cpu/",
-  "updated_at": "2026-12-26T15:02:14Z",
+  "updated_at": "2026-12-26T15:16:34Z",
   "root_etag": "\"ae4ccf947104d72599c25c0019e60eed\"",
   "root_last_modified": "Sat, 26 Dec 2026 14:14:19 GMT",
   "package_count": 113,
@@ -129159,8 +129159,8 @@
     },
     "pyre-extensions": {
       "package": "pyre-extensions",
-      "etag": "\"1b72b41335ba7b2bec0df32c22401843\"",
-      "last_modified": "Sat, 26 Dec 2026 14:14:21 GMT",
+      "etag": "\"5d6fbfa2f032afd66900ae4b6e95d2d1\"",
+      "last_modified": "Sat, 26 Dec 2026 15:16:34 GMT",
       "semantic_hash": "ea03e1dc3fd1aa13278aa72163dc114864896f95a233eee609724bf6fef3ca5d",
       "total_links": 1,
       "unique_files": 1,
