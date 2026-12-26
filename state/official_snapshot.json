@@ -1,6 +1,6 @@
 {
   "source_url": "https://download.pytorch.org/whl/cpu/",
-  "updated_at": "2026-12-26T23:02:57Z",
+  "updated_at": "2026-12-26T23:17:20Z",
   "root_etag": "\"3185b7aeb75852995bf3236bca978f3a\"",
   "root_last_modified": "Sat, 26 Dec 2026 22:12:24 GMT",
   "package_count": 113,
@@ -49,8 +49,8 @@
     },
     "cmake": {
       "package": "cmake",
-      "etag": "\"b9d461f6b2ccb4b235e8495ce0cc118b\"",
-      "last_modified": "Sat, 26 Dec 2026 22:12:25 GMT",
+      "etag": "\"5ef8a43f32ea84fad8e4f9bf5d7044b9\"",
+      "last_modified": "Sat, 26 Dec 2026 23:16:10 GMT",
       "semantic_hash": "491eac6b594de9034359ebe06fe506ee5d6b13a8683f9e62b53947ee254341cc",
       "total_links": 3,
       "unique_files": 3,
@@ -128897,8 +128897,8 @@
     },
     "portalocker": {
       "package": "portalocker",
-      "etag": "\"0c7cb21390829f502245f6e0af36f1d4\"",
-      "last_modified": "Sat, 26 Dec 2026 22:12:26 GMT",
+      "etag": "\"bca3760f79d9f6bb22355c832ae2915f\"",
+      "last_modified": "Sat, 26 Dec 2026 23:16:11 GMT",
       "semantic_hash": "d423a6b4823a64d59065484be22c43b2de350724832efd1b730cc3969c779622",
       "total_links": 1,
       "unique_files": 1,
