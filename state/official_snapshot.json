@@ -1,8 +1,8 @@
 {
   "source_url": "https://download.pytorch.org/whl/cpu/",
-  "updated_at": "2026-12-27T05:19:17Z",
-  "root_etag": "\"ee453194e8217c3c8b8cfce6bcceb0cf\"",
-  "root_last_modified": "Sun, 27 Dec 2026 04:12:44 GMT",
+  "updated_at": "2026-12-27T05:33:57Z",
+  "root_etag": "\"6fed09aba6517de36321ee2a1ffc077b\"",
+  "root_last_modified": "Sun, 27 Dec 2026 05:13:45 GMT",
   "package_count": 113,
   "packages": {
     "certifi": {
@@ -28,8 +28,8 @@
     },
     "charset-normalizer": {
       "package": "charset-normalizer",
-      "etag": "\"b0a6d5a42b72d911f3de4659029a8685\"",
-      "last_modified": "Sun, 27 Dec 2026 04:12:45 GMT",
+      "etag": "\"e4b98f8e670193b0562c3a6fe02530e5\"",
+      "last_modified": "Sun, 27 Dec 2026 05:13:46 GMT",
       "semantic_hash": "dacaa7c4a2497c64512ab9f30c38a16e737be2a7abd91a00935bc26e7c7fa780",
       "total_links": 1,
       "unique_files": 1,
@@ -92,8 +92,8 @@
     },
     "colorama": {
       "package": "colorama",
-      "etag": "\"6b20ff6fd5789134bcbb1a21ae48876d\"",
-      "last_modified": "Sun, 27 Dec 2026 04:12:45 GMT",
+      "etag": "\"c64c92ee980ce534196d66681566610b\"",
+      "last_modified": "Sun, 27 Dec 2026 05:13:46 GMT",
       "semantic_hash": "703193af886cb776897f066f1cc6fee30f3178663a4835251faec2fa0c9976c8",
       "total_links": 1,
       "unique_files": 1,
@@ -10511,8 +10511,8 @@
     },
     "idna": {
       "package": "idna",
-      "etag": "\"291f868949c7e68e38c7a07246b4c47f\"",
-      "last_modified": "Sun, 27 Dec 2026 04:12:45 GMT",
+      "etag": "\"0fe57c7481c25ac5023f76aad88a9521\"",
+      "last_modified": "Sun, 27 Dec 2026 05:13:46 GMT",
       "semantic_hash": "ee8396212388b21c7dc5cf644a046461c35e055d14d6a18c45007eb1f50bc46e",
       "total_links": 1,
       "unique_files": 1,
@@ -10820,8 +10820,8 @@
     },
     "iopath": {
       "package": "iopath",
-      "etag": "\"e06b9c2bfc1b6b4ecf7295101012f25f\"",
-      "last_modified": "Sun, 27 Dec 2026 04:12:45 GMT",
+      "etag": "\"e07e721707d059df86b0e1874593e0f6\"",
+      "last_modified": "Sun, 27 Dec 2026 05:13:46 GMT",
       "semantic_hash": "8d71e2e6dbf714c30fa8d398b966e5b63e923e4389bf9c572daa0b9c9fdf76aa",
       "total_links": 1,
       "unique_files": 1,
@@ -10916,8 +10916,8 @@
     },
     "lit": {
       "package": "lit",
-      "etag": "\"9d9dc780aae6afb044c9595ca61da04b\"",
-      "last_modified": "Sun, 27 Dec 2026 04:12:45 GMT",
+      "etag": "\"79f383fe6001d3c0ff380455494730f4\"",
+      "last_modified": "Sun, 27 Dec 2026 05:13:46 GMT",
       "semantic_hash": "8aab4be458aa02406a0ce2ad01030a74ce1cd6eb75e6a9e211ce60c80245adda",
       "total_links": 1,
       "unique_files": 1,
@@ -10937,8 +10937,8 @@
     },
     "markupsafe": {
       "package": "markupsafe",
-      "etag": "\"3116f129a0ae147f5daecf31ec82bc64\"",
-      "last_modified": "Sun, 27 Dec 2026 04:12:45 GMT",
+      "etag": "\"23967f614f9a45b6078ebfcc502ce4a1\"",
+      "last_modified": "Sun, 27 Dec 2026 05:13:46 GMT",
       "semantic_hash": "6e168c6e9412a1d5eb3f1677b8899d1d3ed6a494fa53d500f928f669d0797730",
       "total_links": 141,
       "unique_files": 141,
@@ -131277,8 +131277,8 @@
     },
     "setuptools": {
       "package": "setuptools",
-      "etag": "\"393b0ebe047c7228a1038e190a74f687\"",
-      "last_modified": "Sun, 27 Dec 2026 04:12:46 GMT",
+      "etag": "\"86326d14bf4a6018e3cef0aca7a794f9\"",
+      "last_modified": "Sun, 27 Dec 2026 05:13:47 GMT",
       "semantic_hash": "aa5d9e600a2792077c06780449d5a6dadee24efbfe81b78eac0733f4ba5fb05d",
       "total_links": 4,
       "unique_files": 4,
@@ -180073,8 +180073,8 @@
     },
     "tqdm": {
       "package": "tqdm",
-      "etag": "\"d0dd446d4b1afc4c83e0064ad10f601e\"",
-      "last_modified": "Sun, 27 Dec 2026 04:12:46 GMT",
+      "etag": "\"75b3b7d8dc6f53d732659f844064a01e\"",
+      "last_modified": "Sun, 27 Dec 2026 05:13:47 GMT",
       "semantic_hash": "5240b04939927099fd05b438f154a8adaea1af631432eb68357b4151b478dff7",
       "total_links": 2,
       "unique_files": 2,
@@ -180105,8 +180105,8 @@
     },
     "triton": {
       "package": "triton",
-      "etag": "\"a305cb7e1a4fbeb0c408fb5ce89e7cf7\"",
-      "last_modified": "Sun, 27 Dec 2026 04:12:46 GMT",
+      "etag": "\"b8af040a1d2c619d718f38adb825c342\"",
+      "last_modified": "Sun, 27 Dec 2026 05:13:47 GMT",
       "semantic_hash": "d454036b5dd69f9dd835d1bc1b60de7b2b05bdc8a1a3b83b6900b5d9486369a8",
       "total_links": 188,
       "unique_files": 188,
@@ -185060,8 +185060,8 @@
     },
     "urllib3": {
       "package": "urllib3",
-      "etag": "\"aa18ef101f74c1a424b37aac5d38f1ae\"",
-      "last_modified": "Sun, 27 Dec 2026 04:12:46 GMT",
+      "etag": "\"ad2b9c86610802094e8bb3ce6e189d91\"",
+      "last_modified": "Sun, 27 Dec 2026 05:13:47 GMT",
       "semantic_hash": "c82ab552e3d3cab73322379bc3ae611f2b78e57313afdb29a8097432d3c97411",
       "total_links": 1,
       "unique_files": 1,
