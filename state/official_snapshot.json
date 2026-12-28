@@ -1,6 +1,6 @@
 {
   "source_url": "https://download.pytorch.org/whl/cpu/",
-  "updated_at": "2026-12-28T02:04:02Z",
+  "updated_at": "2026-12-28T02:19:03Z",
   "root_etag": "\"6f829bd2ba4b74667e2f9b07bdb8dec7\"",
   "root_last_modified": "Mon, 28 Dec 2026 01:15:07 GMT",
   "package_count": 113,
@@ -10841,8 +10841,8 @@
     },
     "jinja2": {
       "package": "jinja2",
-      "etag": "\"c15aed115199f6d0f0f2c5de6de00146\"",
-      "last_modified": "Mon, 28 Dec 2026 01:15:08 GMT",
+      "etag": "\"4a89f12665c0ee1c26103c9f8e0f9c99\"",
+      "last_modified": "Mon, 28 Dec 2026 02:16:02 GMT",
       "semantic_hash": "bccc029a039d08df91ec782f324ae7bc6221708be1d8788e0a267fe3006cdd8b",
       "total_links": 4,
       "unique_files": 4,
@@ -128897,8 +128897,8 @@
     },
     "portalocker": {
       "package": "portalocker",
-      "etag": "\"f0037535055d650e03a68e0818e8f54f\"",
-      "last_modified": "Mon, 28 Dec 2026 01:15:09 GMT",
+      "etag": "\"a509ef1e4dc6c431580f1a06e3ad7390\"",
+      "last_modified": "Mon, 28 Dec 2026 02:16:03 GMT",
       "semantic_hash": "d423a6b4823a64d59065484be22c43b2de350724832efd1b730cc3969c779622",
       "total_links": 1,
       "unique_files": 1,
@@ -168568,8 +168568,8 @@
     },
     "torchvision": {
       "package": "torchvision",
-      "etag": "\"49f8e7cd9837a6db09afddb5db5a73b9\"",
-      "last_modified": "Mon, 28 Dec 2026 01:15:09 GMT",
+      "etag": "\"397c015a4f504ace9f900930e2620833\"",
+      "last_modified": "Mon, 28 Dec 2026 02:16:03 GMT",
       "semantic_hash": "3750f14878d84b128a03f9ac786f75a4c076b224f28904d162820fc4a3171b5b",
       "total_links": 1049,
       "unique_files": 1045,
@@ -180073,8 +180073,8 @@
     },
     "tqdm": {
       "package": "tqdm",
-      "etag": "\"5456e28d1a69cc7616d324b5c8addb0c\"",
-      "last_modified": "Mon, 28 Dec 2026 01:15:09 GMT",
+      "etag": "\"03c84c11a7b5d178c46d4da3e0c4cc3e\"",
+      "last_modified": "Mon, 28 Dec 2026 02:16:03 GMT",
       "semantic_hash": "5240b04939927099fd05b438f154a8adaea1af631432eb68357b4151b478dff7",
       "total_links": 2,
       "unique_files": 2,
