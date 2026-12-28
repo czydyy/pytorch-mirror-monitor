@@ -1,6 +1,6 @@
 {
   "source_url": "https://download.pytorch.org/whl/cpu/",
-  "updated_at": "2026-12-28T00:08:21Z",
+  "updated_at": "2026-12-28T00:22:42Z",
   "root_etag": "\"0bd6721e66e17bbb00eb3219f71ac2a7\"",
   "root_last_modified": "Sun, 27 Dec 2026 23:17:55 GMT",
   "package_count": 113,
@@ -49,8 +49,8 @@
     },
     "cmake": {
       "package": "cmake",
-      "etag": "\"d5d21a21fda52a37645b52020b60dc48\"",
-      "last_modified": "Sun, 27 Dec 2026 23:17:56 GMT",
+      "etag": "\"4d6230ca22250542897b08a87f9738e6\"",
+      "last_modified": "Mon, 28 Dec 2026 00:21:59 GMT",
       "semantic_hash": "491eac6b594de9034359ebe06fe506ee5d6b13a8683f9e62b53947ee254341cc",
       "total_links": 3,
       "unique_files": 3,
@@ -10895,8 +10895,8 @@
     },
     "lightning-utilities": {
       "package": "lightning-utilities",
-      "etag": "\"ec68f58ff94d000098d52d3da9420119\"",
-      "last_modified": "Sun, 27 Dec 2026 23:17:56 GMT",
+      "etag": "\"8807c58f274bcf2cda6d5ecb584cf394\"",
+      "last_modified": "Mon, 28 Dec 2026 00:22:00 GMT",
       "semantic_hash": "b5a8a9e9a9e59dbc500c86ef4cae4e31d33553cab15b3c16067d63000d431750",
       "total_links": 1,
       "unique_files": 1,
@@ -148384,8 +148384,8 @@
     },
     "torchao": {
       "package": "torchao",
-      "etag": "\"3744ad3472344afbe2bc529fb7925621\"",
-      "last_modified": "Sun, 27 Dec 2026 23:18:00 GMT",
+      "etag": "\"176f6c8e534316bca3a2df17497f0264\"",
+      "last_modified": "Mon, 28 Dec 2026 00:22:04 GMT",
       "semantic_hash": "a0649b28350d0faf70fe8a3f7e97de9800659d3c31d04b95316b92c99ee3c421",
       "total_links": 49,
       "unique_files": 49,
@@ -148933,8 +148933,8 @@
     },
     "torchaudio": {
       "package": "torchaudio",
-      "etag": "\"620a0791440e51a230a2498f1a9daa51\"",
-      "last_modified": "Sun, 27 Dec 2026 23:18:00 GMT",
+      "etag": "\"29a01cf7a10f2e01369365b5652c94e9\"",
+      "last_modified": "Mon, 28 Dec 2026 00:22:04 GMT",
       "semantic_hash": "d9de52a48d3d1bad733feeb0fdb238218cfabceb477b1a339a72f221ac752bd8",
       "total_links": 834,
       "unique_files": 830,
@@ -185060,8 +185060,8 @@
     },
     "urllib3": {
       "package": "urllib3",
-      "etag": "\"f60c24794a6c645d47932d035ae29ff6\"",
-      "last_modified": "Sun, 27 Dec 2026 23:18:01 GMT",
+      "etag": "\"07348a8d533d4bf5c57a03f65bbbfeee\"",
+      "last_modified": "Mon, 28 Dec 2026 00:22:04 GMT",
       "semantic_hash": "c82ab552e3d3cab73322379bc3ae611f2b78e57313afdb29a8097432d3c97411",
       "total_links": 1,
       "unique_files": 1,
