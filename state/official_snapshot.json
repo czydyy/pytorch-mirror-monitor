@@ -1,6 +1,6 @@
 {
   "source_url": "https://download.pytorch.org/whl/cpu/",
-  "updated_at": "2026-12-28T10:04:03Z",
+  "updated_at": "2026-12-28T10:19:05Z",
   "root_etag": "\"c80b82fa370ed50753f7d9eb2c69413f\"",
   "root_last_modified": "Mon, 28 Dec 2026 09:14:44 GMT",
   "package_count": 113,
@@ -10564,8 +10564,8 @@
     },
     "importlib-metadata": {
       "package": "importlib-metadata",
-      "etag": "\"4a7736e90fee3408f5267bd89b7ab01d\"",
-      "last_modified": "Mon, 28 Dec 2026 09:14:45 GMT",
+      "etag": "\"d7885570fa37b4ff42d68c5eec1e0b6a\"",
+      "last_modified": "Mon, 28 Dec 2026 10:17:06 GMT",
       "semantic_hash": "fa19329bbbb36f26bf2612fc720cabf68c108bcf1faa00d6f340a0ae62a9c88e",
       "total_links": 1,
       "unique_files": 1,
@@ -128897,8 +128897,8 @@
     },
     "portalocker": {
       "package": "portalocker",
-      "etag": "\"305d249b5ef4e57543fd87004454c35b\"",
-      "last_modified": "Mon, 28 Dec 2026 09:14:45 GMT",
+      "etag": "\"6c27fff9d45a9d6ccf8dd2b4e4f83b09\"",
+      "last_modified": "Mon, 28 Dec 2026 10:17:07 GMT",
       "semantic_hash": "d423a6b4823a64d59065484be22c43b2de350724832efd1b730cc3969c779622",
       "total_links": 1,
       "unique_files": 1,
@@ -148384,8 +148384,8 @@
     },
     "torchao": {
       "package": "torchao",
-      "etag": "\"601d06f724d2566febb2be172f84802a\"",
-      "last_modified": "Mon, 28 Dec 2026 09:14:46 GMT",
+      "etag": "\"ac10b2a5c08610831536c59fe64bc40f\"",
+      "last_modified": "Mon, 28 Dec 2026 10:17:08 GMT",
       "semantic_hash": "a0649b28350d0faf70fe8a3f7e97de9800659d3c31d04b95316b92c99ee3c421",
       "total_links": 49,
       "unique_files": 49,
@@ -148933,8 +148933,8 @@
     },
     "torchaudio": {
       "package": "torchaudio",
-      "etag": "\"a3b0cd13c8732aeb8443e0c9ab1b0380\"",
-      "last_modified": "Mon, 28 Dec 2026 09:14:46 GMT",
+      "etag": "\"7a4725ee69146dcefc91f6b1e124e90d\"",
+      "last_modified": "Mon, 28 Dec 2026 10:17:08 GMT",
       "semantic_hash": "d9de52a48d3d1bad733feeb0fdb238218cfabceb477b1a339a72f221ac752bd8",
       "total_links": 834,
       "unique_files": 830,
@@ -185223,8 +185223,8 @@
     },
     "zipp": {
       "package": "zipp",
-      "etag": "\"95eec7fb1aacb806cb98749417b0a8a8\"",
-      "last_modified": "Mon, 28 Dec 2026 09:14:46 GMT",
+      "etag": "\"ad5a2824908c476197f2832cd1cd22e8\"",
+      "last_modified": "Mon, 28 Dec 2026 10:17:08 GMT",
       "semantic_hash": "b12263264009925f8511f6a4f45fce633e14794aa430397106580bef99951062",
       "total_links": 1,
       "unique_files": 1,
