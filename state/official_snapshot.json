@@ -1,6 +1,6 @@
 {
   "source_url": "https://download.pytorch.org/whl/cpu/",
-  "updated_at": "2026-12-29T03:06:11Z",
+  "updated_at": "2026-12-29T03:20:58Z",
   "root_etag": "\"82c97752b3ead73e7b41c495a9757986\"",
   "root_last_modified": "Tue, 29 Dec 2026 02:16:49 GMT",
   "package_count": 113,
@@ -92,8 +92,8 @@
     },
     "colorama": {
       "package": "colorama",
-      "etag": "\"0de117c6d44908232ff00ba9043045b7\"",
-      "last_modified": "Tue, 29 Dec 2026 02:16:49 GMT",
+      "etag": "\"a7a7b411622f9d12299630d63e46d1d3\"",
+      "last_modified": "Tue, 29 Dec 2026 03:19:00 GMT",
       "semantic_hash": "703193af886cb776897f066f1cc6fee30f3178663a4835251faec2fa0c9976c8",
       "total_links": 1,
       "unique_files": 1,
@@ -516,8 +516,8 @@
     },
     "executorch": {
       "package": "executorch",
-      "etag": "\"3bf8b1b9f6daed6d67f10819e48271db\"",
-      "last_modified": "Tue, 29 Dec 2026 02:16:49 GMT",
+      "etag": "\"adab78d7812332ad60d268e8d80cd67a\"",
+      "last_modified": "Tue, 29 Dec 2026 03:19:00 GMT",
       "semantic_hash": "471e23a4face45414746eb4d2b7fb9d4f162b856411d1f7b0f2659be747060dc",
       "total_links": 230,
       "unique_files": 230,
@@ -10564,8 +10564,8 @@
     },
     "importlib-metadata": {
       "package": "importlib-metadata",
-      "etag": "\"f06dc253d0a3f54ac0ea19a2daa4b3ec\"",
-      "last_modified": "Tue, 29 Dec 2026 02:16:49 GMT",
+      "etag": "\"a26f67c7a47cc5f32bf0346c24d5c934\"",
+      "last_modified": "Tue, 29 Dec 2026 03:19:00 GMT",
       "semantic_hash": "fa19329bbbb36f26bf2612fc720cabf68c108bcf1faa00d6f340a0ae62a9c88e",
       "total_links": 1,
       "unique_files": 1,
@@ -10895,8 +10895,8 @@
     },
     "lightning-utilities": {
       "package": "lightning-utilities",
-      "etag": "\"03ae6227e8f04b9aa10580fc72af9d28\"",
-      "last_modified": "Tue, 29 Dec 2026 02:16:50 GMT",
+      "etag": "\"9cd5f357ea33e0458ba95973b3482c50\"",
+      "last_modified": "Tue, 29 Dec 2026 03:19:01 GMT",
       "semantic_hash": "b5a8a9e9a9e59dbc500c86ef4cae4e31d33553cab15b3c16067d63000d431750",
       "total_links": 1,
       "unique_files": 1,
@@ -14608,8 +14608,8 @@
     },
     "mypy-extensions": {
       "package": "mypy-extensions",
-      "etag": "\"fadb510ed471d8ff61c3f9f5b4ef33aa\"",
-      "last_modified": "Tue, 29 Dec 2026 02:16:50 GMT",
+      "etag": "\"5edbd04eb109a0edb35a81f661aa6449\"",
+      "last_modified": "Tue, 29 Dec 2026 03:19:01 GMT",
       "semantic_hash": "cf0fb4621fd9d5ab16d7ab79bd7d5f6cf962a6a6cef689ce142ca7100608df10",
       "total_links": 1,
       "unique_files": 1,
@@ -185223,8 +185223,8 @@
     },
     "zipp": {
       "package": "zipp",
-      "etag": "\"f6066f36ffee1f45247ba25b8746a7ef\"",
-      "last_modified": "Tue, 29 Dec 2026 02:16:51 GMT",
+      "etag": "\"5a0067676ad849d73c8a44436d0f8c31\"",
+      "last_modified": "Tue, 29 Dec 2026 03:19:03 GMT",
       "semantic_hash": "b12263264009925f8511f6a4f45fce633e14794aa430397106580bef99951062",
       "total_links": 1,
       "unique_files": 1,
