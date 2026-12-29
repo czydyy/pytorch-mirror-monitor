@@ -1,7 +1,7 @@
 {
-  "run_at": "2026-12-29T02:17:23Z",
+  "run_at": "2026-12-29T09:44:35Z",
   "trigger_reason": "daily_full_audit",
-  "elapsed_sec": 46.75,
+  "elapsed_sec": 48.08,
   "content_identical": true,
   "official_pkg_count": 113,
   "sjtu_pkg_count": 113,
@@ -18,10 +18,10 @@
     "sjtu_core_meta": 11874
   },
   "latency_ms": {
-    "official_p50": 73.0,
-    "official_p95": 152.0,
-    "sjtu_p50": 741.0,
-    "sjtu_p95": 1260.5
+    "official_p50": 54.5,
+    "official_p95": 102.7,
+    "sjtu_p50": 735.3,
+    "sjtu_p95": 1253.5
   },
   "routes": {
     "official": {
@@ -64,8 +64,8 @@
       "meta_diff_count": 0,
       "reqpy_diff_count": 0,
       "yanked_diff_count": 0,
-      "off_ms": 46.8,
-      "sjtu_ms": 1515.5,
+      "off_ms": 20.1,
+      "sjtu_ms": 1836.3,
       "off_routes": {
         "pytorch_whl": 1
       },
@@ -93,8 +93,8 @@
       "meta_diff_count": 0,
       "reqpy_diff_count": 0,
       "yanked_diff_count": 0,
-      "off_ms": 24.5,
-      "sjtu_ms": 1700.5,
+      "off_ms": 21.8,
+      "sjtu_ms": 1681.3,
       "off_routes": {
         "pytorch_whl": 1
       },
@@ -122,8 +122,8 @@
       "meta_diff_count": 0,
       "reqpy_diff_count": 0,
       "yanked_diff_count": 0,
-      "off_ms": 69.2,
-      "sjtu_ms": 1542.1,
+      "off_ms": 23.0,
+      "sjtu_ms": 1497.6,
       "off_routes": {
         "pytorch_whl": 3
       },
@@ -151,8 +151,8 @@
       "meta_diff_count": 0,
       "reqpy_diff_count": 0,
       "yanked_diff_count": 0,
-      "off_ms": 69.8,
-      "sjtu_ms": 731.6,
+      "off_ms": 23.4,
+      "sjtu_ms": 688.9,
       "off_routes": {
         "pytorch_whl": 1
       },
@@ -180,8 +180,8 @@
       "meta_diff_count": 0,
       "reqpy_diff_count": 0,
       "yanked_diff_count": 0,
-      "off_ms": 72.2,
-      "sjtu_ms": 864.3,
+      "off_ms": 59.5,
+      "sjtu_ms": 693.3,
       "off_routes": {
         "pytorch_whl": 29
       },
@@ -209,8 +209,8 @@
       "meta_diff_count": 0,
       "reqpy_diff_count": 0,
       "yanked_diff_count": 0,
-      "off_ms": 70.3,
-      "sjtu_ms": 672.9,
+      "off_ms": 59.5,
+      "sjtu_ms": 891.9,
       "off_routes": {
         "pytorch_whl": 1
       },
@@ -238,8 +238,8 @@
       "meta_diff_count": 0,
       "reqpy_diff_count": 0,
       "yanked_diff_count": 0,
-      "off_ms": 70.3,
-      "sjtu_ms": 650.0,
+      "off_ms": 93.2,
+      "sjtu_ms": 726.5,
       "off_routes": {
         "pytorch_whl": 1
       },
@@ -267,8 +267,8 @@
       "meta_diff_count": 0,
       "reqpy_diff_count": 0,
       "yanked_diff_count": 0,
-      "off_ms": 73.2,
-      "sjtu_ms": 650.9,
+      "off_ms": 78.8,
+      "sjtu_ms": 714.5,
       "off_routes": {
         "pytorch_whl": 2
       },
@@ -296,8 +296,8 @@
       "meta_diff_count": 0,
       "reqpy_diff_count": 0,
       "yanked_diff_count": 0,
-      "off_ms": 157.5,
-      "sjtu_ms": 883.0,
+      "off_ms": 60.4,
+      "sjtu_ms": 838.9,
       "off_routes": {
         "pytorch_r2": 230
       },
@@ -325,8 +325,8 @@
       "meta_diff_count": 0,
       "reqpy_diff_count": 0,
       "yanked_diff_count": 0,
-      "off_ms": 129.6,
-      "sjtu_ms": 867.0,
+      "off_ms": 93.5,
+      "sjtu_ms": 920.9,
       "off_routes": {
         "pytorch_r2": 204
       },
@@ -354,8 +354,8 @@
       "meta_diff_count": 0,
       "reqpy_diff_count": 0,
       "yanked_diff_count": 0,
-      "off_ms": 73.1,
-      "sjtu_ms": 981.4,
+      "off_ms": 52.6,
+      "sjtu_ms": 1020.1,
       "off_routes": {
         "pypi_official": 295
       },
@@ -383,8 +383,8 @@
       "meta_diff_count": 0,
       "reqpy_diff_count": 0,
       "yanked_diff_count": 0,
-      "off_ms": 45.3,
-      "sjtu_ms": 928.2,
+      "off_ms": 53.8,
+      "sjtu_ms": 987.7,
       "off_routes": {
         "pypi_official": 181
       },
@@ -412,8 +412,8 @@
       "meta_diff_count": 0,
       "reqpy_diff_count": 0,
       "yanked_diff_count": 0,
-      "off_ms": 44.2,
-      "sjtu_ms": 768.3,
+      "off_ms": 39.8,
+      "sjtu_ms": 1222.7,
       "off_routes": {
         "pytorch_whl": 1
       },
@@ -441,8 +441,8 @@
       "meta_diff_count": 0,
       "reqpy_diff_count": 0,
       "yanked_diff_count": 0,
-      "off_ms": 84.2,
-      "sjtu_ms": 725.2,
+      "off_ms": 84.0,
+      "sjtu_ms": 1004.0,
       "off_routes": {
         "pytorch_whl": 2
       },
@@ -470,8 +470,8 @@
       "meta_diff_count": 0,
       "reqpy_diff_count": 0,
       "yanked_diff_count": 0,
-      "off_ms": 25.0,
-      "sjtu_ms": 741.2,
+      "off_ms": 40.6,
+      "sjtu_ms": 816.9,
       "off_routes": {
         "pytorch_whl": 1
       },
@@ -499,8 +499,8 @@
       "meta_diff_count": 0,
       "reqpy_diff_count": 0,
       "yanked_diff_count": 0,
-      "off_ms": 151.4,
-      "sjtu_ms": 699.9,
+      "off_ms": 64.8,
+      "sjtu_ms": 611.5,
       "off_routes": {
         "pytorch_whl": 2
       },
@@ -528,8 +528,8 @@
       "meta_diff_count": 0,
       "reqpy_diff_count": 0,
       "yanked_diff_count": 0,
-      "off_ms": 155.6,
-      "sjtu_ms": 711.9,
+      "off_ms": 66.4,
+      "sjtu_ms": 642.5,
       "off_routes": {
         "pytorch_whl": 2
       },
@@ -557,8 +557,8 @@
       "meta_diff_count": 0,
       "reqpy_diff_count": 0,
       "yanked_diff_count": 0,
-      "off_ms": 69.9,
-      "sjtu_ms": 920.8,
+      "off_ms": 54.8,
+      "sjtu_ms": 691.8,
       "off_routes": {
         "pytorch_whl": 2
       },
@@ -586,8 +586,8 @@
       "meta_diff_count": 0,
       "reqpy_diff_count": 0,
       "yanked_diff_count": 0,
-      "off_ms": 154.1,
-      "sjtu_ms": 733.3,
+      "off_ms": 102.9,
+      "sjtu_ms": 680.9,
       "off_routes": {
         "pytorch_whl": 2
       },
@@ -615,8 +615,8 @@
       "meta_diff_count": 0,
       "reqpy_diff_count": 0,
       "yanked_diff_count": 0,
-      "off_ms": 152.8,
-      "sjtu_ms": 729.5,
+      "off_ms": 102.6,
+      "sjtu_ms": 698.6,
       "off_routes": {
         "pytorch_whl": 3
       },
@@ -644,8 +644,8 @@
       "meta_diff_count": 0,
       "reqpy_diff_count": 0,
       "yanked_diff_count": 0,
-      "off_ms": 69.2,
-      "sjtu_ms": 711.5,
+      "off_ms": 54.5,
+      "sjtu_ms": 717.5,
       "off_routes": {
         "pytorch_whl": 2
       },
@@ -673,8 +673,8 @@
       "meta_diff_count": 0,
       "reqpy_diff_count": 0,
       "yanked_diff_count": 0,
-      "off_ms": 80.5,
-      "sjtu_ms": 712.3,
+      "off_ms": 63.2,
+      "sjtu_ms": 718.5,
       "off_routes": {
         "pytorch_whl": 2
       },
@@ -702,8 +702,8 @@
       "meta_diff_count": 0,
       "reqpy_diff_count": 0,
       "yanked_diff_count": 0,
-      "off_ms": 85.7,
-      "sjtu_ms": 897.9,
+      "off_ms": 97.9,
+      "sjtu_ms": 881.5,
       "off_routes": {
         "pytorch_whl": 1
       },
@@ -731,8 +731,8 @@
       "meta_diff_count": 0,
       "reqpy_diff_count": 0,
       "yanked_diff_count": 0,
-      "off_ms": 36.8,
-      "sjtu_ms": 722.5,
+      "off_ms": 29.2,
+      "sjtu_ms": 698.2,
       "off_routes": {
         "pytorch_whl": 4
       },
@@ -760,8 +760,8 @@
       "meta_diff_count": 0,
       "reqpy_diff_count": 0,
       "yanked_diff_count": 0,
-      "off_ms": 60.5,
-      "sjtu_ms": 930.2,
+      "off_ms": 17.3,
+      "sjtu_ms": 705.0,
       "off_routes": {
         "pytorch_whl": 1
       },
@@ -789,8 +789,8 @@
       "meta_diff_count": 0,
       "reqpy_diff_count": 0,
       "yanked_diff_count": 0,
-      "off_ms": 95.3,
-      "sjtu_ms": 721.6,
+      "off_ms": 91.3,
+      "sjtu_ms": 865.0,
       "off_routes": {
         "pytorch_whl": 1
       },
@@ -818,8 +818,8 @@
       "meta_diff_count": 0,
       "reqpy_diff_count": 0,
       "yanked_diff_count": 0,
-      "off_ms": 22.7,
-      "sjtu_ms": 740.7,
+      "off_ms": 16.1,
+      "sjtu_ms": 708.6,
       "off_routes": {
         "pytorch_whl": 141
       },
@@ -847,8 +847,8 @@
       "meta_diff_count": 0,
       "reqpy_diff_count": 0,
       "yanked_diff_count": 0,
-      "off_ms": 150.7,
-      "sjtu_ms": 911.0,
+      "off_ms": 130.4,
+      "sjtu_ms": 885.2,
       "off_routes": {
         "pypi_official": 102
       },
@@ -876,8 +876,8 @@
       "meta_diff_count": 0,
       "reqpy_diff_count": 0,
       "yanked_diff_count": 0,
-      "off_ms": 18.9,
-      "sjtu_ms": 745.2,
+      "off_ms": 20.8,
+      "sjtu_ms": 741.0,
       "off_routes": {
         "pypi_official": 88
       },
@@ -905,8 +905,8 @@
       "meta_diff_count": 0,
       "reqpy_diff_count": 0,
       "yanked_diff_count": 0,
-      "off_ms": 20.6,
-      "sjtu_ms": 926.8,
+      "off_ms": 19.0,
+      "sjtu_ms": 715.5,
       "off_routes": {
         "pytorch_whl": 1
       },
@@ -934,8 +934,8 @@
       "meta_diff_count": 0,
       "reqpy_diff_count": 0,
       "yanked_diff_count": 0,
-      "off_ms": 22.9,
-      "sjtu_ms": 797.7,
+      "off_ms": 20.4,
+      "sjtu_ms": 778.3,
       "off_routes": {
         "pypi_official": 256
       },
@@ -963,8 +963,8 @@
       "meta_diff_count": 0,
       "reqpy_diff_count": 0,
       "yanked_diff_count": 0,
-      "off_ms": 70.4,
-      "sjtu_ms": 1613.9,
+      "off_ms": 56.6,
+      "sjtu_ms": 1607.0,
       "off_routes": {
         "pypi_official": 4438
       },
@@ -992,8 +992,8 @@
       "meta_diff_count": 0,
       "reqpy_diff_count": 0,
       "yanked_diff_count": 0,
-      "off_ms": 73.0,
-      "sjtu_ms": 1374.7,
+      "off_ms": 71.8,
+      "sjtu_ms": 1433.2,
       "off_routes": {
         "nvidia_com": 76
       },
@@ -1021,8 +1021,8 @@
       "meta_diff_count": 0,
       "reqpy_diff_count": 0,
       "yanked_diff_count": 0,
-      "off_ms": 66.6,
-      "sjtu_ms": 1184.3,
+      "off_ms": 66.5,
+      "sjtu_ms": 1246.6,
       "off_routes": {
         "nvidia_com": 64
       },
@@ -1050,8 +1050,8 @@
       "meta_diff_count": 0,
       "reqpy_diff_count": 0,
       "yanked_diff_count": 0,
-      "off_ms": 164.8,
-      "sjtu_ms": 881.4,
+      "off_ms": 39.0,
+      "sjtu_ms": 906.4,
       "off_routes": {
         "nvidia_com": 43
       },
@@ -1079,8 +1079,8 @@
       "meta_diff_count": 0,
       "reqpy_diff_count": 0,
       "yanked_diff_count": 0,
-      "off_ms": 124.7,
-      "sjtu_ms": 725.9,
+      "off_ms": 142.2,
+      "sjtu_ms": 737.7,
       "off_routes": {
         "nvidia_com": 54
       },
@@ -1108,8 +1108,8 @@
       "meta_diff_count": 0,
       "reqpy_diff_count": 0,
       "yanked_diff_count": 0,
-      "off_ms": 114.2,
-      "sjtu_ms": 927.4,
+      "off_ms": 86.2,
+      "sjtu_ms": 756.7,
       "off_routes": {
         "nvidia_com": 47
       },
@@ -1137,8 +1137,8 @@
       "meta_diff_count": 0,
       "reqpy_diff_count": 0,
       "yanked_diff_count": 0,
-      "off_ms": 117.3,
-      "sjtu_ms": 741.4,
+      "off_ms": 54.6,
+      "sjtu_ms": 930.6,
       "off_routes": {
         "nvidia_com": 55
       },
@@ -1166,8 +1166,8 @@
       "meta_diff_count": 0,
       "reqpy_diff_count": 0,
       "yanked_diff_count": 0,
-      "off_ms": 92.8,
-      "sjtu_ms": 711.3,
+      "off_ms": 18.7,
+      "sjtu_ms": 739.7,
       "off_routes": {
         "nvidia_com": 53
       },
@@ -1195,8 +1195,8 @@
       "meta_diff_count": 0,
       "reqpy_diff_count": 0,
       "yanked_diff_count": 0,
-      "off_ms": 72.4,
-      "sjtu_ms": 710.8,
+      "off_ms": 53.5,
+      "sjtu_ms": 729.7,
       "off_routes": {
         "nvidia_com": 58
       },
@@ -1224,8 +1224,8 @@
       "meta_diff_count": 0,
       "reqpy_diff_count": 0,
       "yanked_diff_count": 0,
-      "off_ms": 138.2,
-      "sjtu_ms": 717.9,
+      "off_ms": 18.1,
+      "sjtu_ms": 922.2,
       "off_routes": {
         "nvidia_com": 52
       },
@@ -1253,8 +1253,8 @@
       "meta_diff_count": 0,
       "reqpy_diff_count": 0,
       "yanked_diff_count": 0,
-      "off_ms": 65.8,
-      "sjtu_ms": 904.9,
+      "off_ms": 85.1,
+      "sjtu_ms": 743.1,
       "off_routes": {
         "nvidia_com": 55
       },
@@ -1282,8 +1282,8 @@
       "meta_diff_count": 0,
       "reqpy_diff_count": 0,
       "yanked_diff_count": 0,
-      "off_ms": 135.9,
-      "sjtu_ms": 719.2,
+      "off_ms": 49.1,
+      "sjtu_ms": 714.3,
       "off_routes": {
         "pytorch_whl": 2
       },
@@ -1311,8 +1311,8 @@
       "meta_diff_count": 0,
       "reqpy_diff_count": 0,
       "yanked_diff_count": 0,
-      "off_ms": 68.1,
-      "sjtu_ms": 741.0,
+      "off_ms": 75.9,
+      "sjtu_ms": 732.6,
       "off_routes": {
         "nvidia_com": 194,
         "pytorch_whl": 1
@@ -1342,8 +1342,8 @@
       "meta_diff_count": 0,
       "reqpy_diff_count": 0,
       "yanked_diff_count": 0,
-      "off_ms": 76.3,
-      "sjtu_ms": 758.2,
+      "off_ms": 68.4,
+      "sjtu_ms": 753.4,
       "off_routes": {
         "pypi_official": 117
       },
@@ -1371,8 +1371,8 @@
       "meta_diff_count": 0,
       "reqpy_diff_count": 0,
       "yanked_diff_count": 0,
-      "off_ms": 117.5,
-      "sjtu_ms": 729.6,
+      "off_ms": 54.1,
+      "sjtu_ms": 707.8,
       "off_routes": {
         "nvidia_com": 53
       },
@@ -1400,8 +1400,8 @@
       "meta_diff_count": 0,
       "reqpy_diff_count": 0,
       "yanked_diff_count": 0,
-      "off_ms": 46.6,
-      "sjtu_ms": 862.6,
+      "off_ms": 142.6,
+      "sjtu_ms": 897.2,
       "off_routes": {
         "nvidia_com": 55
       },
@@ -1429,8 +1429,8 @@
       "meta_diff_count": 0,
       "reqpy_diff_count": 0,
       "yanked_diff_count": 0,
-      "off_ms": 107.5,
-      "sjtu_ms": 712.5,
+      "off_ms": 52.7,
+      "sjtu_ms": 716.2,
       "off_routes": {
         "nvidia_com": 26
       },
@@ -1458,8 +1458,8 @@
       "meta_diff_count": 0,
       "reqpy_diff_count": 0,
       "yanked_diff_count": 0,
-      "off_ms": 113.9,
-      "sjtu_ms": 723.2,
+      "off_ms": 82.6,
+      "sjtu_ms": 930.0,
       "off_routes": {
         "nvidia_com": 10
       },
@@ -1487,8 +1487,8 @@
       "meta_diff_count": 0,
       "reqpy_diff_count": 0,
       "yanked_diff_count": 0,
-      "off_ms": 99.0,
-      "sjtu_ms": 907.9,
+      "off_ms": 58.2,
+      "sjtu_ms": 736.9,
       "off_routes": {
         "nvidia_com": 50
       },
@@ -1516,8 +1516,8 @@
       "meta_diff_count": 0,
       "reqpy_diff_count": 0,
       "yanked_diff_count": 0,
-      "off_ms": 44.8,
-      "sjtu_ms": 745.1,
+      "off_ms": 54.5,
+      "sjtu_ms": 948.5,
       "off_routes": {
         "nvidia_com": 54
       },
@@ -1545,8 +1545,8 @@
       "meta_diff_count": 0,
       "reqpy_diff_count": 0,
       "yanked_diff_count": 0,
-      "off_ms": 100.5,
-      "sjtu_ms": 741.5,
+      "off_ms": 136.3,
+      "sjtu_ms": 750.0,
       "off_routes": {
         "nvidia_com": 60
       },
@@ -1574,8 +1574,8 @@
       "meta_diff_count": 0,
       "reqpy_diff_count": 0,
       "yanked_diff_count": 0,
-      "off_ms": 46.8,
-      "sjtu_ms": 743.7,
+      "off_ms": 95.8,
+      "sjtu_ms": 743.6,
       "off_routes": {
         "nvidia_com": 55
       },
@@ -1603,8 +1603,8 @@
       "meta_diff_count": 0,
       "reqpy_diff_count": 0,
       "yanked_diff_count": 0,
-      "off_ms": 116.7,
-      "sjtu_ms": 724.2,
+      "off_ms": 100.8,
+      "sjtu_ms": 696.9,
       "off_routes": {
         "nvidia_com": 57
       },
@@ -1632,8 +1632,8 @@
       "meta_diff_count": 0,
       "reqpy_diff_count": 0,
       "yanked_diff_count": 0,
-      "off_ms": 98.5,
-      "sjtu_ms": 901.9,
+      "off_ms": 65.6,
+      "sjtu_ms": 685.1,
       "off_routes": {
         "nvidia_com": 55
       },
@@ -1661,8 +1661,8 @@
       "meta_diff_count": 0,
       "reqpy_diff_count": 0,
       "yanked_diff_count": 0,
-      "off_ms": 68.5,
-      "sjtu_ms": 724.7,
+      "off_ms": 73.7,
+      "sjtu_ms": 875.5,
       "off_routes": {
         "nvidia_com": 18
       },
@@ -1690,8 +1690,8 @@
       "meta_diff_count": 0,
       "reqpy_diff_count": 0,
       "yanked_diff_count": 0,
-      "off_ms": 86.4,
-      "sjtu_ms": 935.6,
+      "off_ms": 54.7,
+      "sjtu_ms": 711.2,
       "off_routes": {
         "nvidia_com": 18
       },
@@ -1719,8 +1719,8 @@
       "meta_diff_count": 0,
       "reqpy_diff_count": 0,
       "yanked_diff_count": 0,
-      "off_ms": 69.9,
-      "sjtu_ms": 737.7,
+      "off_ms": 16.3,
+      "sjtu_ms": 717.0,
       "off_routes": {
         "nvidia_com": 55
       },
@@ -1748,8 +1748,8 @@
       "meta_diff_count": 0,
       "reqpy_diff_count": 0,
       "yanked_diff_count": 0,
-      "off_ms": 44.2,
-      "sjtu_ms": 926.5,
+      "off_ms": 16.0,
+      "sjtu_ms": 944.0,
       "off_routes": {
         "pypi_official": 30
       },
@@ -1777,8 +1777,8 @@
       "meta_diff_count": 0,
       "reqpy_diff_count": 0,
       "yanked_diff_count": 0,
-      "off_ms": 69.5,
-      "sjtu_ms": 1004.5,
+      "off_ms": 67.4,
+      "sjtu_ms": 747.2,
       "off_routes": {
         "nvidia_com": 44
       },
@@ -1806,8 +1806,8 @@
       "meta_diff_count": 0,
       "reqpy_diff_count": 0,
       "yanked_diff_count": 0,
-      "off_ms": 55.5,
-      "sjtu_ms": 847.1,
+      "off_ms": 65.3,
+      "sjtu_ms": 735.3,
       "off_routes": {
         "nvidia_com": 56
       },
@@ -1835,8 +1835,8 @@
       "meta_diff_count": 0,
       "reqpy_diff_count": 0,
       "yanked_diff_count": 0,
-      "off_ms": 120.5,
-      "sjtu_ms": 848.4,
+      "off_ms": 55.9,
+      "sjtu_ms": 808.8,
       "off_routes": {
         "nvidia_com": 26
       },
@@ -1864,8 +1864,8 @@
       "meta_diff_count": 0,
       "reqpy_diff_count": 0,
       "yanked_diff_count": 0,
-      "off_ms": 68.2,
-      "sjtu_ms": 906.5,
+      "off_ms": 50.0,
+      "sjtu_ms": 937.9,
       "off_routes": {
         "pypi_official": 24
       },
@@ -1893,8 +1893,8 @@
       "meta_diff_count": 0,
       "reqpy_diff_count": 0,
       "yanked_diff_count": 0,
-      "off_ms": 75.8,
-      "sjtu_ms": 723.3,
+      "off_ms": 51.1,
+      "sjtu_ms": 752.6,
       "off_routes": {
         "nvidia_com": 48
       },
@@ -1922,8 +1922,8 @@
       "meta_diff_count": 0,
       "reqpy_diff_count": 0,
       "yanked_diff_count": 0,
-      "off_ms": 75.8,
-      "sjtu_ms": 914.3,
+      "off_ms": 63.8,
+      "sjtu_ms": 1067.3,
       "off_routes": {
         "nvidia_com": 55
       },
@@ -1951,8 +1951,8 @@
       "meta_diff_count": 0,
       "reqpy_diff_count": 0,
       "yanked_diff_count": 0,
-      "off_ms": 70.1,
-      "sjtu_ms": 693.9,
+      "off_ms": 85.9,
+      "sjtu_ms": 846.2,
       "off_routes": {
         "pypi_official": 11
       },
@@ -1980,8 +1980,8 @@
       "meta_diff_count": 0,
       "reqpy_diff_count": 0,
       "yanked_diff_count": 0,
-      "off_ms": 71.4,
-      "sjtu_ms": 722.4,
+      "off_ms": 59.5,
+      "sjtu_ms": 675.0,
       "off_routes": {
         "pytorch_whl": 1
       },
@@ -2009,8 +2009,8 @@
       "meta_diff_count": 0,
       "reqpy_diff_count": 0,
       "yanked_diff_count": 0,
-      "off_ms": 75.5,
-      "sjtu_ms": 795.2,
+      "off_ms": 68.8,
+      "sjtu_ms": 662.6,
       "off_routes": {
         "pytorch_whl": 2
       },
@@ -2038,8 +2038,8 @@
       "meta_diff_count": 0,
       "reqpy_diff_count": 0,
       "yanked_diff_count": 0,
-      "off_ms": 80.5,
-      "sjtu_ms": 722.3,
+      "off_ms": 60.6,
+      "sjtu_ms": 661.6,
       "off_routes": {
         "pytorch_whl": 2
       },
@@ -2067,8 +2067,8 @@
       "meta_diff_count": 0,
       "reqpy_diff_count": 0,
       "yanked_diff_count": 0,
-      "off_ms": 75.0,
-      "sjtu_ms": 721.1,
+      "off_ms": 61.6,
+      "sjtu_ms": 669.0,
       "off_routes": {
         "pytorch_whl": 2
       },
@@ -2096,8 +2096,8 @@
       "meta_diff_count": 0,
       "reqpy_diff_count": 0,
       "yanked_diff_count": 0,
-      "off_ms": 81.4,
-      "sjtu_ms": 730.9,
+      "off_ms": 61.2,
+      "sjtu_ms": 925.8,
       "off_routes": {
         "pytorch_whl": 2
       },
@@ -2125,8 +2125,8 @@
       "meta_diff_count": 0,
       "reqpy_diff_count": 0,
       "yanked_diff_count": 0,
-      "off_ms": 84.5,
-      "sjtu_ms": 742.7,
+      "off_ms": 58.2,
+      "sjtu_ms": 741.5,
       "off_routes": {
         "pytorch_whl": 2
       },
@@ -2154,8 +2154,8 @@
       "meta_diff_count": 0,
       "reqpy_diff_count": 0,
       "yanked_diff_count": 0,
-      "off_ms": 27.6,
-      "sjtu_ms": 1523.7,
+      "off_ms": 13.6,
+      "sjtu_ms": 1263.8,
       "off_routes": {
         "pytorch_whl": 2
       },
@@ -2183,8 +2183,8 @@
       "meta_diff_count": 0,
       "reqpy_diff_count": 0,
       "yanked_diff_count": 0,
-      "off_ms": 47.8,
-      "sjtu_ms": 916.9,
+      "off_ms": 35.3,
+      "sjtu_ms": 906.3,
       "off_routes": {
         "pypi_official": 3910
       },
@@ -2212,8 +2212,8 @@
       "meta_diff_count": 0,
       "reqpy_diff_count": 0,
       "yanked_diff_count": 0,
-      "off_ms": 37.9,
-      "sjtu_ms": 757.3,
+      "off_ms": 27.3,
+      "sjtu_ms": 734.9,
       "off_routes": {
         "pytorch_whl": 1
       },
@@ -2241,8 +2241,8 @@
       "meta_diff_count": 0,
       "reqpy_diff_count": 0,
       "yanked_diff_count": 0,
-      "off_ms": 134.3,
-      "sjtu_ms": 703.9,
+      "off_ms": 26.1,
+      "sjtu_ms": 680.1,
       "off_routes": {
         "pypi_official": 21
       },
@@ -2270,8 +2270,8 @@
       "meta_diff_count": 0,
       "reqpy_diff_count": 0,
       "yanked_diff_count": 0,
-      "off_ms": 142.2,
-      "sjtu_ms": 700.4,
+      "off_ms": 48.2,
+      "sjtu_ms": 690.4,
       "off_routes": {
         "pytorch_whl": 1
       },
@@ -2299,8 +2299,8 @@
       "meta_diff_count": 0,
       "reqpy_diff_count": 0,
       "yanked_diff_count": 0,
-      "off_ms": 132.4,
-      "sjtu_ms": 709.0,
+      "off_ms": 51.5,
+      "sjtu_ms": 707.8,
       "off_routes": {
         "pytorch_r2": 50
       },
@@ -2328,8 +2328,8 @@
       "meta_diff_count": 0,
       "reqpy_diff_count": 0,
       "yanked_diff_count": 0,
-      "off_ms": 81.0,
-      "sjtu_ms": 896.7,
+      "off_ms": 51.2,
+      "sjtu_ms": 891.6,
       "off_routes": {
         "pytorch_r2": 78
       },
@@ -2357,8 +2357,8 @@
       "meta_diff_count": 0,
       "reqpy_diff_count": 0,
       "yanked_diff_count": 0,
-      "off_ms": 149.6,
-      "sjtu_ms": 740.3,
+      "off_ms": 53.0,
+      "sjtu_ms": 728.1,
       "off_routes": {
         "pytorch_r2": 58
       },
@@ -2386,8 +2386,8 @@
       "meta_diff_count": 0,
       "reqpy_diff_count": 0,
       "yanked_diff_count": 0,
-      "off_ms": 29.0,
-      "sjtu_ms": 738.1,
+      "off_ms": 19.5,
+      "sjtu_ms": 738.6,
       "off_routes": {
         "pytorch_whl": 1
       },
@@ -2415,8 +2415,8 @@
       "meta_diff_count": 0,
       "reqpy_diff_count": 0,
       "yanked_diff_count": 0,
-      "off_ms": 41.3,
-      "sjtu_ms": 746.1,
+      "off_ms": 13.7,
+      "sjtu_ms": 749.2,
       "off_routes": {
         "pytorch_whl": 4
       },
@@ -2444,8 +2444,8 @@
       "meta_diff_count": 0,
       "reqpy_diff_count": 0,
       "yanked_diff_count": 0,
-      "off_ms": 86.3,
-      "sjtu_ms": 738.4,
+      "off_ms": 101.0,
+      "sjtu_ms": 723.9,
       "off_routes": {
         "pypi_official": 21
       },
@@ -2473,8 +2473,8 @@
       "meta_diff_count": 0,
       "reqpy_diff_count": 0,
       "yanked_diff_count": 0,
-      "off_ms": 39.1,
-      "sjtu_ms": 745.1,
+      "off_ms": 19.4,
+      "sjtu_ms": 706.1,
       "off_routes": {
         "pypi_official": 126
       },
@@ -2502,8 +2502,8 @@
       "meta_diff_count": 0,
       "reqpy_diff_count": 0,
       "yanked_diff_count": 0,
-      "off_ms": 155.6,
-      "sjtu_ms": 741.0,
+      "off_ms": 120.0,
+      "sjtu_ms": 704.4,
       "off_routes": {
         "pypi_official": 94
       },
@@ -2531,8 +2531,8 @@
       "meta_diff_count": 0,
       "reqpy_diff_count": 0,
       "yanked_diff_count": 0,
-      "off_ms": 112.6,
-      "sjtu_ms": 746.9,
+      "off_ms": 78.1,
+      "sjtu_ms": 711.0,
       "off_routes": {
         "pypi_official": 8
       },
@@ -2560,8 +2560,8 @@
       "meta_diff_count": 0,
       "reqpy_diff_count": 0,
       "yanked_diff_count": 0,
-      "off_ms": 21.1,
-      "sjtu_ms": 763.6,
+      "off_ms": 18.6,
+      "sjtu_ms": 746.8,
       "off_routes": {
         "pytorch_r2": 1291
       },
@@ -2589,8 +2589,8 @@
       "meta_diff_count": 0,
       "reqpy_diff_count": 0,
       "yanked_diff_count": 0,
-      "off_ms": 82.7,
-      "sjtu_ms": 732.6,
+      "off_ms": 61.1,
+      "sjtu_ms": 920.6,
       "off_routes": {
         "pytorch_whl": 4
       },
@@ -2618,8 +2618,8 @@
       "meta_diff_count": 0,
       "reqpy_diff_count": 0,
       "yanked_diff_count": 0,
-      "off_ms": 66.2,
-      "sjtu_ms": 897.1,
+      "off_ms": 59.6,
+      "sjtu_ms": 727.3,
       "off_routes": {
         "pytorch_whl": 2
       },
@@ -2647,8 +2647,8 @@
       "meta_diff_count": 0,
       "reqpy_diff_count": 0,
       "yanked_diff_count": 0,
-      "off_ms": 97.3,
-      "sjtu_ms": 730.1,
+      "off_ms": 59.8,
+      "sjtu_ms": 903.4,
       "off_routes": {
         "pytorch_whl": 1
       },
@@ -2676,8 +2676,8 @@
       "meta_diff_count": 0,
       "reqpy_diff_count": 0,
       "yanked_diff_count": 0,
-      "off_ms": 46.7,
-      "sjtu_ms": 914.6,
+      "off_ms": 14.8,
+      "sjtu_ms": 692.9,
       "off_routes": {
         "pytorch_whl": 49
       },
@@ -2705,8 +2705,8 @@
       "meta_diff_count": 0,
       "reqpy_diff_count": 0,
       "yanked_diff_count": 0,
-      "off_ms": 17.5,
-      "sjtu_ms": 750.9,
+      "off_ms": 19.4,
+      "sjtu_ms": 716.3,
       "off_routes": {
         "pytorch_r2": 834
       },
@@ -2734,8 +2734,8 @@
       "meta_diff_count": 0,
       "reqpy_diff_count": 0,
       "yanked_diff_count": 0,
-      "off_ms": 23.7,
-      "sjtu_ms": 732.2,
+      "off_ms": 16.6,
+      "sjtu_ms": 843.9,
       "off_routes": {
         "pytorch_whl": 309
       },
@@ -2763,8 +2763,8 @@
       "meta_diff_count": 0,
       "reqpy_diff_count": 0,
       "yanked_diff_count": 0,
-      "off_ms": 87.5,
-      "sjtu_ms": 925.0,
+      "off_ms": 54.4,
+      "sjtu_ms": 702.7,
       "off_routes": {
         "pytorch_whl": 69
       },
@@ -2792,8 +2792,8 @@
       "meta_diff_count": 0,
       "reqpy_diff_count": 0,
       "yanked_diff_count": 0,
-      "off_ms": 20.8,
-      "sjtu_ms": 749.1,
+      "off_ms": 30.9,
+      "sjtu_ms": 703.2,
       "off_routes": {
         "pytorch_whl": 100
       },
@@ -2821,8 +2821,8 @@
       "meta_diff_count": 0,
       "reqpy_diff_count": 0,
       "yanked_diff_count": 0,
-      "off_ms": 82.2,
-      "sjtu_ms": 731.5,
+      "off_ms": 71.9,
+      "sjtu_ms": 700.4,
       "off_routes": {
         "pytorch_whl": 7
       },
@@ -2850,8 +2850,8 @@
       "meta_diff_count": 0,
       "reqpy_diff_count": 0,
       "yanked_diff_count": 0,
-      "off_ms": 46.5,
-      "sjtu_ms": 713.9,
+      "off_ms": 25.2,
+      "sjtu_ms": 693.6,
       "off_routes": {
         "pytorch_whl": 1
       },
@@ -2879,8 +2879,8 @@
       "meta_diff_count": 0,
       "reqpy_diff_count": 0,
       "yanked_diff_count": 0,
-      "off_ms": 94.7,
-      "sjtu_ms": 728.3,
+      "off_ms": 51.3,
+      "sjtu_ms": 707.0,
       "off_routes": {
         "pytorch_whl": 19
       },
@@ -2908,8 +2908,8 @@
       "meta_diff_count": 0,
       "reqpy_diff_count": 0,
       "yanked_diff_count": 0,
-      "off_ms": 74.7,
-      "sjtu_ms": 726.2,
+      "off_ms": 57.5,
+      "sjtu_ms": 722.8,
       "off_routes": {
         "pytorch_whl": 6
       },
@@ -2937,8 +2937,8 @@
       "meta_diff_count": 0,
       "reqpy_diff_count": 0,
       "yanked_diff_count": 0,
-      "off_ms": 74.6,
-      "sjtu_ms": 714.8,
+      "off_ms": 54.9,
+      "sjtu_ms": 704.7,
       "off_routes": {
         "pytorch_whl": 2
       },
@@ -2966,8 +2966,8 @@
       "meta_diff_count": 0,
       "reqpy_diff_count": 0,
       "yanked_diff_count": 0,
-      "off_ms": 144.5,
-      "sjtu_ms": 722.5,
+      "off_ms": 52.7,
+      "sjtu_ms": 740.8,
       "off_routes": {
         "pytorch_whl": 439
       },
@@ -2995,8 +2995,8 @@
       "meta_diff_count": 0,
       "reqpy_diff_count": 0,
       "yanked_diff_count": 0,
-      "off_ms": 54.4,
-      "sjtu_ms": 719.5,
+      "off_ms": 68.1,
+      "sjtu_ms": 707.7,
       "off_routes": {
         "pytorch_whl": 9
       },
@@ -3024,8 +3024,8 @@
       "meta_diff_count": 0,
       "reqpy_diff_count": 0,
       "yanked_diff_count": 0,
-      "off_ms": 21.3,
-      "sjtu_ms": 738.0,
+      "off_ms": 20.3,
+      "sjtu_ms": 742.8,
       "off_routes": {
         "pytorch_r2": 1049
       },
@@ -3053,8 +3053,8 @@
       "meta_diff_count": 0,
       "reqpy_diff_count": 0,
       "yanked_diff_count": 0,
-      "off_ms": 24.9,
-      "sjtu_ms": 719.2,
+      "off_ms": 18.7,
+      "sjtu_ms": 722.9,
       "off_routes": {
         "pytorch_whl": 2
       },
@@ -3082,8 +3082,8 @@
       "meta_diff_count": 0,
       "reqpy_diff_count": 0,
       "yanked_diff_count": 0,
-      "off_ms": 27.9,
-      "sjtu_ms": 893.6,
+      "off_ms": 17.0,
+      "sjtu_ms": 887.1,
       "off_routes": {
         "pytorch_r2": 188
       },
@@ -3111,8 +3111,8 @@
       "meta_diff_count": 0,
       "reqpy_diff_count": 0,
       "yanked_diff_count": 0,
-      "off_ms": 82.4,
-      "sjtu_ms": 715.1,
+      "off_ms": 51.8,
+      "sjtu_ms": 727.6,
       "off_routes": {
         "pytorch_r2": 34
       },
@@ -3140,8 +3140,8 @@
       "meta_diff_count": 0,
       "reqpy_diff_count": 0,
       "yanked_diff_count": 0,
-      "off_ms": 82.1,
-      "sjtu_ms": 717.1,
+      "off_ms": 48.8,
+      "sjtu_ms": 728.4,
       "off_routes": {
         "pytorch_r2": 94
       },
@@ -3169,8 +3169,8 @@
       "meta_diff_count": 0,
       "reqpy_diff_count": 0,
       "yanked_diff_count": 0,
-      "off_ms": 17.3,
-      "sjtu_ms": 746.4,
+      "off_ms": 15.2,
+      "sjtu_ms": 723.1,
       "off_routes": {
         "pypi_official": 116
       },
@@ -3198,8 +3198,8 @@
       "meta_diff_count": 0,
       "reqpy_diff_count": 0,
       "yanked_diff_count": 0,
-      "off_ms": 31.2,
-      "sjtu_ms": 730.2,
+      "off_ms": 23.7,
+      "sjtu_ms": 719.4,
       "off_routes": {
         "pytorch_whl": 1
       },
@@ -3227,8 +3227,8 @@
       "meta_diff_count": 0,
       "reqpy_diff_count": 0,
       "yanked_diff_count": 0,
-      "off_ms": 113.2,
-      "sjtu_ms": 737.4,
+      "off_ms": 49.9,
+      "sjtu_ms": 717.1,
       "off_routes": {
         "pypi_official": 12
       },
@@ -3256,8 +3256,8 @@
       "meta_diff_count": 0,
       "reqpy_diff_count": 0,
       "yanked_diff_count": 0,
-      "off_ms": 16.2,
-      "sjtu_ms": 720.9,
+      "off_ms": 14.8,
+      "sjtu_ms": 731.7,
       "off_routes": {
         "pytorch_whl": 1
       },
@@ -3285,8 +3285,8 @@
       "meta_diff_count": 0,
       "reqpy_diff_count": 0,
       "yanked_diff_count": 0,
-      "off_ms": 62.2,
-      "sjtu_ms": 732.5,
+      "off_ms": 46.0,
+      "sjtu_ms": 735.8,
       "off_routes": {
         "pytorch_whl": 12
       },
@@ -3314,8 +3314,8 @@
       "meta_diff_count": 0,
       "reqpy_diff_count": 0,
       "yanked_diff_count": 0,
-      "off_ms": 49.5,
-      "sjtu_ms": 736.7,
+      "off_ms": 19.0,
+      "sjtu_ms": 720.2,
       "off_routes": {
         "pytorch_whl": 1
       },
