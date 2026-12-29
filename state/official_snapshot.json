@@ -1,6 +1,6 @@
 {
   "source_url": "https://download.pytorch.org/whl/cpu/",
-  "updated_at": "2026-12-29T13:01:44Z",
+  "updated_at": "2026-12-29T13:16:29Z",
   "root_etag": "\"d0c1e0e25eeaf6ffe3c0786840f3173d\"",
   "root_last_modified": "Tue, 29 Dec 2026 12:12:32 GMT",
   "package_count": 113,
@@ -10895,8 +10895,8 @@
     },
     "lightning-utilities": {
       "package": "lightning-utilities",
-      "etag": "\"91f5451e037b073bd84f106dfc2cdf2c\"",
-      "last_modified": "Tue, 29 Dec 2026 12:12:33 GMT",
+      "etag": "\"d624a1ab8f27cba05ed17e587deb5e81\"",
+      "last_modified": "Tue, 29 Dec 2026 13:15:47 GMT",
       "semantic_hash": "b5a8a9e9a9e59dbc500c86ef4cae4e31d33553cab15b3c16067d63000d431750",
       "total_links": 1,
       "unique_files": 1,
@@ -85845,8 +85845,8 @@
     },
     "packaging": {
       "package": "packaging",
-      "etag": "\"3b2a5167f85238e8799eda07c3e8647b\"",
-      "last_modified": "Tue, 29 Dec 2026 12:12:33 GMT",
+      "etag": "\"769e17b63913ea82ae0053ec198d8042\"",
+      "last_modified": "Tue, 29 Dec 2026 13:15:48 GMT",
       "semantic_hash": "ff95e4522cbf34d7d370ccb1e68912668e58335de1358c1bcc7991cbe130a8c9",
       "total_links": 2,
       "unique_files": 2,
@@ -168459,8 +168459,8 @@
     },
     "torchtune": {
       "package": "torchtune",
-      "etag": "\"52772f23c3b518703ca866d5d7ad61c0\"",
-      "last_modified": "Tue, 29 Dec 2026 12:12:33 GMT",
+      "etag": "\"d41bae017d3a93afed29ba7be149840e\"",
+      "last_modified": "Tue, 29 Dec 2026 13:15:49 GMT",
       "semantic_hash": "22422678b5b7cc87dd78d2c84c8ff1e5692641864cb423a8eb8465840546a9af",
       "total_links": 9,
       "unique_files": 9,
