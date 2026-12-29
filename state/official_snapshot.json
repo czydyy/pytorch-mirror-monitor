@@ -1,6 +1,6 @@
 {
   "source_url": "https://download.pytorch.org/whl/cpu/",
-  "updated_at": "2026-12-29T16:23:49Z",
+  "updated_at": "2026-12-29T16:38:13Z",
   "root_etag": "\"abb2e2afaf9b9cba81200276d8beb3b8\"",
   "root_last_modified": "Tue, 29 Dec 2026 16:14:26 GMT",
   "package_count": 113,
@@ -10511,8 +10511,8 @@
     },
     "idna": {
       "package": "idna",
-      "etag": "\"0ef2231db931b808fe8f3d2cc417d6a2\"",
-      "last_modified": "Tue, 29 Dec 2026 15:12:46 GMT",
+      "etag": "\"d62527dbdc9dd37517c5eec37b77a107\"",
+      "last_modified": "Tue, 29 Dec 2026 16:14:27 GMT",
       "semantic_hash": "ee8396212388b21c7dc5cf644a046461c35e055d14d6a18c45007eb1f50bc46e",
       "total_links": 1,
       "unique_files": 1,
@@ -131277,8 +131277,8 @@
     },
     "setuptools": {
       "package": "setuptools",
-      "etag": "\"85cde9e3745d768c301e7bba4a0c2923\"",
-      "last_modified": "Tue, 29 Dec 2026 15:12:50 GMT",
+      "etag": "\"8a129dd8eb729c260a56be68cc2e6272\"",
+      "last_modified": "Tue, 29 Dec 2026 16:14:28 GMT",
       "semantic_hash": "aa5d9e600a2792077c06780449d5a6dadee24efbfe81b78eac0733f4ba5fb05d",
       "total_links": 4,
       "unique_files": 4,
