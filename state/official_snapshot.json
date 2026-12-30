@@ -1,6 +1,6 @@
 {
   "source_url": "https://download.pytorch.org/whl/cpu/",
-  "updated_at": "2026-12-30T21:05:56Z",
+  "updated_at": "2026-12-30T21:20:16Z",
   "root_etag": "\"0ca78fab03104464b75651dbb8eeea46\"",
   "root_last_modified": "Wed, 30 Dec 2026 20:11:29 GMT",
   "package_count": 113,
@@ -49,8 +49,8 @@
     },
     "cmake": {
       "package": "cmake",
-      "etag": "\"85641eb4b080d3991c14ec40a22f5ca1\"",
-      "last_modified": "Wed, 30 Dec 2026 20:11:30 GMT",
+      "etag": "\"95f6e2af5d51f2632e4859817bd4a0fa\"",
+      "last_modified": "Wed, 30 Dec 2026 21:19:04 GMT",
       "semantic_hash": "491eac6b594de9034359ebe06fe506ee5d6b13a8683f9e62b53947ee254341cc",
       "total_links": 3,
       "unique_files": 3,
@@ -10820,8 +10820,8 @@
     },
     "iopath": {
       "package": "iopath",
-      "etag": "\"dca24676a1aea0217151b05036888c03\"",
-      "last_modified": "Wed, 30 Dec 2026 20:11:30 GMT",
+      "etag": "\"82797eeceddf70367c2eb69904a2d7f8\"",
+      "last_modified": "Wed, 30 Dec 2026 21:19:04 GMT",
       "semantic_hash": "8d71e2e6dbf714c30fa8d398b966e5b63e923e4389bf9c572daa0b9c9fdf76aa",
       "total_links": 1,
       "unique_files": 1,
@@ -128897,8 +128897,8 @@
     },
     "portalocker": {
       "package": "portalocker",
-      "etag": "\"19a3be3fa4f0a14765b3e815e8fc0836\"",
-      "last_modified": "Wed, 30 Dec 2026 20:11:31 GMT",
+      "etag": "\"2edb6ebea2003538980b153e5b8af8bd\"",
+      "last_modified": "Wed, 30 Dec 2026 21:19:06 GMT",
       "semantic_hash": "d423a6b4823a64d59065484be22c43b2de350724832efd1b730cc3969c779622",
       "total_links": 1,
       "unique_files": 1,
@@ -129159,8 +129159,8 @@
     },
     "pyre-extensions": {
       "package": "pyre-extensions",
-      "etag": "\"51f2c87756fcd9390eee0b0fc164d6c6\"",
-      "last_modified": "Wed, 30 Dec 2026 20:11:31 GMT",
+      "etag": "\"270c6eedf56b9c08225861753ba95968\"",
+      "last_modified": "Wed, 30 Dec 2026 21:19:06 GMT",
       "semantic_hash": "ea03e1dc3fd1aa13278aa72163dc114864896f95a233eee609724bf6fef3ca5d",
       "total_links": 1,
       "unique_files": 1,
@@ -131277,8 +131277,8 @@
     },
     "setuptools": {
       "package": "setuptools",
-      "etag": "\"feb506ba3a01e9c9b1ab547c33dab1b6\"",
-      "last_modified": "Wed, 30 Dec 2026 20:11:31 GMT",
+      "etag": "\"d68920cf0abd976b0fda08087d67934d\"",
+      "last_modified": "Wed, 30 Dec 2026 21:19:06 GMT",
       "semantic_hash": "aa5d9e600a2792077c06780449d5a6dadee24efbfe81b78eac0733f4ba5fb05d",
       "total_links": 4,
       "unique_files": 4,
