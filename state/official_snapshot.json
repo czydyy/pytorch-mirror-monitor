@@ -1,6 +1,6 @@
 {
   "source_url": "https://download.pytorch.org/whl/cpu/",
-  "updated_at": "2026-12-30T15:19:20Z",
+  "updated_at": "2026-12-30T15:34:03Z",
   "root_etag": "\"0c8dd75b1507bd2210382c59c6c13925\"",
   "root_last_modified": "Wed, 30 Dec 2026 15:11:07 GMT",
   "package_count": 113,
@@ -10511,8 +10511,8 @@
     },
     "idna": {
       "package": "idna",
-      "etag": "\"7ad75c37c3b324214ad334d6a5fe708d\"",
-      "last_modified": "Wed, 30 Dec 2026 14:20:00 GMT",
+      "etag": "\"7a78cf38d4665af49975fef822a20b0b\"",
+      "last_modified": "Wed, 30 Dec 2026 15:11:07 GMT",
       "semantic_hash": "ee8396212388b21c7dc5cf644a046461c35e055d14d6a18c45007eb1f50bc46e",
       "total_links": 1,
       "unique_files": 1,
@@ -131277,8 +131277,8 @@
     },
     "setuptools": {
       "package": "setuptools",
-      "etag": "\"7f554dd27cc2c5a9c4611925d9315f64\"",
-      "last_modified": "Wed, 30 Dec 2026 14:20:02 GMT",
+      "etag": "\"533cf1f427b8412e70635ce56f464326\"",
+      "last_modified": "Wed, 30 Dec 2026 15:11:08 GMT",
       "semantic_hash": "aa5d9e600a2792077c06780449d5a6dadee24efbfe81b78eac0733f4ba5fb05d",
       "total_links": 4,
       "unique_files": 4,
@@ -168568,8 +168568,8 @@
     },
     "torchvision": {
       "package": "torchvision",
-      "etag": "\"efa9d25ff962b9c7bbd76cdb2e32d8df\"",
-      "last_modified": "Wed, 30 Dec 2026 14:20:03 GMT",
+      "etag": "\"3e2c7774011eceb004a80b1b7af46499\"",
+      "last_modified": "Wed, 30 Dec 2026 15:11:08 GMT",
       "semantic_hash": "3750f14878d84b128a03f9ac786f75a4c076b224f28904d162820fc4a3171b5b",
       "total_links": 1049,
       "unique_files": 1045,
