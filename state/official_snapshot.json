@@ -1,6 +1,6 @@
 {
   "source_url": "https://download.pytorch.org/whl/cpu/",
-  "updated_at": "2027-01-01T09:03:59Z",
+  "updated_at": "2027-01-01T09:19:04Z",
   "root_etag": "\"f2c378cb6a86d677bd2f46ab2078cb69\"",
   "root_last_modified": "Fri, 01 Jan 2027 08:12:48 GMT",
   "package_count": 113,
@@ -28,8 +28,8 @@
     },
     "charset-normalizer": {
       "package": "charset-normalizer",
-      "etag": "\"440b4f7c6c2915038e2d45c32237f56a\"",
-      "last_modified": "Fri, 01 Jan 2027 08:12:49 GMT",
+      "etag": "\"89fe8a738093858100654e0e5e9d8abb\"",
+      "last_modified": "Fri, 01 Jan 2027 09:18:33 GMT",
       "semantic_hash": "dacaa7c4a2497c64512ab9f30c38a16e737be2a7abd91a00935bc26e7c7fa780",
       "total_links": 1,
       "unique_files": 1,
