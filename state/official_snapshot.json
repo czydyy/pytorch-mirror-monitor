@@ -1,8 +1,8 @@
 {
   "source_url": "https://download.pytorch.org/whl/cpu/",
-  "updated_at": "2027-01-01T04:01:18Z",
-  "root_etag": "\"e9dbcf3aac54065b85cfa020b05ee827\"",
-  "root_last_modified": "Fri, 01 Jan 2027 03:12:27 GMT",
+  "updated_at": "2027-01-01T04:15:36Z",
+  "root_etag": "\"5f6a1e4c87e0ea6badbb48fae1a0e3b3\"",
+  "root_last_modified": "Fri, 01 Jan 2027 04:15:12 GMT",
   "package_count": 113,
   "packages": {
     "certifi": {
