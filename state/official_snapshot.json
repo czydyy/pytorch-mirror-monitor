@@ -1,6 +1,6 @@
 {
   "source_url": "https://download.pytorch.org/whl/cpu/",
-  "updated_at": "2027-01-01T07:21:45Z",
+  "updated_at": "2027-01-01T07:36:01Z",
   "root_etag": "\"62480bd7362f2382a162a752d7b21b4d\"",
   "root_last_modified": "Fri, 01 Jan 2027 07:13:24 GMT",
   "package_count": 113,
@@ -128897,8 +128897,8 @@
     },
     "portalocker": {
       "package": "portalocker",
-      "etag": "\"374fd08d46d66e50f2113b00a158e8cb\"",
-      "last_modified": "Fri, 01 Jan 2027 06:16:32 GMT",
+      "etag": "\"5cd32701da1ec4e8e84b7dc2497a0f9d\"",
+      "last_modified": "Fri, 01 Jan 2027 07:13:26 GMT",
       "semantic_hash": "d423a6b4823a64d59065484be22c43b2de350724832efd1b730cc3969c779622",
       "total_links": 1,
       "unique_files": 1,
@@ -148384,8 +148384,8 @@
     },
     "torchao": {
       "package": "torchao",
-      "etag": "\"0619c1de775dafed35904e87eb847e95\"",
-      "last_modified": "Fri, 01 Jan 2027 06:16:32 GMT",
+      "etag": "\"022b941509be4c16b07612aeacf0c6a1\"",
+      "last_modified": "Fri, 01 Jan 2027 07:13:26 GMT",
       "semantic_hash": "a0649b28350d0faf70fe8a3f7e97de9800659d3c31d04b95316b92c99ee3c421",
       "total_links": 49,
       "unique_files": 49,
@@ -158073,8 +158073,8 @@
     },
     "torchcodec": {
       "package": "torchcodec",
-      "etag": "\"1c0bae44f305ff01fa9f14abca0d928e\"",
-      "last_modified": "Fri, 01 Jan 2027 06:16:32 GMT",
+      "etag": "\"16e9fa16de745bad113b8a76a264f720\"",
+      "last_modified": "Fri, 01 Jan 2027 07:13:26 GMT",
       "semantic_hash": "53e791106a7a3d66a6ca7b32b1cfde6b80d306a449b54c605d2df23d7b071dc6",
       "total_links": 309,
       "unique_files": 309,
