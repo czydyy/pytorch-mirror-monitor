@@ -1,6 +1,6 @@
 {
   "source_url": "https://download.pytorch.org/whl/cpu/",
-  "updated_at": "2027-01-02T08:27:46Z",
+  "updated_at": "2027-01-02T08:42:13Z",
   "root_etag": "\"e8153f993240f5fa61dcd967b7919ffb\"",
   "root_last_modified": "Sat, 02 Jan 2027 08:18:20 GMT",
   "package_count": 113,
@@ -92,8 +92,8 @@
     },
     "colorama": {
       "package": "colorama",
-      "etag": "\"ff894e0e5bce842ec251b751676d00f1\"",
-      "last_modified": "Sat, 02 Jan 2027 07:14:29 GMT",
+      "etag": "\"2cc943a1377422827c883c3c7ed599c9\"",
+      "last_modified": "Sat, 02 Jan 2027 08:18:21 GMT",
       "semantic_hash": "703193af886cb776897f066f1cc6fee30f3178663a4835251faec2fa0c9976c8",
       "total_links": 1,
       "unique_files": 1,
@@ -184897,8 +184897,8 @@
     },
     "typing-inspect": {
       "package": "typing-inspect",
-      "etag": "\"d0da0715e5344b6ec70f3ab5249d53f6\"",
-      "last_modified": "Sat, 02 Jan 2027 07:14:30 GMT",
+      "etag": "\"5a64029d65139a76162b28d5e95d7a07\"",
+      "last_modified": "Sat, 02 Jan 2027 08:18:23 GMT",
       "semantic_hash": "c600b041193c03f3e882f3e305a23909874d9a2eb53ceec604652450073ea6bc",
       "total_links": 1,
       "unique_files": 1,
