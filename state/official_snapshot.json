@@ -1,6 +1,6 @@
 {
   "source_url": "https://download.pytorch.org/whl/cpu/",
-  "updated_at": "2027-01-02T05:20:51Z",
+  "updated_at": "2027-01-02T05:35:12Z",
   "root_etag": "\"3ec71baa0cb85e75197b34886e365e34\"",
   "root_last_modified": "Sat, 02 Jan 2027 05:12:38 GMT",
   "package_count": 113,
@@ -10511,8 +10511,8 @@
     },
     "idna": {
       "package": "idna",
-      "etag": "\"aa61c896d34d11264003e576339ee146\"",
-      "last_modified": "Sat, 02 Jan 2027 04:15:12 GMT",
+      "etag": "\"9ed43535ace384c60ba5747e347a0cf7\"",
+      "last_modified": "Sat, 02 Jan 2027 05:12:39 GMT",
       "semantic_hash": "ee8396212388b21c7dc5cf644a046461c35e055d14d6a18c45007eb1f50bc46e",
       "total_links": 1,
       "unique_files": 1,
@@ -14608,8 +14608,8 @@
     },
     "mypy-extensions": {
       "package": "mypy-extensions",
-      "etag": "\"ed28222ef9f0c50d167b09b1007a9cca\"",
-      "last_modified": "Sat, 02 Jan 2027 04:15:13 GMT",
+      "etag": "\"8e5d2274e13dd2c14337830fc897fb30\"",
+      "last_modified": "Sat, 02 Jan 2027 05:12:39 GMT",
       "semantic_hash": "cf0fb4621fd9d5ab16d7ab79bd7d5f6cf962a6a6cef689ce142ca7100608df10",
       "total_links": 1,
       "unique_files": 1,
