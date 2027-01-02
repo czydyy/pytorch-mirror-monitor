@@ -1,6 +1,6 @@
 {
   "source_url": "https://download.pytorch.org/whl/cpu/",
-  "updated_at": "2027-01-02T13:03:59Z",
+  "updated_at": "2027-01-02T13:19:01Z",
   "root_etag": "\"cf19ec06c2a0901ec336f9c1f291404e\"",
   "root_last_modified": "Sat, 02 Jan 2027 12:16:34 GMT",
   "package_count": 113,
@@ -148384,8 +148384,8 @@
     },
     "torchao": {
       "package": "torchao",
-      "etag": "\"ec89663081952f2d9504b5431c68c501\"",
-      "last_modified": "Sat, 02 Jan 2027 12:16:37 GMT",
+      "etag": "\"7f9f7bcd520b629f22e72099a1da8804\"",
+      "last_modified": "Sat, 02 Jan 2027 13:17:56 GMT",
       "semantic_hash": "a0649b28350d0faf70fe8a3f7e97de9800659d3c31d04b95316b92c99ee3c421",
       "total_links": 49,
       "unique_files": 49,
@@ -148933,8 +148933,8 @@
     },
     "torchaudio": {
       "package": "torchaudio",
-      "etag": "\"4d303f4342e433ac17c053529bfcd997\"",
-      "last_modified": "Sat, 02 Jan 2027 12:16:37 GMT",
+      "etag": "\"ecc31fedb0cad48e932855597b0ed9dc\"",
+      "last_modified": "Sat, 02 Jan 2027 13:17:56 GMT",
       "semantic_hash": "d9de52a48d3d1bad733feeb0fdb238218cfabceb477b1a339a72f221ac752bd8",
       "total_links": 834,
       "unique_files": 830,
@@ -180105,8 +180105,8 @@
     },
     "triton": {
       "package": "triton",
-      "etag": "\"74b086f8bd371e94794fd43e277e8e5f\"",
-      "last_modified": "Sat, 02 Jan 2027 12:16:38 GMT",
+      "etag": "\"e1652c58305dd3bee029f97a226cbc00\"",
+      "last_modified": "Sat, 02 Jan 2027 13:17:56 GMT",
       "semantic_hash": "d454036b5dd69f9dd835d1bc1b60de7b2b05bdc8a1a3b83b6900b5d9486369a8",
       "total_links": 188,
       "unique_files": 188,
@@ -184897,8 +184897,8 @@
     },
     "typing-inspect": {
       "package": "typing-inspect",
-      "etag": "\"e45c6e5966514baca1838c51ec50f4d0\"",
-      "last_modified": "Sat, 02 Jan 2027 12:16:38 GMT",
+      "etag": "\"8bcf4fc63d6e5a184c24fb495843185c\"",
+      "last_modified": "Sat, 02 Jan 2027 13:17:56 GMT",
       "semantic_hash": "c600b041193c03f3e882f3e305a23909874d9a2eb53ceec604652450073ea6bc",
       "total_links": 1,
       "unique_files": 1,
